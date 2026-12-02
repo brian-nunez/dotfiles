@@ -80,6 +80,16 @@ mkdir -p ~/.agents
 ln -sf "${SRC_DIR}/AGENTS.md" ~/.agents/AGENTS.md
 link_skills "${HOME}/.agents/skills"
 
+# ------------------------------------------------------------
+# 6. GitHub Copilot CLI
+#    Global: ~/.copilot/copilot-instructions.md + skills/
+#    Note: Copilot uses copilot-instructions.md instead of AGENTS.md
+# ------------------------------------------------------------
+echo "  → GitHub Copilot..."
+mkdir -p ~/.copilot
+ln -sf "${SRC_DIR}/AGENTS.md" ~/.copilot/copilot-instructions.md
+link_skills "${HOME}/.copilot/skills"
+
 echo "✅ All AI Agent rules have been successfully symlinked!"
 echo ""
 echo "Linked paths:"
@@ -88,5 +98,6 @@ echo "  Codex:   ~/.codex/AGENTS.md         → ${SRC_DIR}/AGENTS.md"
 echo "  Claude:  ~/.claude/CLAUDE.md        → ${SRC_DIR}/AGENTS.md"
 echo "  OpenCode: ~/.config/opencode/AGENTS.md → ${SRC_DIR}/AGENTS.md"
 echo "  Agents:  ~/.agents/AGENTS.md        → ${SRC_DIR}/AGENTS.md"
-echo "  Skills:  ~/.{claude,codex,agents}/skills/*, ~/.gemini/config/skills/* → ${SRC_DIR}/skills/*"
+echo "  Copilot: ~/.copilot/copilot-instructions.md → ${SRC_DIR}/AGENTS.md"
+echo "  Skills:  ~/.{claude,codex,agents,copilot}/skills/*, ~/.gemini/config/skills/* → ${SRC_DIR}/skills/*"
 
