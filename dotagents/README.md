@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 28" src="https://img.shields.io/badge/skills-28-4338ca?style=flat-square">
+  <img alt="Skills: 29" src="https://img.shields.io/badge/skills-29-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -81,6 +81,7 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[UI Design](src/skills/ui-design/SKILL.md)** | Auto | Designs the look, feel and UX of a page or screen: discovery interview, confirmed brief, grayscale directions, an HTML mockup and screenshot-driven self-critique, with bundled tokens, palettes and icons. |
 | **[UX Design](src/skills/ux-design/SKILL.md)** | Auto | Uses an adaptive discovery interview, an agreed brief and iterative design-tool or isolated HTML mockups to refine visual direction, UX flows and responsive interfaces, with 14 focused references. |
 | **[Decommissioning](src/skills/decommissioning/SKILL.md)** | Manual | Procedures for tearing down infrastructure, services, databases and networks. |
+| **[Dude](src/skills/dude/SKILL.md)** | Manual | Restates the last message in plain human language, with no jargon. |
 | **[Infrastructure and Networking](src/skills/infrastructure-and-networking/SKILL.md)** | Manual | Guidelines for deploying, managing and securing servers, networks and services. |
 | **[Messaging Architecture](src/skills/messaging-architecture/SKILL.md)** | Manual | Shapes an audience-first message before writing slides, diagrams, a talk track or a document. |
 | **[Project Bootstrapping](src/skills/project-bootstrapping/SKILL.md)** | Manual | How new projects are scaffolded: Go API templates, the BKit library ecosystem, JS/TS setup and build tooling. |
