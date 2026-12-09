@@ -5,6 +5,7 @@ description: >-
   tickets, treats the target repo as hostile, funnels work through architect ->
   operate workers -> red-team/what-breaks/verify-app -> GitHub Stacked PRs,
   escalates only BIG decisions to Brian, and logs only 3-gate systemic findings.
+disable-model-invocation: true
 ---
 
 # Deliver (Autonomous Feature Orchestrator)

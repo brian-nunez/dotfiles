@@ -8,6 +8,7 @@ description: >-
   up or down, for a market recap or morning brief, what the Fed or inflation
   numbers are, when the next Fed meeting or data release is, or whether the
   US is in a recession.
+disable-model-invocation: true
 ---
 
 # Market Recap

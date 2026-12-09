@@ -7,6 +7,7 @@ description: >-
   Go-first in this version. Use when hardening a repo for high-trust
   engineering, tightening linters/boundaries, adding contract/regression/fuzz/
   integration tests, or migrating a codebase toward autonomous PR throughput.
+disable-model-invocation: true
 ---
 
 # Trust Pyramid

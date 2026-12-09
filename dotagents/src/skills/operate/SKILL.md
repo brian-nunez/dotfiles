@@ -17,8 +17,9 @@ Act identically every time this skill runs — do not change behavior based on
 who invoked you. Consistent behavior is how workflow gaps get exposed and
 fixed.
 
-For multi-ticket features (1–10 tickets), use `deliver`, which decomposes the
-feature and dispatches `operate` per ticket.
+Multi-ticket features (1–10 tickets) are orchestrated by `deliver` (invoked
+manually by Brian), which decomposes the feature and dispatches `operate` per
+ticket.
 
 ---
 
