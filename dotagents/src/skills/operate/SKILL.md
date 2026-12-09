@@ -72,9 +72,19 @@ Done when the goal, scope fence, and runnable "Done when" checks are clear.
 4. **Prove safety:**
    - Run the repo's exact local checks (`make check` or equivalent).
    - Run `what-breaks` on any shared symbol, contract, or boundary you touched.
-   - Run `red-team` (unanchored adversarial review) and `verify-app` (when the
-     repo has a live driver) unless the brief explicitly defers integrated
-     review to a downstream gate.
+   - Run `red-team` (unanchored adversarial review) and a behavior-matched
+     acceptance check unless the brief explicitly defers integrated
+     verification to a downstream gate:
+     - For a CLI, HTTP/API, web UI, or MCP behavior change: run the existing
+       `verify-app` driver, or exercise the real built surface directly once
+       (without building a full driver harness) on the affected operation and
+       assert its observable result.
+     - For a library change: exercise the changed exported behavior through a
+       real caller or contract test.
+     - The check must distinguish the requested behavior from the old or broken
+       behavior (simply starting a binary or loading a page is not enough).
+   - If any check is deferred or cannot run, name its exact operation, expected
+     result, and owner in `## Unverified / Deferred`.
 
 ---
 
@@ -86,14 +96,18 @@ and return the same concise summary:
 - Exact verification commands run and results
 - Material autonomous decisions
 - Open questions / blockers (or `None`)
-- Anything left unverified (or `None`)
+- Unverified / deferred checks — naming operation, expected result, and owner
+  for each (or `None`)
 - **Candidate systemic finding** (only if it clears all 3 gates below;
   otherwise `None`)
 
 **Git & PR handling:** Commit, push, or open a PR only when this ticket is the
 final delivery unit (never merge or deploy), cleaning up `.operate/` first per
-[workspace.md](references/workspace.md). When a brief assigns commits/PRs to a
-downstream integration step, leave git state clean as instructed.
+[workspace.md](references/workspace.md). If a required acceptance check fails
+or cannot run, the ticket is **incomplete** and a ready PR is blocked — even if
+CI is green; report the exact blocker and ask Brian explicitly before opening
+an incomplete draft PR. When a brief assigns commits/PRs to a downstream
+integration step, leave git state clean as instructed.
 
 **3-Gate Systemic Finding filter** (default: `None` — never log small or
 project-specific notes):
