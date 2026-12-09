@@ -41,50 +41,86 @@ and do not pollute `go.mod` with dev-only linter modules.
 
 ## 2. Strict `.golangci.yml` (v2)
 
+Start from the canonical, schema-verified explicit template in
+[golangci-strict.yml](golangci-strict.yml). It uses `linters.default: none`
+with every active linter explicitly named so upgrades and policy changes stay
+visible in review, and verifies cleanly with `golangci-lint config verify`.
+
 Include non-default build tags in `run.build-tags` (e.g. `integration`) so test
 harnesses are linted with the same rigor as production code.
 
-### Recommended linter set
+### Key highlights of `golangci-strict.yml`
 
-- **Formatting:** `gofumpt`, `goimports` (with `local-prefixes` set to the
-  module path).
-- **Architecture & banned APIs:**
-  - `depguard`:
-    - Forbid `unsafe` everywhere.
-    - Restrict `os/exec` in non-test files strictly to the explicit runtime/OS
-      adapter files that need it (never allow arbitrary packages to shell out).
-    - Forbid `math/rand` and `math/rand/v2` in security/crypto/auth/token
-      packages (`crypto/rand` only).
-    - Restrict `flag` (or CLI flag frameworks) to CLI entrypoint packages.
-    - Restrict raw DB/HTTP/filesystem drivers to adapter layers where applicable.
+- **Formatting:** `gofmt` (`simplify: true`), `gofumpt`, `goimports` (with
+  `local-prefixes` set to the module path), and `golines` (`max-len: 100`).
+- **Architecture & banned APIs (deny by default, lint errors as instructions):**
+  - `depguard` (each restricted package has its own named rule so exceptions
+    stay surgical):
+    - **Denied everywhere by default:** `unsafe`, `os/exec`, `flag`,
+      `math/rand$`, `math/rand/v2$`, `log$`, `testing` (non-test), and
+      deprecated packages (`github.com/golang/protobuf`,
+      `github.com/satori/go.uuid`, `github.com/gofrs/uuid$`).
+    - **Narrow loosening only:** Never disable a rule project-wide. If a
+      specific use case genuinely requires one (e.g., `os/exec` in an `ffmpeg`
+      adapter, `flag` in `internal/cli/**`), justify it to the maintainer and
+      exclude **only that exact file or folder** on **only that rule** with a
+      comment explaining why.
+    - **Library profile (e.g. `bkit`):** Also enable `no-slog-in-library` to
+      deny `log/slog` in non-test library code.
   - `forbidigo`:
     - Ban `http.DefaultClient`, `http.Get`, `http.Post`, `http.PostForm`,
       `http.Head` in production code (force explicit `*http.Client` with
       timeouts).
     - Ban `time.Sleep` in production code (force context-aware timers/tickers).
-- **Security:** `gosec` (command injection, weak crypto, file/dir permissions,
-  integer overflow conversions, open redirects, symlink TOCTOU `G122`, unchecked
-  slice bounds `G602`, goroutine context leaks `G118`).
-- **Correctness & resource safety:** `bodyclose`, `contextcheck`, `copyloopvar`,
-  `errorlint`, `exhaustive` (`default-signifies-exhaustive: true`), `intrange`,
-  `nilerr`, `nilnil`, `noctx`, `nolintlint` (`allow-unused: false`,
-  `require-explanation: true`, `require-specific: true`), `perfsprint`,
-  `revive`, `thelper`, `unconvert`, `unparam`, `usestdlibvars`, `whitespace`,
-  `misspell`, `gocritic`.
-- **Style consistency (optional per repo):** `nlreturn`, `wsl_v5` when the repo
-  already follows block-spacing conventions.
+    - Ban `fmt.Print*`, `print`, and `println` in all production code (force
+      structured `log/slog` in services, `fmt.Fprint*` to an explicit
+      `io.Writer` in CLIs, and returned values/errors in libraries).
+- **Security & SQL:** `gosec` (command injection, weak crypto, perms, integer
+  overflow, open redirects, symlink TOCTOU `G122`, slice bounds `G602`,
+  goroutine context leaks `G118`), `unqueryvet` (forbid `SELECT *`),
+  `rowserrcheck`, `sqlclosecheck`, `bidichk`, `asciicheck`.
+- **Correctness, modern Go & resource safety:** `errcheck` (type assertions +
+  blank identifiers), `govet` (`enable-all: true`, `shadow.strict: true`,
+  excluding `fieldalignment`), `staticcheck` (`checks: [all]`), `asasalint`,
+  `bodyclose`, `canonicalheader`, `containedctx`, `contextcheck`,
+  `copyloopvar`, `durationcheck`, `err113`, `errchkjson`, `errname`,
+  `errorlint`, `exhaustive` (`[switch, mapliteral, typeswitch]`,
+  `default-signifies-exhaustive: false`), `exhaustruct_v5` (with stdlib/option
+  `ignore-patterns`), `exptostd`, `fatcontext`, `forcetypeassert`,
+  `gocheckcompilerdirectives`, `gochecknoinits`, `gochecksumtype`, `gocritic`,
+  `goprintffuncname`, `intrange`, `iotamixing`, `loggercheck`, `makezero`,
+  `mirror`, `modernize`, `musttag`, `nilerr`, `nilnesserr`, `nilnil`, `noctx`,
+  `nolintlint`, `nosprintfhostport`, `perfsprint`, `prealloc`, `predeclared`,
+  `promlinter`, `protogetter`, `reassign`, `recvcheck`, `revive`, `sloglint`,
+  `spancheck`, `unconvert`, `unparam`, `usestdlibvars`, `wastedassign`.
+- **Complexity & structure:** `cyclop` (`max-complexity: 15`,
+  `package-average: 8.0`), `gocognit` (`min-complexity: 15`), `funlen`
+  (`60` lines / `40` statements), `nestif`, `decorder`, `funcorder`, `dupl`,
+  `dupword`, `embeddedstructfieldcheck`, `goconst`, `godot`, `godox`,
+  `gomoddirectives`, `iface`, `inamedparam`, `interfacebloat` (`max: 8`),
+  `misspell` (`locale: US`), `mnd`, `nonamedreturns`, `tagalign`, `whitespace`,
+  `wsl_v5`, and `wrapcheck` (**app profile**; disable in **library profile**
+  when returning sentinel errors directly for `errors.Is`).
+- **Test rigor:** `paralleltest`, `testableexamples`, `testifylint`,
+  `testpackage`, `thelper`, `tparallel`, `usetesting`.
+- **Intentionally omitted:** `gochecknoglobals` (conflicts with sentinel
+  errors), `ireturn` (conflicts with functional options returning unexported
+  types), `varnamelen` (noisy on idiomatic short Go names), and redundant
+  aliases (`gocyclo`, `lll`, `nakedret`, `nlreturn`, `noinlineerr`).
 
 ### Exclusion hygiene (zero `//nolint` policy)
 
 - Do **not** scatter `//nolint` comments across Go source files.
-- Keep `_test.go` exclusions minimal (`forbidigo`, `gosec`, `noctx` where test
-  fixtures legitimately use `time.Sleep`, temp files, or helper commands).
+- Keep `_test.go` exclusions narrow: allow table-driven fixtures and test
+  helpers (`dupl`, `err113`, `exhaustruct_v5`, `forbidigo`, `funlen`,
+  `goconst`, `gosec`, `mnd`, `wrapcheck`) while keeping `errcheck`,
+  `bodyclose`, and `noctx` enforced in tests.
 - Exclude generated files (`_templ.go`, `*.pb.go`, etc.) only from hand-style
   linters, and verify them with a dedicated regeneration drift check in CI.
-- Any rare, genuinely justified `gosec` or `contextcheck` exception belongs in
-  `.golangci.yml` under `linters.exclusions.rules` scoped to the exact file path
-  and rule ID with a comment explaining why — where `Guardrail audit` reviews
-  every change.
+- Any rare, genuinely justified exception belongs in `.golangci.yml` under
+  `linters.exclusions.rules` scoped to the exact file path and rule/message
+  with a comment explaining why — where `Guardrail audit` reviews every change.
+- Always run `golangci-lint config verify` after editing `.golangci.yml`.
 
 ## 3. AST Architecture Boundary Tests (`boundary_test.go`)
 
