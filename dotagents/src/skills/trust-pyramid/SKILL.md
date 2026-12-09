@@ -49,11 +49,37 @@ Three operating principles guide every change:
   (`govulncheck`, `deadcode`, `go mod tidy -diff`, a bypass grep) proves
   something only once. Each probe ships as a `make` target that local runs and
   CI both execute, so the evidence regenerates on every change.
+- **Lint errors are instructions.** Every custom `depguard` and `forbidigo`
+  rule names the replacement to use, not just what is banned, so agents fix
+  the root cause on the first try.
+- **Deny by default; loosen narrowly with justification.** Start every repo at
+  maximum strictness (`unsafe`, `os/exec`, `flag`, `math/rand*`, `log`,
+  `fmt.Print*`, `time.Sleep`, `http.DefaultClient` all banned by default).
+  When a real use case needs a restricted capability (e.g., `os/exec` for an
+  `ffmpeg` wrapper), justify it to the maintainer and carve out only the exact
+  file or folder — never loosen a guardrail project-wide.
 
 This version targets **Go repositories** ([Go guardrails](references/go.md),
+[strict `.golangci.yml` v2 template](references/golangci-strict.yml),
 [testing layers](references/testing-layers.md),
 [tamper-evident guardrails](references/guardrails.md)). Future language adapters
 follow the same five-stage workflow and add their own `references/<lang>.md`.
+
+### Companion skills (day-to-day loop)
+
+`trust-pyramid` hardens a repository's foundation. Pair it with these skills to
+keep the pyramid intact on every change:
+
+- `principles` — Brian's core engineering principles (stdlib-first, core-first
+  thin wrappers, zero-suppression, oracle independence).
+- `correct` — Turn any recurring agent mistake into a deterministic check
+  (architecture -> types -> lint -> test -> docs last).
+- `no-prose` & `no-comments` — Move enforceable prose rules into checks and
+  strip slop/justification comments.
+- `architect`, `what-breaks`, `red-team` — Shape types/boundaries before
+  coding, trace cross-module impact, and run evidence-backed adversarial review.
+- `verify-app` — Build and maintain a project-local runtime verification driver
+  and feature map.
 
 ---
 
@@ -135,11 +161,18 @@ before:
   import DAG in an AST `boundary_test.go`, enforce zero `//nolint` directives,
   and add `depguard` rules restricting `os/exec`, `unsafe`, `math/rand`, and
   `flag` to their exact legitimate locations.
-- **Wave 4 — Strict correctness, security & dead-code checks:** Turn on `gosec`,
-  `forbidigo`, `bodyclose`, `noctx`, `contextcheck`, `exhaustive`, `nilerr`,
-  `nilnil`, `unparam`, `thelper`, `nolintlint`, `govulncheck`, and `deadcode`.
-  Fix every real finding cleanly in source; document only genuinely unavoidable
-  tool-level exclusions narrowly in `.golangci.yml` (zero `//nolint`).
+- **Wave 4 — Strict correctness, security, complexity & dead-code checks:**
+  Adopt the explicit strict v2 config in
+  [references/golangci-strict.yml](references/golangci-strict.yml) (`gosec`,
+  `forbidigo`, `bodyclose`, `noctx`, `contextcheck`, `containedctx`, `err113`,
+  `exhaustive`, `exhaustruct_v5`, `modernize`, `unqueryvet`, `nilerr`,
+  `nilnesserr`, `nilnil`, `unparam`, `thelper`, `testpackage`, `paralleltest`,
+  `cyclop`, `gocognit`, `funlen`, `nolintlint`, plus `govulncheck` and
+  `deadcode`). On large legacy repos, split Wave 4 into **4a (correctness &
+  security)** and **4b (complexity, `exhaustruct_v5`, `err113`, `wrapcheck`)**
+  so each PR stays small. Fix every real finding cleanly in source; document
+  only genuinely unavoidable tool-level exclusions narrowly in `.golangci.yml`
+  (zero `//nolint`).
 - **Wave 5 — Contract & regression tests:** Lock the repository's **current**
   public contracts as-is (CLI commands/exit codes, HTTP routes/headers/auth,
   RPC/MCP schemas, exported library contracts) before refactoring anything, and

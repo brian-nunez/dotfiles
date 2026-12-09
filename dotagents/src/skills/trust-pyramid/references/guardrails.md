@@ -38,11 +38,13 @@ and in CI, paired with throwaway-repo unit tests
 - Output:
   - Clean exit `0` when no guardrails or bypasses were touched.
   - Loud Markdown or CLI alarm listing every changed guardrail file and bypass
-    line, plus a 3-point reviewer checklist:
+    line, plus a 4-point reviewer checklist:
     1. **Why** is this deterministic rule, linter, boundary, workflow, or bypass
        changing?
     2. Does it **tighten** or **loosen** enforcement?
-    3. Apply the `guardrail-approved` label (or set `GUARDRAIL_APPROVED=true`
+    3. If it loosens anything, is it scoped to the **exact file or folder**
+       that justified it (never project-wide)?
+    4. Apply the `guardrail-approved` label (or set `GUARDRAIL_APPROVED=true`
        locally) once reviewed and approved.
   - Exit `1` unless explicitly approved (`GUARDRAIL_APPROVED=true`).
 
