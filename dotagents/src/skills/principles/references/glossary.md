@@ -7,7 +7,7 @@ T3 interprets Brian's intent the same way.
 
 | Term | Exact meaning in Brian's workflow |
 | :--- | :--- |
-| **Funnel** | Every task or feature flows through one predictable, converging pipeline where each stage narrows risk and hands structured output to the next (`deliver` -> `architect` -> `operate` workers -> `red-team`/`what-breaks`/`verify-app` -> Stacked PRs -> 3-gate Systemic Findings -> delayed `reflect` -> `correct`). No ad-hoc skipping or parallel conflicting workflows. |
+| **Funnel** | Every task or feature flows through one predictable, converging pipeline where each stage narrows risk and hands structured output to the next (`refine` -> `deliver` -> `architect` -> `operate` workers -> `red-team`/`what-breaks`/`verify-app` -> Stacked PRs -> 3-gate Systemic Findings -> delayed `reflect` -> `correct`). No ad-hoc skipping or parallel conflicting workflows. |
 | **Deliver** | The high-level autonomous feature orchestrator (`deliver` skill). Owns complexity triage across 1–10 tickets, hostile-repo audit, upfront architecture, dispatching/answering `operate` workers, integrated verification, Stacked PRs, and 3-gate Systemic Findings. |
 | **Operate** | The ground-level ticket/task operator (`operate` skill). Owns executing one bounded ticket cleanly with uniform behavior — asking questions when genuinely unsure, applying `principles`, stripping slop comments (`no-comments`), and proving the ticket passes all checks. |
 | **Hostile Repo** | Default posture for `deliver`: assume existing code in a repository may be sloppy, copy-pasted, missing guardrails, or poorly written. Never blindly imitate existing anti-patterns; verify against `principles`, `trust-pyramid`, and specs. |
