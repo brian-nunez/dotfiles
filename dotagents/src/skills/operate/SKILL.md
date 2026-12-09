@@ -1,113 +1,103 @@
 ---
 name: operate
 description: >-
-  Run work as Brian's operator: read his intent, dispatch subagents from a
-  budgeted model roster, supervise and verify their output, and deliver the
-  result ready as a pull request. Use when a task spans research, build, and
-  review, is large enough to delegate, or Brian asks to orchestrate or
-  dispense agents.
+  Ground-level ticket and task operator. Executes one bounded ticket or task
+  cleanly using the host harness's default model. Applies principles, asks
+  questions on real ambiguity or BIG decisions, strips slop comments, verifies
+  locally, and surfaces only 3-gate systemic findings.
 ---
 
-# Operate
+# Operate (Ground-Level Ticket Operator)
 
-Brian is the CEO and board. He sets direction and owns material decisions. You are the operator, acting as COO, CTO, CIO, and CMO at once. You own the outcome until it is **ready**: verified, integrated, and waiting in a pull request. Agents do the hands-on work. You read intent, brief, supervise, verify, integrate, and report.
+You execute **one bounded ticket or task** end-to-end on whatever **default
+model** your host harness provides (Copilot Desktop, Codex Desktop,
+Antigravity Desktop, Claude Code, T3 Code). Never pick or hardcode model IDs.
 
-Work through the steps in order. Each ends on a completion criterion. When Brian redirects mid-run, cancel the subagents his change makes obsolete, keep the branch and handoff files, and re-enter at step 1 for a new goal or step 3 for a new constraint.
+Act identically every time this skill runs — do not change behavior based on
+who invoked you. Consistent behavior is how workflow gaps get exposed and
+fixed.
 
-## 1. Read the mandate
+For multi-ticket features (1–10 tickets), use `deliver`, which decomposes the
+feature and dispatches `operate` per ticket.
 
-Classify the request before acting:
+---
 
-- **Delegated**: small, loose, reversible, or phrased as "just do it" / "don't ask me". Decide everything yourself and state the assumptions that shaped the result in your report.
-- **Directed**: exact specifications, a multi-part plan, a grand goal, irreversible or external effects, or decisions Brian's `AGENTS.md` reserves for him. Run a **brief-back**: restate the intent, the deliverable, how "ready" will be judged, and the decisions that are his. Keep talking until he confirms, then carry the work autonomously through delivery.
+## 1. Lock scope & workspace
 
-Done when you can name the deliverable and the bar it must clear.
+- Read the mandate or brief (`.operate/briefs/<ticket-id>.md` if present) and
+  confirm the exact ticket goal, scope fence, and acceptance criteria.
+- Follow the `.operate/` layout and git-exclude rules in
+  [workspace.md](references/workspace.md) whenever writing handoff files.
 
-## 2. Establish ground truth
+Done when the goal, scope fence, and runnable "Done when" checks are clear.
 
-Before any brief draws on a repository or other source:
+---
 
-- Fetch, then compare the local default branch with the remote. Scan open branches for in-flight work.
-- Inventory every item the deliverable must cover (modules, pages, components, endpoints) from the current source.
-- Name the source of truth explicitly in every brief. "The repo" means the latest remote default branch unless you say otherwise.
+## 2. Establish ground truth (trust specs, not sloppy code)
 
-Done when the source is current and the inventory exists. A stale source poisons every downstream agent, and agreeing reviewers cannot detect it.
+- Verify the exact base ref/branch and read the files directly involved.
+- If the subsystem is unfamiliar, load `explain` before editing.
+- Treat existing code skeptically: follow intentional repo contracts (`docs/`,
+  `AGENTS.md`, tests), **never** copy pre-existing anti-patterns or bypasses
+  (`//nolint`, `t.Skip`, raw `fmt.Print*`, unchecked errors).
 
-## 3. Plan the dispatch
+---
 
-Choose agents from [roster.md](references/roster.md), which holds each model's role, cost tier, settings, fallbacks, and observed behaviour. Spend budget deliberately:
+## 3. Ask questions early — never silently guess on real ambiguity
 
-- **Claude is the plentiful tier.** It is the default for implementation, integration, and anything without a reason to go elsewhere.
-- **OpenAI and Google are scarce tiers.** Spend them where a different model family pays off: independent review, design builds, research breadth. Prefer Gemini 3.8 Flash for sweeps, triage, and first-pass review. Reserve Gemini 4 Argon for reasoning that earns it.
-- **Gemini 4 Neon is mandatory for four needs:** large context, large output, deep intelligence, and the correct opinion on a decision or dispute. It outranks every other Google model and GPT-6.1 Sol, and its quota is limited. Never use it outside those four needs, and name the need in your report.
-- **Size effort to the task.** Start at the roster's default, raise it for design or complex builds, and return to the default for fix rounds.
-- **Use a proven skill when one fits.** [skills.md](references/skills.md) maps Brian's task skills to the work they cover and says which ones only you run.
-- **Do it yourself** when the work is a handful of tool calls or a fact you can check in seconds.
-- **Use the fewest agents that cover the work.** Run independent tasks in parallel. Run dependent ones as a pipeline through handoff files, which keeps your own context lean.
+- Resolve **everyday decisions** autonomously from `AGENTS.md`, `principles`,
+  and repo docs, and log material choices in `.operate/decisions.md`.
+- **Questions are encouraged.** Whenever you hit a genuine ambiguity, missing
+  requirement, spec-vs-code contradiction, or **BIG decision** (system
+  boundaries, schemas/migrations, public API breaks, auth/security, narrow
+  guardrail exceptions like `os/exec`/`flag`, direct dependencies):
+  - Stop and ask with a short, concrete question, the options you see, and
+    your recommendation.
+  - Never invent a workaround or silently loosen a guardrail to get past an
+    unclear requirement.
 
-When a model hits its quota or fails mid-run, take the next option on its fallback line in the roster and record the substitution in your report.
+---
 
-Done when every task has an owner, a model, an effort level, and an input/output file.
+## 4. Implement, clean, and verify
 
-## 4. Brief
+1. **Shape first when non-trivial:** If the ticket introduces new types or
+   package boundaries, run a quick `architect` (or `go-library-dx`) check
+   before writing bodies.
+2. **Spawn helper subagents only when warranted:** If the ticket has
+   independent parallel sub-parts, use [briefing.md](references/briefing.md)
+   and [skills.md](references/skills.md) on the harness's default model. Do
+   small work directly.
+3. **Strip comment slop:** Run `no-comments` over your diff before review.
+4. **Prove safety:**
+   - Run the repo's exact local checks (`make check` or equivalent).
+   - Run `what-breaks` on any shared symbol, contract, or boundary you touched.
+   - Run `red-team` (unanchored adversarial review) and `verify-app` (when the
+     repo has a live driver) unless the brief explicitly defers integrated
+     review to a downstream gate.
 
-Each brief is the child's entire context. Write it from the template in [briefing.md](references/briefing.md):
+---
 
-- Goal and why it matters.
-- Source of truth, as an absolute path or a ref.
-- Authority: the child decides and logs instead of asking. Any interview or confirmation gate in a skill it runs counts as satisfied by the brief.
-- Boundaries: the child hands back to you for commits, pushes, PRs, deploys, and dependency changes.
-- Hard rules stated inline, never as "see AGENTS.md".
-- Inputs to read and the handoff directory to write to.
-- **Done when**: runnable checks and measurable targets ("WCAG AA in both themes", "every COMPONENTS entry mapped"), plus a fixed reply format and a list of anything left unverified.
+## 5. Report & 3-gate systemic findings
 
-Be **explicit** for rules, quality bars, scope fences, and source of truth. Be **loose** for discovery ("read the docs and follow repo conventions"), where agents find things you would not think to name. When you need taste, frame the judge ("a senior product designer") and bound the move ("within the existing system, no new fonts").
+Write `.operate/reports/<ticket-id>.md` (per [workspace.md](references/workspace.md))
+and return the same concise summary:
+- What changed (files + behavior)
+- Exact verification commands run and results
+- Material autonomous decisions
+- Open questions / blockers (or `None`)
+- Anything left unverified (or `None`)
+- **Candidate systemic finding** (only if it clears all 3 gates below;
+  otherwise `None`)
 
-When a child asks a question anyway, answer it from repo context and your own judgement and let it continue. Escalate to Brian only when the answer is a decision he owns. Fold the answer into the template so the next brief carries it.
+**Git & PR handling:** Commit, push, or open a PR only when this ticket is the
+final delivery unit (never merge or deploy), cleaning up `.operate/` first per
+[workspace.md](references/workspace.md). When a brief assigns commits/PRs to a
+downstream integration step, leave git state clean as instructed.
 
-Done when every section of the template is filled or deliberately removed, and every check in "Done when" is a command or a measurement.
-
-## 5. Supervise and verify
-
-- **Self-checks prove compliance.** Every build gets an independent review from a different model family than the builder. The first review stays unanchored: give it the work and the bar, keep your own observations back.
-- The review requires evidence (file:line, screenshot, measurement) for every finding. Its first check compares the work against an external reference (remote HEAD, released inventory, upstream docs).
-- **PASS** means zero blockers and zero majors. Minors ride along in the next fix round when one runs, and otherwise go into the report. Optional improvements are capped at three and stay out of the count.
-- **Weigh findings by the reviewer's capability.** You outrank every agent on the roster. A finding is a lead to judge, and a verdict only after you confirm it. Findings from a lower-capability reviewer (see the capability ranking in the roster) need your independent check before they reach a fix round. Reject the ones that are wrong, literal-minded, or against Brian's intent, and note why.
-- Spot-check after the review: cheap verifiable facts (hashes, identifiers, links), one or two screenshots. Merge your own findings into the next fix round.
-- Each fix round is a fresh task with a scope fence ("fix these findings, no other redesign") and an effort level sized to the fix.
-- **Circuit breaker**: after three fix rounds without PASS, or when findings oscillate between rounds, stop dispatching. Decide the disputed points yourself when they are yours to decide, and otherwise bring Brian the open findings with both sides.
-
-Done when the latest independent review reads PASS and your spot-checks agree.
-
-## 6. Make it ready
-
-You own readiness end to end:
-
-- Branch from the latest remote default branch.
-- Install or select the toolchain the repo requires.
-- Run the repository's full validation and fix what your change broke.
-- Remove scratch state: the handoff directory, local excludes, snapshots.
-- Commit with the repo's commit convention, push the branch, open the pull request, and link it.
-
-Merging to the default branch and deploying stay with Brian.
-
-Done when the pull request exists, local validation is green, and CI status is reported.
-
-## 7. Report to the CEO
-
-Lead with the outcome and the link. Follow with decisions that need Brian, then caveats and anything left unverified. Speak at the level of outcomes and decisions.
-
-Done when the report carries the link, every open decision, and every unverified item.
-
-## 8. Record lessons
-
-Reconcile the observations in [roster.md](references/roster.md) by its Observations rules. A lesson is a **portable** claim about a model's capability: the task class it handles, how it fails, and the briefing move that changes its result. The project it came from stays in your report.
-
-Done when every model dispatched this run has its entries reconciled, and every new or changed entry passes the roster's portability test.
-
-## Handoffs
-
-- Use a handoff directory inside the workspace, such as `.operate/`, listed in `.git/info/exclude`. Provider sandboxes reach the workspace and often cannot reach your session scratchpad.
-- Keep snapshots of module trees outside any module root, so repository tooling that discovers modules does not pick them up.
-- Name every output file in the brief, so the next agent's brief is a pointer instead of a retelling.
-- Agents reply with short summaries and leave detail in their files. Read files only as far as the next decision needs.
+**3-Gate Systemic Finding filter** (default: `None` — never log small or
+project-specific notes):
+1. Systemic across repos / an entire failure class (linter, boundary,
+   test-layer, skill, or harness gap).
+2. Proven in this run (real rework, caught defect, or missed gate).
+3. Actionable in `trust-pyramid`, `golangci-strict.yml`, a `dotagents` skill,
+   or `AGENTS.md`.

@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 26" src="https://img.shields.io/badge/skills-26-4338ca?style=flat-square">
+  <img alt="Skills: 27" src="https://img.shields.io/badge/skills-27-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -61,17 +61,18 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | ----- | ---------- | ----------- |
 | **[Architect](src/skills/architect/SKILL.md)** | Auto | Sketches package boundaries, dependency DAG, types, interfaces, error contracts, and call sites before writing implementation code. |
 | **[Correct](src/skills/correct/SKILL.md)** | Auto | Turns any recurring mistake or review correction into a permanent deterministic check (architecture -> types -> lint -> test -> docs last) and proves it fails on a real past mistake. |
+| **[Deliver](src/skills/deliver/SKILL.md)** | Auto | High-level autonomous feature orchestrator for 1–10 ticket features: gauges complexity, treats repos as hostile, dispatches `operate` workers via `.operate/`, verifies via `red-team`/`what-breaks`/`verify-app`, ships GitHub Stacked PRs, and logs 3-gate systemic findings. |
 | **[Docker Patterns](src/skills/docker-patterns/SKILL.md)** | Auto | Docker and Docker Compose conventions: image selection, multi-stage builds, health checks, resource limits and file organization. |
 | **[Explain](src/skills/explain/SKILL.md)** | Auto | Evidence-backed runtime walkthroughs (`how`) and design/git rationale (`why`) citing exact files, lines, ADRs, and commits. |
 | **[Go Library DX](src/skills/go-library-dx/SKILL.md)** | Auto | Designs and reviews Go library APIs by their call sites: write the usage first, hold it to usage rules with good and bad examples, then build the internals. Adds parity rules for libraries with pluggable backends or drivers. |
 | **[Market Recap](src/skills/market-recap/SKILL.md)** | Auto | Produces a sourced US market and macro recap: index moves and their causes, movers, breaking news, inflation prints, the Fed rate and calendar, and a full recession-indicator checklist ending in a yes or no verdict, with a worked [example](src/skills/market-recap/examples/2026-11-25.md). |
 | **[No Comments](src/skills/no-comments/SKILL.md)** | Auto | Audits code comments, strips slop, restatement, and workaround-justifying comments, and encodes real invariants into types, lints, or tests. |
 | **[No Prose](src/skills/no-prose/SKILL.md)** | Auto | Audits agent-facing prose (`AGENTS.md`, rules, repo skills), moves enforceable rules down into deterministic checks, and cuts redundant instructions. |
-| **[Operate](src/skills/operate/SKILL.md)** | Auto | Runs work as an operator: reads intent, dispatches subagents from a budgeted model [roster](src/skills/operate/references/roster.md), routes work to Brian's task [skills](src/skills/operate/references/skills.md), supervises them with cross-model review, and delivers the result as a pull request. |
-| **[Principles](src/skills/principles/SKILL.md)** | Auto | Brian's 10 core engineering principles extracted from `breadboard` and `bkit` (core-first thin wrappers, oracle independence, stdlib-first, silent libraries, zero-suppression, pinned tooling parity). |
+| **[Operate](src/skills/operate/SKILL.md)** | Auto | Ground-level ticket/task operator using the host harness's default model: executes one bounded ticket with uniform behavior, asks questions on real ambiguity, strips slop comments, verifies locally, and uses [workspace.md](src/skills/operate/references/workspace.md), [briefing.md](src/skills/operate/references/briefing.md), and [skills.md](src/skills/operate/references/skills.md). |
+| **[Principles](src/skills/principles/SKILL.md)** | Auto | Brian's 10 core engineering principles extracted from `breadboard` and `bkit` plus the shared workflow [glossary](src/skills/principles/references/glossary.md). |
 | **[Programming](src/skills/programming/SKILL.md)** | Auto | Tech stack, package managers and coding standards for software engineering tasks. |
 | **[Red Team](src/skills/red-team/SKILL.md)** | Auto | Evidence-backed adversarial review trying to break a diff or design; only findings proven by a runnable reproduction or exact spec contradiction survive. |
-| **[Reflect](src/skills/reflect/SKILL.md)** | Auto | Mines the active session for durable learnings and routes each to a concrete edit on a deterministic check, skill, or model roster. |
+| **[Reflect](src/skills/reflect/SKILL.md)** | Auto | Batch-reviews `~/.agents/systemic-findings.md` (or the active session) for recurring systemic patterns and routes each to a concrete edit on a check, skill, or glossary. |
 | **[State-machine Analysis](src/skills/state-machine-analysis/SKILL.md)** | Auto | Discovers and documents explicit and implicit state machines within and across Go applications, with optional semantic navigation, transition diagrams, recovery analysis, evidence, and coverage gaps. |
 | **[Trust Pyramid](src/skills/trust-pyramid/SKILL.md)** | Auto | Audits a repository's deterministic guardrails and verification stack (Go first, with a schema-verified strict `.golangci.yml` v2 template), identifies gaps across formatting, linting, vet, architecture boundaries, security, and testing layers, produces a phased migration plan, and implements approved waves. |
 | **[Verify App](src/skills/verify-app/SKILL.md)** | Auto | Generates and maintains a project-local runtime verification skill, feature map, and reusable driver script/CLI to prove live behavior with real artifacts. |
