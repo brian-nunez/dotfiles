@@ -69,8 +69,8 @@ One bullet per material everyday decision or BIG decision escalation:
 ## Open Questions / Blockers
 - <question with options + recommendation, or "None">
 
-## Unverified
-- <anything not run, or "None">
+## Unverified / Deferred
+- `<check or operation>` | **Expected:** <observable result> | **Owner:** <who runs it / blocker> (or "None")
 
 ## Candidate Systemic Finding (3-Gate)
 - <finding clearing all 3 gates, or "None">

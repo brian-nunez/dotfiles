@@ -121,16 +121,36 @@ funnel before any PR is opened:
 3. **Impact proof (`what-breaks`):** Trace callers, build tags, persisted
    state, and API compatibility outside the diff and prove safety by running
    real checks.
-4. **Live verification (`verify-app`):** If the repo has a live verification
-   driver or web/CLI/MCP surface, run it and inspect real artifacts.
-5. **Full local CI gate:** Run the repo's full check command (`make check` or
+4. **Behavior-matched acceptance check (`verify-app` or direct proof):**
+   - For a CLI, HTTP/API, web UI, or MCP behavior change: run the existing
+     `verify-app` driver — or exercise the real built surface directly when no
+     driver exists — on the exact affected operation and assert its observable
+     result. Simply starting the binary or loading a page is not enough.
+   - For a library change: exercise the changed exported behavior through a
+     real caller or contract test.
+   - The check must distinguish the requested behavior from the old or broken
+     behavior.
+5. **Reconcile deferred worker checks:** Read `## Unverified / Deferred` in
+   every `.operate/reports/*.md`. Close each deferred check by recording who
+   ran it, what they observed, and which revision (commit SHA) they tested. If
+   integration changed the behavior under check, rerun it on the integrated
+   revision.
+6. **Full local CI gate:** Run the repo's full check command (`make check` or
    equivalent) on every commit/slice.
-6. **Circuit breaker:** After 3 fix rounds without PASS, or if findings
+7. **Circuit breaker:** After 3 fix rounds without PASS, or if findings
    oscillate, stop dispatching. Resolve owned decisions yourself; otherwise
    escalate to Brian with both sides and concrete evidence.
 
-Done when `red-team` reads PASS, `what-breaks` is green, and local CI checks
-pass with zero bypasses.
+Done when `red-team` reads PASS, `what-breaks` is green, every behavior-matched
+acceptance check and deferred check is closed (earlier worker evidence counts
+when integration did not modify that behavior; rerun on the integrated revision
+if it did), and local CI checks pass with zero bypasses.
+
+**What `unverified` blocks:** If a required acceptance check fails or cannot
+run, `deliver` has **not** passed — even if CI is green. Report the exact
+blocker and keep the feature incomplete. Never silently open a ready PR with an
+unverified required check; ask Brian explicitly if he wants an incomplete draft
+PR handed off instead.
 
 ---
 
@@ -191,9 +211,12 @@ If nothing clears all 3 gates: append nothing and report
 
 Lead with the outcome and PR link(s) (listing the stack order if stacked).
 Follow with:
-- **Verification:** exact commands run and results
+- **Verification:** exact commands run and results, plus for behavior changes
+  the acceptance operation run, expected result, observed result, and tested
+  revision (and closure details for every check deferred by a worker)
 - **Decisions made autonomously:** only assumptions that materially shaped the
   result
 - **Decisions needing Brian:** any open BIG decisions (or `None`)
 - **Systemic findings:** 3-gate items logged (or `None`)
-- **Unverified / caveats:** anything that could not be run locally
+- **Unverified / caveats:** anything that could not be run locally (explicitly
+  noting if any required check blocked completion)
