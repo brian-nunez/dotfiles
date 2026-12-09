@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 29" src="https://img.shields.io/badge/skills-29-4338ca?style=flat-square">
+  <img alt="Skills: 34" src="https://img.shields.io/badge/skills-34-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -65,6 +65,7 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[Docker Patterns](src/skills/docker-patterns/SKILL.md)** | Auto | Docker and Docker Compose conventions: image selection, multi-stage builds, health checks, resource limits and file organization. |
 | **[Explain](src/skills/explain/SKILL.md)** | Auto | Evidence-backed runtime walkthroughs (`how`) and design/git rationale (`why`) citing exact files, lines, ADRs, and commits. |
 | **[Go Library DX](src/skills/go-library-dx/SKILL.md)** | Auto | Designs and reviews Go library APIs by their call sites: write the usage first, hold it to usage rules with good and bad examples, then build the internals. Adds parity rules for libraries with pluggable backends or drivers. |
+| **[Human Writing](src/skills/human-writing/SKILL.md)** | Auto | Cuts AI writing tells (em dashes, semicolons, filler, vague hype, ownership framing, and "not X, it's Y" contrasts) and rewrites prose into plain, direct English. |
 | **[Market Recap](src/skills/market-recap/SKILL.md)** | Auto | Produces a sourced US market and macro recap: index moves and their causes, movers, breaking news, inflation prints, the Fed rate and calendar, and a full recession-indicator checklist ending in a yes or no verdict, with a worked [example](src/skills/market-recap/examples/2026-11-25.md). |
 | **[No Comments](src/skills/no-comments/SKILL.md)** | Auto | Audits code comments, strips slop, restatement, and workaround-justifying comments, and encodes real invariants into types, lints, or tests. |
 | **[No Prose](src/skills/no-prose/SKILL.md)** | Auto | Audits agent-facing prose (`AGENTS.md`, rules, repo skills), moves enforceable rules down into deterministic checks, and cuts redundant instructions. |
@@ -83,11 +84,15 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[Decommissioning](src/skills/decommissioning/SKILL.md)** | Manual | Procedures for tearing down infrastructure, services, databases and networks. |
 | **[Dude](src/skills/dude/SKILL.md)** | Manual | Restates the last message in plain human language, with no jargon. |
 | **[Infrastructure and Networking](src/skills/infrastructure-and-networking/SKILL.md)** | Manual | Guidelines for deploying, managing and securing servers, networks and services. |
+| **[Lock In](src/skills/lock-in/SKILL.md)** | Manual | Teaches the established expert vocabulary and neighboring-field terms for what you are building, surfaces omitted concerns, and rewrites your description with sharper words. |
 | **[Messaging Architecture](src/skills/messaging-architecture/SKILL.md)** | Manual | Shapes an audience-first message before writing slides, diagrams, a talk track or a document. |
 | **[Project Bootstrapping](src/skills/project-bootstrapping/SKILL.md)** | Manual | How new projects are scaffolded: Go API templates, the BKit library ecosystem, JS/TS setup and build tooling. |
 | **[Project Foundations](src/skills/project-foundations/SKILL.md)** | Manual | Interviews you, then lays or completes a repository's language-agnostic foundations: AGENTS.md, MADR decision records, LICENSE, .gitignore, .gitattributes, CODEOWNERS, project skills, optional APM and the README. |
+| **[Prove](src/skills/prove/SKILL.md)** | Manual | Creates and maintains project-local formal verification (TLA+/TLC or domain-fit verifiers) with mutation-tested invariants and plain-English + Mermaid shortest-bug-path reports. |
 | **[Refine](src/skills/refine/SKILL.md)** | Manual | Read-only, platform-agnostic drafting aid: inspects the repo when present, deepens rough prompts/stories/issues without bloating scope, flags untestable criteria, drafts single-behavior Given/When/Then criteria and domain edge cases, and surfaces unsettled open questions. |
 | **[Relational Row Claims](src/skills/relational-row-claims/SKILL.md)** | Manual | Claim columns, indexing and locking syntax for workers that claim rows from a relational table. |
+| **[Royale](src/skills/royale/SKILL.md)** | Manual | Spawns 2–3 competing candidates on the same task using the harness default model, scores them with an unanchored judge, picks the strongest base, grafts the best ideas by hand, and verifies the result. |
+| **[Yo](src/skills/yo/SKILL.md)** | Manual | Read-only plain-English catch-up (in `dude`'s voice) summarizing what changed and laying out every waiting decision with enough context to decide from one reply. |
 
 ## Supported agents
 
