@@ -11,6 +11,7 @@ Two skills are manual (`disable-model-invocation: true`), so the harness will no
 | `deliver` | High-level autonomous feature orchestrator (1–10 tickets, hostile repo audit, Stacked PRs, 3-gate systemic findings) | **Feature orchestrator** |
 | `explain` | Evidence-backed runtime walkthroughs (`how`) and design/git rationale (`why`) | Orchestrator, operator, or subagent |
 | `go-library-dx` | Designing or reviewing a Go library's public API by its call sites | **Orchestrator (`deliver`) or standalone `operate`** |
+| `human-writing` | Cutting AI writing tells and rewriting docs, READMEs, ADRs, and PR descriptions into plain, direct English | Orchestrator, operator, or subagent |
 | `market-recap` | A sourced market move, inflation, Fed, and recession-indicator report with a yes or no recession verdict | Operator or subagent |
 | `messaging-architecture` (manual) | Shaping the full message of an idea or an entire project before slides, docs, or a talk | **Orchestrator / interactive only.** It interviews Brian and sets the narrative |
 | `no-comments` | Stripping slop/restatement/hack comments and encoding claimed invariants | `operate` worker or subagent |
