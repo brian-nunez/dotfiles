@@ -14,7 +14,8 @@ Ten non-negotiable engineering principles that shape how Brian builds
 applications, libraries, and high-trust repositories. Every principle below
 pairs with a concrete way to verify or enforce it — when a principle is
 violated repeatedly, push it down into a linter, AST test, or CI gate using
-the `correct` skill.
+the `correct` skill. Shared workflow vocabulary lives in
+[references/glossary.md](references/glossary.md).
 
 ---
 

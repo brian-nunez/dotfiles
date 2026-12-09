@@ -1,53 +1,47 @@
 ---
 name: reflect
 description: >-
-  Mine the active session or recent work for durable learnings — recurring
-  mistakes, tooling gotchas, briefing moves, or workflow friction — and route
-  each one to a concrete edit on a deterministic check, skill, or model roster.
-  Use at the end of a non-trivial task or when Brian says "reflect".
+  Review ~/.agents/systemic-findings.md (delayed batch reflection across
+  weeks) or mine the active session for durable systemic learnings, and route
+  each pattern to a concrete edit on a deterministic check, skill, glossary,
+  or AGENTS.md. Use weekly/bi-weekly or when Brian says "reflect".
 ---
 
-# Reflect (Route Learnings Into Durable Edits)
+# Reflect (Delayed & Session Systemic Learning)
 
-Session insights vanish the moment a chat closes unless they are encoded
-somewhere durable. Never write a throwaway retrospective document; route every
-real learning to the lowest-layer artifact that will prevent the same friction
-next time.
+The highest-leverage insights appear **over time** when the same guardrail gap
+shows up across multiple runs and repos, not from reacting to every small
+incident on the spot. Never write a throwaway retrospective; route recurring
+patterns to the lowest deterministic layer.
 
-## 1. Mine the session for concrete signals
+## 1. Choose the input source
 
-Review what actually happened in this task or session:
-- **Corrections from Brian:** Any time Brian redirected approach, taste, or
-  scope.
-- **Tooling / CI surprises:** Schema mismatches, flaky container/CI behavior,
-  version drift, or broken commands.
-- **Agent / model behavior:** Where a model or subagent succeeded cleanly or
-  failed predictably (portable capability lessons, not one-off project facts).
-- **Repeated manual steps:** Any probe, check, or command run by hand more
-  than once.
+- **Batch mode (preferred, weekly/bi-weekly):** Read
+  `~/.agents/systemic-findings.md` and cluster repeated guardrail, linter,
+  boundary, test-layer, or skill failures across repos and dates.
+- **Session mode:** Mine the active session for genuine systemic signals
+  (repeated corrections from Brian, tooling/CI traps, missing checks, or
+  workflow friction). Drop one-off project trivia and small nitpicks.
 
-Drop one-off project trivia that does not generalize.
+## 2. Route each pattern to the lowest durable layer
 
-## 2. Route each learning to the right target
-
-Every surviving learning maps to exactly one target (lowest layer wins):
-
-| Learning type | Target | Skill / Action |
+| Pattern | Target | Action |
 | :--- | :--- | :--- |
-| Repeatable code/test/architecture mistake | Repo linter, AST boundary test, or regression test | Use `correct` |
-| Repeatable manual probe or verification step | Repo `Makefile` target + CI check or `verify-app` | Update repo `Makefile` / `verify-app` |
-| Missing or unclear workflow step across repos | Existing skill in `dotagents/src/skills/<name>/` | Edit that `SKILL.md` or `references/` |
-| Portable model capability or briefing lesson | `dotagents/src/skills/operate/references/roster.md` | Reconcile per `roster.md` rules |
-| New durable engineering principle | `dotagents/src/skills/principles/SKILL.md` | Add only if backed by real code + enforcement |
+| Repeatable code, import, or test failure class | `trust-pyramid/references/golangci-strict.yml` or repo check | Encode via `correct` |
+| Missing test or verification layer across repos | `trust-pyramid/references/testing-layers.md` or `verify-app` | Update playbook / skill |
+| Recurring workflow or handoff friction | `deliver`, `operate`, or matching skill in `dotagents/src/skills/` | Surgical edit to `SKILL.md` |
+| New shared term or recurring intent distinction | `principles/references/glossary.md` | Add/refine glossary entry |
+| New durable engineering principle | `principles/SKILL.md` | Add only if backed by enforcement |
 
-## 3. Propose concrete edits and apply after approval
+## 3. Propose edits, apply after approval, and archive
 
-Present a short table:
-- **Learning** (one sentence, grounded in what happened)
+Present a compact table:
+- **Pattern** (and how many times / repos it appeared)
 - **Target file** (exact path)
-- **Proposed change** (exact rule, check, or wording edit)
+- **Proposed change** (exact check, rule, or wording edit)
 
-Keep edits small and surgical — never bloat skills with prose that belongs in
-a deterministic check (`no-prose`). Wait for Brian's approval before editing
-global `dotagents` skills or protected repo guardrails, then apply and verify
-the edited files cleanly.
+Keep edits minimal and never bloat prose (`no-prose`). Wait for Brian's
+approval before editing global `dotagents` skills or protected guardrails.
+After applying approved edits in **Batch mode**, move the resolved lines out
+of `~/.agents/systemic-findings.md` (or mark them resolved with the commit/PR)
+so the inbox stays clean.
