@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 27" src="https://img.shields.io/badge/skills-27-4338ca?style=flat-square">
+  <img alt="Skills: 28" src="https://img.shields.io/badge/skills-28-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -85,6 +85,7 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[Messaging Architecture](src/skills/messaging-architecture/SKILL.md)** | Manual | Shapes an audience-first message before writing slides, diagrams, a talk track or a document. |
 | **[Project Bootstrapping](src/skills/project-bootstrapping/SKILL.md)** | Manual | How new projects are scaffolded: Go API templates, the BKit library ecosystem, JS/TS setup and build tooling. |
 | **[Project Foundations](src/skills/project-foundations/SKILL.md)** | Manual | Interviews you, then lays or completes a repository's language-agnostic foundations: AGENTS.md, MADR decision records, LICENSE, .gitignore, .gitattributes, CODEOWNERS, project skills, optional APM and the README. |
+| **[Refine](src/skills/refine/SKILL.md)** | Manual | Read-only, platform-agnostic drafting aid: inspects the repo when present, deepens rough prompts/stories/issues without bloating scope, flags untestable criteria, drafts single-behavior Given/When/Then criteria and domain edge cases, and surfaces unsettled open questions. |
 | **[Relational Row Claims](src/skills/relational-row-claims/SKILL.md)** | Manual | Claim columns, indexing and locking syntax for workers that claim rows from a relational table. |
 
 ## Supported agents
