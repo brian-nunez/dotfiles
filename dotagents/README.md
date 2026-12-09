@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  A single install script links the same guidelines and skills into Claude Code, OpenAI Codex, Gemini / Antigravity, OpenCode and the Agent Skills standard directory, so every agent works the same way.<br>
+  A single install script links the same guidelines and skills into Claude Code, OpenAI Codex, Gemini / Antigravity, OpenCode, GitHub Copilot CLI and the Agent Skills standard directory, so every agent works the same way.<br>
   <i>By Brian Nunez.</i>
 </p>
 
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
-  <img alt="Agents: Claude Code, Codex, Gemini, OpenCode" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode-6366f1?style=flat-square">
+  <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
   <img alt="Skills: 16" src="https://img.shields.io/badge/skills-16-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
@@ -35,7 +35,7 @@
 <br>
 
 > [!WARNING]
-> **The installer replaces existing global instruction files.** `install.sh` uses `ln -sf`, so a real `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/AGENTS.md`, `~/.config/opencode/AGENTS.md` or `~/.agents/AGENTS.md` is overwritten by a symlink. Back up any of those files you want to keep before you run it.
+> **The installer replaces existing global instruction files.** `install.sh` uses `ln -sf`, so a real `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.agents/AGENTS.md` or `~/.copilot/copilot-instructions.md` is overwritten by a symlink. Back up any of those files you want to keep before you run it.
 
 <p align="center">
   <a href="#why-dotagents">Why dotagents</a> ·
@@ -87,8 +87,9 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | Gemini / Antigravity | `~/.gemini/config/AGENTS.md` | `~/.gemini/config/skills/` |
 | OpenCode | `~/.config/opencode/AGENTS.md` | Not linked |
 | Agent Skills standard | `~/.agents/AGENTS.md` | `~/.agents/skills/` |
+| GitHub Copilot CLI | `~/.copilot/copilot-instructions.md` | `~/.copilot/skills/` |
 
-Claude Code reads `CLAUDE.md` instead of `AGENTS.md`, so its link has a different name but points to the same file.
+Claude Code reads `CLAUDE.md` and GitHub Copilot reads `copilot-instructions.md` instead of `AGENTS.md`, so their links have different names but point to the same file.
 
 ## Quick start
 

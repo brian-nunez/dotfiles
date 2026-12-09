@@ -211,7 +211,7 @@ agents_linked() {
   local skill name root
 
   for name in .gemini/config/AGENTS.md .codex/AGENTS.md .claude/CLAUDE.md \
-    .config/opencode/AGENTS.md .agents/AGENTS.md; do
+    .config/opencode/AGENTS.md .agents/AGENTS.md .copilot/copilot-instructions.md; do
     [ "$(readlink "$HOME/$name" 2>/dev/null || true)" = "$src/AGENTS.md" ] || return 1
   done
 
@@ -219,7 +219,8 @@ agents_linked() {
     skill=${skill%/}
     [ -f "$skill/SKILL.md" ] || continue
     name=${skill##*/}
-    for root in .gemini/config/skills .codex/skills .claude/skills .agents/skills; do
+    for root in .gemini/config/skills .codex/skills .claude/skills .agents/skills \
+      .copilot/skills; do
       [ "$(readlink "$HOME/$root/$name" 2>/dev/null || true)" = "$skill" ] || return 1
     done
   done
@@ -247,7 +248,8 @@ install_agents() {
     "$HOME/.codex/AGENTS.md" \
     "$HOME/.claude/CLAUDE.md" \
     "$HOME/.config/opencode/AGENTS.md" \
-    "$HOME/.agents/AGENTS.md"; do
+    "$HOME/.agents/AGENTS.md" \
+    "$HOME/.copilot/copilot-instructions.md"; do
     if [ -f "$target" ] && [ ! -L "$target" ]; then
       backup "$target"
     fi
@@ -259,7 +261,8 @@ install_agents() {
   for skill in "$src"/skills/*/; do
     skill=${skill%/}
     [ -f "$skill/SKILL.md" ] || continue
-    for root in .gemini/config/skills .codex/skills .claude/skills .agents/skills; do
+    for root in .gemini/config/skills .codex/skills .claude/skills .agents/skills \
+      .copilot/skills; do
       target="$HOME/$root/${skill##*/}"
       if [ -e "$target" ] && [ ! -L "$target" ]; then
         backup "$target"

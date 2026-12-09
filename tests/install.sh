@@ -86,6 +86,8 @@ expect_link "$HOME/.config/ghostty/config" "$ROOT/ghostty/omarchy/config"
 expect_link "$HOME/.config/ghostty/themes/Monokai SublimeText" "$ROOT/ghostty/themes/Monokai SublimeText"
 expect_link "$HOME/.claude/CLAUDE.md" "$ROOT/dotagents/src/AGENTS.md"
 expect_link "$HOME/.claude/skills/operate" "$ROOT/dotagents/src/skills/operate"
+expect_link "$HOME/.copilot/copilot-instructions.md" "$ROOT/dotagents/src/AGENTS.md"
+expect_link "$HOME/.copilot/skills/operate" "$ROOT/dotagents/src/skills/operate"
 grep -qF 'export WORKSPACE_DIR="$HOME/workspace"' "$HOME/.bashrc" || fail "WORKSPACE_DIR missing"
 grep -qF "source \"$ROOT/shell-scripts/init.sh\"" "$HOME/.bashrc" || fail "loader missing"
 [ ! -e "$HOME/.zshrc" ] || fail "omarchy wrote .zshrc"
@@ -109,18 +111,26 @@ printf '%s\n' "$backups" | grep -q '/\.config/tmux/tmux\.conf$' || fail "tmux.co
 pass
 
 start copied-skills-replaced
-mkdir -p "$HOME/.claude/skills/operate/references" "$HOME/.codex/skills/docker-patterns" "$HOME/.claude/skills/not-from-repo"
+mkdir -p "$HOME/.claude/skills/operate/references" "$HOME/.codex/skills/docker-patterns" "$HOME/.claude/skills/not-from-repo" \
+  "$HOME/.copilot/skills/docker-patterns"
 printf 'stale copy\n' >"$HOME/.claude/skills/operate/SKILL.md"
 printf 'local note\n' >"$HOME/.claude/skills/operate/references/roster.md"
 printf 'stale copy\n' >"$HOME/.codex/skills/docker-patterns/SKILL.md"
 printf 'keep me\n' >"$HOME/.claude/skills/not-from-repo/SKILL.md"
+printf 'stale copy\n' >"$HOME/.copilot/skills/docker-patterns/SKILL.md"
+mkdir -p "$HOME/.copilot"
+printf 'my instructions\n' >"$HOME/.copilot/copilot-instructions.md"
 run omarchy --apply || fail "apply failed"
 expect_link "$HOME/.claude/skills/operate" "$ROOT/dotagents/src/skills/operate"
 expect_link "$HOME/.codex/skills/docker-patterns" "$ROOT/dotagents/src/skills/docker-patterns"
+expect_link "$HOME/.copilot/skills/docker-patterns" "$ROOT/dotagents/src/skills/docker-patterns"
+expect_link "$HOME/.copilot/copilot-instructions.md" "$ROOT/dotagents/src/AGENTS.md"
 [ "$(cat "$HOME/.claude/skills/not-from-repo/SKILL.md" 2>/dev/null)" = 'keep me' ] || fail "unrelated skill changed"
 backups=$(find "$HOME/.local/state/dotfiles/backups" -type f | sort)
 printf '%s\n' "$backups" | grep -q '/\.claude/skills/operate/references/roster\.md$' || fail "operate copy not backed up"
 printf '%s\n' "$backups" | grep -q '/\.codex/skills/docker-patterns/SKILL\.md$' || fail "docker-patterns copy not backed up"
+printf '%s\n' "$backups" | grep -q '/\.copilot/skills/docker-patterns/SKILL\.md$' || fail "copilot skill copy not backed up"
+printf '%s\n' "$backups" | grep -q '/\.copilot/copilot-instructions\.md$' || fail "copilot instructions not backed up"
 pass
 
 start shell-loads-in-bash
