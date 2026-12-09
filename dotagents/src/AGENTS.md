@@ -40,9 +40,9 @@ and flag the conflict to Brian.
 
 - **Trivial / low-risk tasks:** execute directly.
 - **One bounded ticket:** use `operate`.
-- **Multi-ticket feature (1–10 tickets):** use `deliver` to funnel work
-  autonomously through architecture, `operate` workers, verification, and PR
-  delivery.
+- **Multi-ticket feature (1–10 tickets):** when Brian invokes `deliver`, it
+  funnels work autonomously through architecture, `operate` workers,
+  verification, and PR delivery.
 - **Interactive non-`operate`/`deliver` work:** present a short decision-ready
   plan and wait for approval before non-trivial implementation.
 - **GitHub Stacked PRs:** When a change is too large for one clean PR, split

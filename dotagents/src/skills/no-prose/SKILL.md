@@ -5,6 +5,7 @@ description: >-
   rules, and repo skills), move enforceable rules down into code, types, lints,
   and tests, and cut redundant or stale instructions. Use when instructions grow
   bloated, agents ignore rules, or hardening a repo's Trust Pyramid.
+disable-model-invocation: true
 ---
 
 # No Prose (Thin Tip of the Trust Pyramid)
