@@ -27,6 +27,7 @@
 
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="docs/README.md"><b>Documentation</b></a> ·
   <a href="#skills">Skills</a> ·
   <a href="#supported-agents">Supported agents</a> ·
   <a href="src/AGENTS.md">Agent guidelines</a>
@@ -39,6 +40,7 @@
 
 <p align="center">
   <a href="#why-dotagents">Why dotagents</a> ·
+  <a href="#documentation">Documentation</a> ·
   <a href="#skills">Skills</a> ·
   <a href="#supported-agents">Supported agents</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -52,6 +54,15 @@
 - **Live.** Everything is symlinked, not copied. Edit a file in this repository and every agent sees the change on its next session, with no reinstall.
 - **Non-destructive for skills.** Skills are linked one directory at a time, so skills that other tools install into the same `skills/` directory stay in place. The installer stops instead of overwriting a skill directory that is not a symlink.
 - **Opt-in skills.** Skills that should only run on request set `disable-model-invocation: true`, so the agent does not load them on its own.
+
+## Documentation
+
+The full design rationale, ordering, diagrams, and per-skill reference live in [`docs/`](docs/README.md):
+
+- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 36 skills.
+- **[Worldview & Mindset](docs/worldview.md)** — Why the suite is built this way: inverted Trust Pyramid, deny-by-default guardrails, hostile-repo posture, uniform `operate`, harness independence, delayed 3-gate systemic findings, and hostile acceptance.
+- **[The Engineering Funnel & Workflows](docs/funnel.md)** — End-to-end Mermaid diagrams, decision ownership, `.operate/` handoffs, exploration skill selection, and step-by-step recipes.
+- **[Complete 36-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Manual (19) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
 
 ## Skills
 
@@ -144,7 +155,12 @@ Leave out `disable-model-invocation` if the agent may load the skill on its own.
 ```text
 dotagents/
 ├── install.sh           # links AGENTS.md and each skill into every agent
-├── docs/brand/          # project icon
+├── docs/
+│   ├── README.md        # documentation hub and reading order
+│   ├── worldview.md     # philosophy, mental model, and design context
+│   ├── funnel.md        # end-to-end workflows, ordering, and diagrams
+│   ├── catalog.md       # all 36 skills grouped by lifecycle stage
+│   └── brand/           # project icon
 └── src/
     ├── AGENTS.md        # universal agent guidelines
     └── skills/
