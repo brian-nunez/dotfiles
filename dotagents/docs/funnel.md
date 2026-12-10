@@ -8,52 +8,35 @@ Work in `dotagents` flows through **one converging funnel**. Every stage narrows
 
 ```mermaid
 flowchart TD
-    subgraph S1["Stage 1: Frame & Explore (Optional Front Door)"]
-        LOCK["lock-in (Manual): Expert vocabulary & reframing"]
-        TRY["try-this (Manual): Throwaway logic demo / UX vibe / Go spike"]
-        REF["refine (Manual): Deepen + Given/When/Then criteria"]
+    subgraph S1["1. Frame & Explore (Optional)"]
+        direction LR
+        LOCK["lock-in"] --> REF["refine"]
+        TRY["try-this"] --> REF
     end
 
-    subgraph S2["Stage 2: Orchestrate & Shape"]
-        DEL["deliver (Manual): Triage 1-10 tickets + hostile repo audit"]
-        EXP["explain (Auto): How it runs + why it exists"]
-        ARC["architect / go-library-dx (Auto): Package DAG, types, error contracts"]
-        BIG{"BIG Decision?"}
-        BRIAN["Escalate to Brian"]
+    subgraph S2["2. Orchestrate & Shape"]
+        direction LR
+        DEL["deliver"] --> EXP["explain"] --> ARC["architect"] --> BIG{"BIG decision?"}
+        BIG -- "Yes" --> BRIAN["Brian"]
     end
 
-    subgraph S3["Stage 3: Execute Bounded Tickets"]
-        OP["operate (Auto): 1 bounded ticket, uniform behavior"]
-        PRIN["principles / programming (Auto): Everyday engineering calls"]
-        NOC["no-comments (Auto): Strip comment slop"]
+    subgraph S3["3. Execute Tickets"]
+        direction LR
+        OP["operate"] --> PRIN["principles"] --> NOC["no-comments"]
     end
 
-    subgraph S4["Stage 4: Integrated Verification Gate"]
-        RED["red-team (Auto): Unanchored proof-only adversarial review"]
-        WB["what-breaks (Auto): Impact outside diff + real checks"]
-        LIVE["verify-app / direct surface proof: Behavior-matched acceptance check"]
-        CI["Full local CI (make check) + close all deferred worker checks"]
+    subgraph S4["4. Verification Gate"]
+        direction LR
+        RED["red-team"] --> WB["what-breaks"] --> LIVE["Live acceptance"] --> CI["Local CI"]
     end
 
-    subgraph S5["Stage 5: Ship, Defend & Harden"]
-        PR["Clean PR or GitHub Stacked PRs (every PR independently green)"]
-        SUS["sus (Manual): Hostile triage of incoming PR comments"]
-        INBOX["3-Gate Systemic Findings (~/.agents/systemic-findings.md, default: None)"]
-        REFL["reflect (Manual, weekly/bi-weekly): Cluster repeated gaps across repos"]
-        CORR["correct / trust-pyramid / no-prose: Push fixes into deterministic checks"]
+    subgraph S5["5. Ship, Defend & Harden"]
+        direction LR
+        PR["PR / Stacked PRs"] --> SUS["sus"]
+        PR --> INBOX["3-Gate Findings"] --> REFL["reflect"] --> CORR["correct"]
     end
 
-    LOCK --> REF
-    TRY --> REF
-    REF --> DEL
-    DEL --> EXP --> ARC --> BIG
-    BIG -- "Yes" --> BRIAN --> OP
-    BIG -- "No (Everyday)" --> OP
-    OP --> PRIN --> NOC
-    NOC --> RED --> WB --> LIVE --> CI
-    CI --> PR
-    PR --> SUS
-    PR --> INBOX --> REFL --> CORR
+    S1 --> S2 --> S3 --> S4 --> S5
 ```
 
 ### Reading the order
@@ -70,13 +53,15 @@ flowchart TD
 Every agent follows the same decision split defined in [`src/AGENTS.md`](../src/AGENTS.md):
 
 ```mermaid
-flowchart TD
-    Q["Decision or Ambiguity Hit"] --> D1{"Touches a BIG boundary? (system boundaries, DB/schemas, public APIs, auth/security, narrow guardrail exception, direct deps, merge/deploy)"}
-    D1 -- "Yes" --> ESC["Stop & Escalate to Brian (options + recommendation)"]
-    D1 -- "No" --> D2{"Answerable from repo docs, principles, or engineering judgment?"}
-    D2 -- "Yes" --> AUTO["Decide Autonomously, log in .operate/decisions.md, continue"]
-    D2 -- "No (genuine spec ambiguity)" --> ASK["Ask Caller (deliver or Brian) with options + recommendation"]
+flowchart LR
+    Q["Hit decision"] --> D1{"BIG boundary?"}
+    D1 -- "Yes" --> ESC["Escalate to Brian"]
+    D1 -- "No" --> D2{"Clear from repo & principles?"}
+    D2 -- "Yes" --> AUTO["Decide & log"]
+    D2 -- "No" --> ASK["Ask caller"]
 ```
+
+**BIG boundaries** always stop and escalate to Brian: system boundaries, DB/schemas/migrations, public APIs/contracts, auth/security, narrow guardrail exceptions, direct dependencies, and merging/deploying. Everyday decisions are logged in `.operate/decisions.md` without pausing.
 
 ---
 
@@ -113,16 +98,21 @@ sequenceDiagram
 Four skills touch exploration and design. Pick by **ceremony vs. speed**:
 
 ```mermaid
-flowchart TD
-    START["Need to explore an idea or UI"] --> Q1{"Need a 5-minute throwaway answer to ONE question?"}
-    Q1 -- "Yes" --> TRY["try-this (Manual): HTML logic demo, 3-layout HTML vibe, or .operate/spike/ Go runnable"]
-    Q1 -- "No" --> Q2{"Want 2-3 competing parallel attempts judged & grafted?"}
-    Q2 -- "Yes" --> ROY["royale (Manual): Hidden rubric + cross-judge + graft"]
-    Q2 -- "No" --> Q3{"Need full UX flow or pixel-checked visual design?"}
-    Q3 -- "UX flow / Figcraft" --> UX["ux-design (Auto)"]
-    Q3 -- "Design system / tokens / polish" --> UI["ui-design (Auto)"]
+flowchart LR
+    START["Explore idea or UI"] --> Q1{"5-min spike?"}
+    Q1 -- "Yes" --> TRY["try-this"]
+    Q1 -- "No" --> Q2{"Competing tries?"}
+    Q2 -- "Yes" --> ROY["royale"]
+    Q2 -- "No" --> Q3{"Flow or polish?"}
+    Q3 -- "UX flow" --> UX["ux-design"]
+    Q3 -- "Visual system" --> UI["ui-design"]
     UX --> UI
 ```
+
+- **`try-this` (Manual):** Throwaway HTML logic demo, 3-layout HTML vibe check, or `.operate/spike/` Go runnable to answer one question fast.
+- **`royale` (Manual):** 2–3 competing parallel attempts scored by an unanchored judge, then hand-grafted.
+- **`ux-design` (Auto):** Discovery interview, confirmed brief, and UX/flow mockups.
+- **`ui-design` (Auto):** Design tokens, grayscale directions, high-fidelity HTML, and screenshot critique.
 
 ---
 

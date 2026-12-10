@@ -12,14 +12,20 @@ Trust does not come from longer prompts or hoping an agent remembers a rule. Tru
 
 ```mermaid
 flowchart TD
-    L1["1. Codebase Design & Architecture (Base) — Package DAG, narrow APIs, core-first thin wrappers"]
-    L2["2. Static Analysis, Formatters & Security — Explicit golangci-lint v2, depguard, forbidigo, govulncheck, deadcode"]
-    L3["3. Executable & Formal Verification — Unit (-race), contract, property, fuzz, integration, mutation, live verify, TLA+"]
-    L4["4. Tamper-Evident Guardrails — CODEOWNERS, guardrail-check.sh, zero //nolint or t.Skip"]
-    L5["5. Prose & Human Review (Thin Tip) — AGENTS.md, skills, human judgment on BIG decisions"]
+    L1["1. Architecture & Types"]
+    L2["2. Static Analysis & Security"]
+    L3["3. Executable & Formal Tests"]
+    L4["4. Tamper-Evident Guardrails"]
+    L5["5. Prose & Human Review"]
 
     L1 --> L2 --> L3 --> L4 --> L5
 ```
+
+1. **Architecture & Types (Base):** Package DAG, narrow APIs, core-first thin wrappers.
+2. **Static Analysis & Security:** Explicit `golangci-lint` v2 (`default: none`), `depguard`, `forbidigo`, `govulncheck`, `deadcode`.
+3. **Executable & Formal Tests:** Unit (`-race`), contract, property, fuzz, integration, mutation, live `verify-app`, and TLA+/TLC.
+4. **Tamper-Evident Guardrails:** `CODEOWNERS`, `guardrail-check.sh`, zero `//nolint` or `t.Skip`.
+5. **Prose & Human Review (Thin Tip):** `AGENTS.md`, skills, and human judgment on BIG decisions.
 
 **The core rule:** Every time you correct an agent or a bug slips through review, do not add another paragraph to `AGENTS.md`. Push the fix down to the lowest deterministic layer using `correct`:
 
