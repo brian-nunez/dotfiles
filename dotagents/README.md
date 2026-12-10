@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 35" src="https://img.shields.io/badge/skills-35-4338ca?style=flat-square">
+  <img alt="Skills: 36" src="https://img.shields.io/badge/skills-36-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -93,6 +93,7 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[Royale](src/skills/royale/SKILL.md)** | Manual | Spawns 2–3 competing candidates on the same task using the harness default model, scores them with an unanchored judge, picks the strongest base, grafts the best ideas by hand, and verifies the result. |
 | **[Sus](src/skills/sus/SKILL.md)** | Manual | Evaluates incoming PR comments, reviews, or external opinions with hostile skepticism (assumed incorrect until proven against real code/tests), outputting a 5-bucket verdict table and calm, copy-pasteable replies. |
 | **[Trust Pyramid](src/skills/trust-pyramid/SKILL.md)** | Manual | Audits a repository's deterministic guardrails and verification stack (Go first, with a schema-verified strict `.golangci.yml` v2 template), identifies gaps across formatting, linting, vet, architecture boundaries, security, and testing layers, produces a phased migration plan, and implements approved waves. |
+| **[Try This](src/skills/try-this/SKILL.md)** | Manual | Builds fast, zero-ceremony throwaway spikes under `.operate/spike/` to answer one question: plain HTML/CSS/JS interactive logic demos, multi-layout UX vibe checks (`← / →` switcher), or isolated backend/Go API spikes. |
 | **[Yo](src/skills/yo/SKILL.md)** | Manual | Read-only plain-English catch-up (in `dude`'s voice) summarizing what changed and laying out every waiting decision with enough context to decide from one reply. |
 
 ## Supported agents
