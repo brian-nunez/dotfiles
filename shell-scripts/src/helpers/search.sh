@@ -61,4 +61,4 @@ gotogit() {
   fi
 }
 
-echo "✅ Initialized Search Helpers"
+_shell_scripts_loaded "search"

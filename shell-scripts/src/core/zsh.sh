@@ -2,10 +2,10 @@
 
 _shell_scripts_prepend_path "$HOME/.local/bin"
 
-COLOR_DEF='\[\033[0m\]'
-COLOR_USR='\[\033[38;5;243m\]'
-COLOR_DIR='\[\033[38;5;197m\]'
-COLOR_GIT='\[\033[38;5;39m\]'
+COLOR_DEF='%f'
+COLOR_USR='%F{243}'
+COLOR_DIR='%F{197}'
+COLOR_GIT='%F{39}'
 
 parse_git_branch() {
   local branch
@@ -22,6 +22,7 @@ parse_dir_name() {
   fi
 }
 
-PS1="${COLOR_USR}\u ${COLOR_DIR}\$(parse_dir_name) ${COLOR_GIT}\$(parse_git_branch)${COLOR_DIR} ${COLOR_DEF}\$ "
+setopt PROMPT_SUBST
+PROMPT='${COLOR_USR}%n ${COLOR_DIR}$(parse_dir_name) ${COLOR_GIT}$(parse_git_branch)${COLOR_DIR} ${COLOR_DEF}$ '
 
-echo "✅ Initialized Shell Config (bash)"
+_SHELL_SCRIPTS_SHELL="zsh"

@@ -8,19 +8,21 @@
 
 ## Initialization
 
-`init.sh` is the only entry point. Source it from `~/.zshrc` or `~/.bashrc`:
+`init.sh` is the only entry point. Source it from `~/.zshrc` or `~/.bashrc` (managed by the root `install.sh`):
 
 ```bash
-source "$HOME/shell-scripts/init.sh"
+source "$HOME/workspace/dotfiles/shell-scripts/init.sh"
 ```
 
-Scripts load in a fixed order:
+Modules under `src/` load in a fixed order:
 
-1. Homebrew environment
-2. Active shell configuration and prompt
-3. JavaScript, AI, Java, Go, Ruby, Arduino, Docker, and tmux
-4. General functions, search helpers, Git helpers, and aliases
-5. Local secrets when `secrets.sh` exists
+1. `src/platform/` — OS-specific environment (`macos.sh` or `linux.sh`)
+2. `src/core/` — Active shell configuration and prompt (`shell.sh` -> `bash.sh` or `zsh.sh`)
+3. `src/tools/` — JavaScript, AI, Go, Ruby, Docker, and tmux
+4. `src/helpers/` — General functions, search helpers, Git helpers, and aliases
+5. `secrets.sh` — Local secrets at `shell-scripts/secrets.sh` when present
+
+Each module calls `_shell_scripts_loaded "<name>"` instead of echoing directly; `init.sh` prints one compact status line at the end (or a multi-line list with `SHELL_SCRIPTS_VERBOSE=1`, or nothing with `SHELL_SCRIPTS_QUIET=1`).
 
 The explicit list prevents helper files, validation scripts, and future files from being sourced accidentally.
 

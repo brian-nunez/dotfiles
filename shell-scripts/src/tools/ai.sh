@@ -5,4 +5,4 @@ if [ -d "$HOME/.lmstudio/bin" ]; then
   _shell_scripts_prepend_path "$HOME/.lmstudio/bin"
 fi
 
-echo "✅ Initialized AI"
+_shell_scripts_loaded "ai"

@@ -8,6 +8,5 @@ if command -v rbenv >/dev/null 2>&1 && [ -z "${SHELL_SCRIPTS_RBENV_INITIALIZED:-
   fi
 
   SHELL_SCRIPTS_RBENV_INITIALIZED=1
+  _shell_scripts_loaded "ruby"
 fi
-
-echo "✅ Initialized Ruby"

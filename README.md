@@ -62,6 +62,7 @@
 | [`ghostty/omarchy/config`](ghostty/omarchy/config) | Ghostty on Omarchy. |
 | [`ghostty/macos/config`](ghostty/macos/config) | Ghostty on macOS: Brian's Mac settings plus the portable Omarchy settings. |
 | [`ghostty/themes/`](ghostty/themes) | Monokai SublimeText theme, used on every machine. |
+| [`rgb/`](rgb) | Omarchy-only OpenRGB scripts (`rgb-off.sh`, `rgb-on.sh`) and user systemd unit (`rgb-off.service`). Never installed on macOS. |
 | [`profiles/`](profiles) | Per-machine settings: shell startup file, workspace directory, optional packages. |
 | [`install.sh`](install.sh) | Links everything into `$HOME` for one profile. |
 
@@ -92,6 +93,7 @@ Replace `omarchy` with `mac-personal` or `mac-work` on a Mac. The installer refu
 
 - **tmux and Ghostty.** Links `~/.config/tmux/tmux.conf`, `~/.config/ghostty/config` and the Ghostty theme. On macOS it warns when `~/Library/Application Support/com.mitchellh.ghostty/config` exists, because that file loads afterwards and overrides these settings.
 - **Agents.** Runs `dotagents/install.sh` to link agent instructions and skills, backing up any real instruction files it would replace.
+- **RGB (Omarchy only).** When `DOTFILES_RGB=1` on Omarchy, links `~/.config/systemd/user/rgb-off.service` (pointing to the repo's `rgb/rgb-off.sh`), exposes `rgb-off`/`rgb-on` aliases via `shell-scripts`, and includes `openrgb` in `--packages`. Skipped completely on macOS profiles.
 - **Packages.** With `--packages`, installs packages with pacman (Omarchy, only the ones missing) or Homebrew (macOS). The work profile installs apps into `~/Applications`.
 
 ## Profiles
@@ -105,6 +107,7 @@ Replace `omarchy` with `mac-personal` or `mac-work` on a Mac. The installer refu
 | Java 21 | no | no | yes |
 | Ruby (rbenv) | no | no | no |
 | Docker CLI | yes | yes | yes |
+| OpenRGB (`rgb/`) | yes | no | no |
 
 Shared defaults live in [`profiles/common.sh`](profiles/common.sh). To change a setting on one machine only, create `local/<profile>.sh`; the `local/` directory is ignored by git:
 
@@ -113,7 +116,7 @@ DOTFILES_RUBY=1
 DOTFILES_WORKSPACE='$HOME/code'
 ```
 
-Package flags: `DOTFILES_AGENTS`, `DOTFILES_DOCKER`, `DOTFILES_JAVA`, `DOTFILES_RUBY`, `DOTFILES_ARDUINO`, `DOTFILES_TAILSCALE`.
+Package flags: `DOTFILES_AGENTS`, `DOTFILES_DOCKER`, `DOTFILES_JAVA`, `DOTFILES_RUBY`, `DOTFILES_ARDUINO`, `DOTFILES_TAILSCALE`, `DOTFILES_RGB`.
 
 ## Secrets
 

@@ -213,39 +213,89 @@ detect_platform() {
   esac
 }
 
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+DOTFILES_ROOT=$(cd "$SCRIPT_DIR/.." && pwd)
+requested_profile=${1:-}
+
+load_profile() {
+  local profile=$requested_profile
+
+  if [[ -z "$profile" ]]; then
+    case "$platform" in
+      omarchy-x86_64) profile='omarchy' ;;
+      macos-arm64) profile='mac-personal' ;;
+      *) profile='' ;;
+    esac
+  fi
+
+  # Defaults if profiles/ isn't present
+  DOTFILES_DOCKER=1
+  DOTFILES_JAVA=0
+  DOTFILES_RUBY=0
+  DOTFILES_ARDUINO=0
+  DOTFILES_TAILSCALE=1
+  DOTFILES_RGB=0
+
+  if [[ -f "$DOTFILES_ROOT/profiles/common.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "$DOTFILES_ROOT/profiles/common.sh"
+  fi
+  if [[ -n "$profile" ]]; then
+    if [[ ! -f "$DOTFILES_ROOT/profiles/$profile.sh" ]]; then
+      printf '%s[error]%s Unknown profile: %s\n' "$RED" "$RESET" "$profile" >&2
+      exit 2
+    fi
+    # shellcheck disable=SC1090
+    source "$DOTFILES_ROOT/profiles/$profile.sh"
+    if [[ -f "$DOTFILES_ROOT/local/$profile.sh" ]]; then
+      # shellcheck disable=SC1090
+      source "$DOTFILES_ROOT/local/$profile.sh"
+    fi
+  fi
+  active_profile=${profile:-default}
+}
+
 check_macos() {
   print_header 'macOS Dependencies'
   check_required brew 'Homebrew' 'Install Homebrew from https://brew.sh' || true
   check_required git 'Git' 'xcode-select --install' || true
   check_required go 'Go' 'brew install go' || true
-  check_java_21 'brew install openjdk@21' || true
+  [[ "${DOTFILES_JAVA:-0}" = 1 ]] && { check_java_21 'brew install openjdk@21' || true; }
   check_required node 'Node.js' 'brew install node' || true
   check_required npm 'npm' 'brew install node' || true
   check_neovim 'brew install neovim' || true
-  check_required docker 'Docker' 'brew install --cask docker' || true
-  check_required rbenv 'rbenv' 'brew install rbenv' || true
+  [[ "${DOTFILES_DOCKER:-1}" = 1 ]] && { check_required docker 'Docker' 'brew install --cask docker' || true; }
+  [[ "${DOTFILES_RUBY:-0}" = 1 ]] && { check_required rbenv 'rbenv' 'brew install rbenv' || true; }
   check_required fzf 'fzf' 'brew install fzf' || true
   check_required tmux 'tmux' 'brew install tmux' || true
-  check_required arduino-cli 'Arduino CLI' 'brew install arduino-cli' || true
-  check_optional_macos_app 'Tailscale' 'Tailscale' 'Download Tailscale from the Mac App Store' || true
-  check_arduino_environment
+  if [[ "${DOTFILES_ARDUINO:-0}" = 1 ]]; then
+    check_required arduino-cli 'Arduino CLI' 'brew install arduino-cli' || true
+    check_arduino_environment
+  fi
+  if [[ "${DOTFILES_TAILSCALE:-1}" = 1 ]]; then
+    check_optional_macos_app 'Tailscale' 'Tailscale' 'Download Tailscale from the Mac App Store' || true
+  fi
 }
 
 check_ubuntu() {
   print_header 'Ubuntu 24 Dependencies'
   check_required git 'Git' 'sudo apt-get update && sudo apt-get install -y git' || true
   check_required go 'Go' 'sudo apt-get update && sudo apt-get install -y golang-go' || true
-  check_java_21 'sudo apt-get update && sudo apt-get install -y openjdk-21-jdk' || true
+  [[ "${DOTFILES_JAVA:-0}" = 1 ]] && { check_java_21 'sudo apt-get update && sudo apt-get install -y openjdk-21-jdk' || true; }
   check_required node 'Node.js' 'sudo apt-get update && sudo apt-get install -y nodejs npm' || true
   check_required npm 'npm' 'sudo apt-get update && sudo apt-get install -y nodejs npm' || true
-  check_required docker 'Docker' 'sudo apt-get update && sudo apt-get install -y docker.io docker-buildx' || true
+  [[ "${DOTFILES_DOCKER:-1}" = 1 ]] && { check_required docker 'Docker' 'sudo apt-get update && sudo apt-get install -y docker.io docker-buildx' || true; }
   check_neovim 'archive="$(mktemp)" && mkdir -p "$HOME/.local/opt" "$HOME/.local/bin" && curl -fL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz -o "$archive" && tar -xzf "$archive" -C "$HOME/.local/opt" && ln -sfn "$HOME/.local/opt/nvim-linux-x86_64/bin/nvim" "$HOME/.local/bin/nvim" && rm -f "$archive"' || true
-  check_required rbenv 'rbenv' 'sudo apt-get update && sudo apt-get install -y rbenv' || true
+  [[ "${DOTFILES_RUBY:-0}" = 1 ]] && { check_required rbenv 'rbenv' 'sudo apt-get update && sudo apt-get install -y rbenv' || true; }
   check_required fzf 'fzf' 'sudo apt-get update && sudo apt-get install -y fzf' || true
   check_required tmux 'tmux' 'sudo apt-get update && sudo apt-get install -y tmux' || true
-  check_required arduino-cli 'Arduino CLI' 'curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1' || true
-  check_optional tailscale 'Tailscale' 'curl -fsSL https://tailscale.com/install.sh | sh' || true
-  check_arduino_environment
+  if [[ "${DOTFILES_ARDUINO:-0}" = 1 ]]; then
+    check_required arduino-cli 'Arduino CLI' 'curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1' || true
+    check_arduino_environment
+  fi
+  if [[ "${DOTFILES_TAILSCALE:-1}" = 1 ]]; then
+    check_optional tailscale 'Tailscale' 'curl -fsSL https://tailscale.com/install.sh | sh' || true
+  fi
 }
 
 check_omarchy() {
@@ -253,22 +303,30 @@ check_omarchy() {
   check_required pacman 'pacman' 'Repair the base system before continuing' || true
   check_required git 'Git' 'sudo pacman -Syu --needed git' || true
   check_required go 'Go' 'sudo pacman -Syu --needed go' || true
-  check_java_21 'sudo pacman -Syu --needed jdk21-openjdk' || true
+  [[ "${DOTFILES_JAVA:-0}" = 1 ]] && { check_java_21 'sudo pacman -Syu --needed jdk21-openjdk' || true; }
   check_required node 'Node.js' 'sudo pacman -Syu --needed nodejs npm' || true
   check_required npm 'npm' 'sudo pacman -Syu --needed nodejs npm' || true
-  check_required docker 'Docker' 'sudo pacman -Syu --needed docker docker-buildx' || true
+  [[ "${DOTFILES_DOCKER:-1}" = 1 ]] && { check_required docker 'Docker' 'sudo pacman -Syu --needed docker docker-buildx' || true; }
   check_neovim 'sudo pacman -Syu --needed neovim' || true
-  check_required rbenv 'rbenv' 'sudo pacman -Syu --needed rbenv' || true
+  [[ "${DOTFILES_RUBY:-0}" = 1 ]] && { check_required rbenv 'rbenv' 'sudo pacman -Syu --needed rbenv' || true; }
   check_required fzf 'fzf' 'sudo pacman -Syu --needed fzf' || true
   check_required tmux 'tmux' 'sudo pacman -Syu --needed tmux' || true
-  check_required arduino-cli 'Arduino CLI' 'sudo pacman -Syu --needed arduino-cli' || true
-  check_optional tailscale 'Tailscale' 'sudo pacman -Syu --needed tailscale' || true
-  check_arduino_environment
+  if [[ "${DOTFILES_ARDUINO:-0}" = 1 ]]; then
+    check_required arduino-cli 'Arduino CLI' 'sudo pacman -Syu --needed arduino-cli' || true
+    check_arduino_environment
+  fi
+  if [[ "${DOTFILES_TAILSCALE:-1}" = 1 ]]; then
+    check_optional tailscale 'Tailscale' 'sudo pacman -Syu --needed tailscale' || true
+  fi
+  if [[ "${DOTFILES_RGB:-0}" = 1 ]]; then
+    check_required openrgb 'OpenRGB' 'sudo pacman -Syu --needed openrgb' || true
+  fi
 }
 
 detect_platform
+load_profile
 printf '%sShell Scripts Dependency Check%s\n' "$BOLD" "$RESET"
-printf 'Platform: %s\n' "$platform_name"
+printf 'Platform: %s (profile: %s)\n' "$platform_name" "$active_profile"
 
 case "$platform" in
   macos-arm64) check_macos ;;
