@@ -63,8 +63,13 @@ Three operating principles guide every change:
 This version targets **Go repositories** ([Go guardrails](references/go.md),
 [strict `.golangci.yml` v2 template](references/golangci-strict.yml),
 [testing layers](references/testing-layers.md),
-[tamper-evident guardrails](references/guardrails.md)). Future language adapters
-follow the same five-stage workflow and add their own `references/<lang>.md`.
+[tamper-evident guardrails](references/guardrails.md)), with adapters for
+**Swift** ([Swift guardrails](references/swift.md)) and **Kotlin/Android**
+([Kotlin guardrails](references/kotlin.md)) for repositories whose native
+platform code sits beside Go. Apply every stage to each language present:
+architecture tests, bypass bans, and protected paths in each. Future language
+adapters follow the same five-stage workflow and add their own
+`references/<lang>.md`.
 
 ### Companion skills (day-to-day loop)
 
