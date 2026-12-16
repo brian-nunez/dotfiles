@@ -274,6 +274,30 @@ install_agents() {
   bash "$DOTFILES_ROOT/dotagents/install.sh" >/dev/null
 }
 
+install_rgb() {
+  local service_target="$HOME/.config/systemd/user/rgb-off.service"
+  local service_was_linked=0
+
+  if [ "$DOTFILES_PLATFORM" != omarchy ]; then
+    return 0
+  fi
+
+  if [ "${DOTFILES_RGB:-0}" != 1 ]; then
+    say "  skip:  rgb (DOTFILES_RGB=0)"
+    return 0
+  fi
+
+  if [ -L "$service_target" ] && [ "$(readlink "$service_target")" = "$DOTFILES_ROOT/rgb/rgb-off.service" ]; then
+    service_was_linked=1
+  fi
+
+  link "$DOTFILES_ROOT/rgb/rgb-off.service" "$service_target"
+
+  if [ "$apply" = 1 ] && [ "$service_was_linked" = 0 ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl --user daemon-reload 2>/dev/null || true
+  fi
+}
+
 install_packages() {
   local formulae casks pacman_packages missing package appdir
 
@@ -284,6 +308,7 @@ install_packages() {
     [ "$DOTFILES_ARDUINO" = 1 ] && pacman_packages+=(arduino-cli)
     [ "$DOTFILES_DOCKER" = 1 ] && pacman_packages+=(docker docker-compose)
     [ "$DOTFILES_TAILSCALE" = 1 ] && pacman_packages+=(tailscale)
+    [ "${DOTFILES_RGB:-0}" = 1 ] && pacman_packages+=(openrgb)
 
     # Install only what is missing. pacman -T honours "provides", so packages
     # Omarchy already supplies (e.g. ttf-jetbrains-mono-nerd-basic for the
@@ -351,6 +376,10 @@ main() {
   install_ghostty
   say "Agents"
   install_agents
+  if [ "$DOTFILES_PLATFORM" = omarchy ]; then
+    say "RGB"
+    install_rgb
+  fi
 
   if [ "$pending" = 0 ]; then
     say "Up to date."

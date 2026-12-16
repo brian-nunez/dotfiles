@@ -1,0 +1,10 @@
+[Unit]
+Description=Turn off RGB lighting (RAM + motherboard)
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=%h/workspace/dotfiles/rgb/rgb-off.sh
+
+[Install]
+WantedBy=default.target

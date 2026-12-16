@@ -7,6 +7,5 @@ if ! command -v nvm >/dev/null 2>&1 && [ -s "$NVM_DIR/nvm.sh" ]; then
   if [ -n "${BASH_VERSION:-}" ] && [ -s "$NVM_DIR/bash_completion" ]; then
     . "$NVM_DIR/bash_completion"
   fi
+  _shell_scripts_loaded "nvm"
 fi
-
-echo "✅ Initialized JavaScript Environment"

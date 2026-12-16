@@ -49,26 +49,28 @@
 
 ## Quick start
 
-Clone the repository into the directory expected by the loader:
+Run the top-level dotfiles installer from `~/workspace/dotfiles`:
 
 ```bash
-git clone https://github.com/brian-nunez/shell-scripts.git "$HOME/shell-scripts"
+./install.sh omarchy --apply    # or mac-personal / mac-work
 ```
 
-Source the entry point from `~/.zshrc` or `~/.bashrc`:
+Or source the entry point directly from `~/.zshrc` or `~/.bashrc`:
 
 ```bash
-source "$HOME/shell-scripts/init.sh"
+source "$HOME/workspace/dotfiles/shell-scripts/init.sh"
 ```
 
-Validate the local environment before opening a new terminal:
+Validate the local environment against a profile:
 
 ```bash
-cd "$HOME/shell-scripts"
-./validate.sh
+./shell-scripts/validate.sh              # auto-detects profile for this OS
+./shell-scripts/validate.sh mac-work     # validate against a specific profile
 ```
 
-`validate.sh` detects the current supported platform, checks required dependencies, reports installation commands for missing tools, and exits non-zero when required checks fail.
+`validate.sh` detects the current platform, loads the matching profile flags from `profiles/`, checks required dependencies, reports installation commands for missing tools, and exits non-zero when required checks fail.
+
+Set `SHELL_SCRIPTS_VERBOSE=1` for a multi-line startup list, or `SHELL_SCRIPTS_QUIET=1` to silence startup output.
 
 ## Features
 
@@ -121,14 +123,15 @@ If present, `secrets.sh` is loaded last by `init.sh` and is ignored by Git. Keep
 
 ## Validation
 
-Run the dependency checker from the repository directory:
+Run the dependency checker from the repository root:
 
 ```bash
-./validate.sh
+./shell-scripts/validate.sh              # auto-detects profile
+./shell-scripts/validate.sh omarchy      # or mac-personal, mac-work
 ```
 
-Set `NO_COLOR` when a non-color report is needed:
+Set `NO_COLOR=1` when a non-color report is needed:
 
 ```bash
-NO_COLOR=1 ./validate.sh
+NO_COLOR=1 ./shell-scripts/validate.sh
 ```

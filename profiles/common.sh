@@ -6,6 +6,7 @@ DOTFILES_JAVA=0
 DOTFILES_RUBY=0
 DOTFILES_ARDUINO=0
 DOTFILES_TAILSCALE=1
+DOTFILES_RGB=0
 
 # Written literally into the shell startup file as WORKSPACE_DIR.
 DOTFILES_WORKSPACE='$HOME/Documents/workspace'

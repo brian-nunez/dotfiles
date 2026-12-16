@@ -88,6 +88,9 @@ expect_link "$HOME/.claude/CLAUDE.md" "$ROOT/dotagents/src/AGENTS.md"
 expect_link "$HOME/.claude/skills/operate" "$ROOT/dotagents/src/skills/operate"
 expect_link "$HOME/.copilot/copilot-instructions.md" "$ROOT/dotagents/src/AGENTS.md"
 expect_link "$HOME/.copilot/skills/operate" "$ROOT/dotagents/src/skills/operate"
+[ ! -e "$HOME/rgb-off.sh" ] && [ ! -L "$HOME/rgb-off.sh" ] || fail "omarchy linked rgb-off.sh into HOME"
+[ ! -e "$HOME/rgb-on.sh" ] && [ ! -L "$HOME/rgb-on.sh" ] || fail "omarchy linked rgb-on.sh into HOME"
+expect_link "$HOME/.config/systemd/user/rgb-off.service" "$ROOT/rgb/rgb-off.service"
 grep -qF 'export WORKSPACE_DIR="$HOME/workspace"' "$HOME/.bashrc" || fail "WORKSPACE_DIR missing"
 grep -qF "source \"$ROOT/shell-scripts/init.sh\"" "$HOME/.bashrc" || fail "loader missing"
 [ ! -e "$HOME/.zshrc" ] || fail "omarchy wrote .zshrc"
@@ -135,9 +138,9 @@ pass
 
 start shell-loads-in-bash
 run omarchy --apply
-out=$(bash -c '. "$HOME/.bashrc"; type goto >/dev/null && type gotogit >/dev/null && echo "ws=$WORKSPACE_DIR"' 2>&1) ||
+out=$(bash -c '. "$HOME/.bashrc"; p1="$PATH"; . "$HOME/.bashrc"; [ "$PATH" = "$p1" ] || exit 9; type goto >/dev/null && type gotogit >/dev/null && echo "ws=$WORKSPACE_DIR"' 2>&1) ||
   fail "sourcing .bashrc failed: $out"
-printf '%s\n' "$out" | grep -qF 'Initialized Shell Config (bash)' || fail "shell.bash.sh not loaded"
+printf '%s\n' "$out" | grep -qF '✓ shell (bash)' || fail "bash startup UI missing: $out"
 printf '%s\n' "$out" | grep -qF "ws=$HOME/workspace" || fail "WORKSPACE_DIR not exported"
 pass
 
@@ -145,9 +148,9 @@ start shell-loads-in-zsh
 if command -v zsh >/dev/null 2>&1; then
   export DOTFILES_UNAME=Darwin
   run mac-personal --apply
-  out=$(zsh -c '. "$HOME/.zshrc"; whence goto >/dev/null && echo "ws=$WORKSPACE_DIR"' 2>&1) ||
+  out=$(zsh -c '. "$HOME/.zshrc"; p1="$PATH"; . "$HOME/.zshrc"; [ "$PATH" = "$p1" ] || exit 9; whence goto >/dev/null && echo "ws=$WORKSPACE_DIR"' 2>&1) ||
     fail "sourcing .zshrc failed: $out"
-  printf '%s\n' "$out" | grep -qF 'Initialized Shell Config (zsh)' || fail "shell.zsh.sh not loaded"
+  printf '%s\n' "$out" | grep -qF '✓ shell (zsh)' || fail "zsh startup UI missing: $out"
   printf '%s\n' "$out" | grep -qF "ws=$HOME/Documents/workspace" || fail "WORKSPACE_DIR not exported"
   pass
 else
@@ -161,6 +164,9 @@ expect_link "$HOME/.config/ghostty/config" "$ROOT/ghostty/macos/config"
 expect_link "$HOME/.config/ghostty/themes/Monokai SublimeText" "$ROOT/ghostty/themes/Monokai SublimeText"
 grep -qF 'export WORKSPACE_DIR="$HOME/Documents/workspace"' "$HOME/.zshrc" || fail "WORKSPACE_DIR missing"
 [ ! -e "$HOME/.bashrc" ] || fail "mac wrote .bashrc"
+[ ! -e "$HOME/rgb-off.sh" ] && [ ! -L "$HOME/rgb-off.sh" ] || fail "mac linked rgb-off.sh"
+[ ! -e "$HOME/rgb-on.sh" ] && [ ! -L "$HOME/rgb-on.sh" ] || fail "mac linked rgb-on.sh"
+[ ! -e "$HOME/.config/systemd/user/rgb-off.service" ] && [ ! -L "$HOME/.config/systemd/user/rgb-off.service" ] || fail "mac linked rgb-off.service"
 pass
 
 start omarchy-skips-installed-packages
@@ -169,7 +175,7 @@ run omarchy --packages
 expect_log "would: sudo pacman -S --needed neovim"
 reject_log "ttf-jetbrains-mono-nerd"
 reject_log " git "
-export FAKE_PACMAN_INSTALLED="git neovim tmux fzf go nodejs npm ghostty ttf-jetbrains-mono-nerd docker docker-compose tailscale"
+export FAKE_PACMAN_INSTALLED="git neovim tmux fzf go nodejs npm ghostty ttf-jetbrains-mono-nerd docker docker-compose tailscale openrgb"
 run omarchy --packages
 expect_log "ok:    packages"
 reject_log "pacman -S"
@@ -182,12 +188,14 @@ reject_log "jdk21-openjdk"
 reject_log "rbenv"
 reject_log "arduino-cli"
 expect_log "tailscale"
+expect_log "openrgb"
 export DOTFILES_UNAME=Darwin
 run mac-personal --packages
 expect_log "arduino-cli"
 expect_log "tailscale-app"
 reject_log "openjdk@21"
 reject_log "rbenv"
+reject_log "openrgb"
 reject_log "--appdir"
 run mac-work --packages
 expect_log "openjdk@21"
@@ -195,6 +203,7 @@ expect_log "--appdir=$HOME/Applications"
 reject_log "arduino-cli"
 reject_log "tailscale-app"
 reject_log "rbenv"
+reject_log "openrgb"
 pass
 
 start local-override
@@ -202,12 +211,14 @@ mkdir -p "$ROOT/local"
 override="$ROOT/local/omarchy.sh"
 [ ! -e "$override" ] || fail "refusing to replace existing $override"
 if [ ! -e "$override" ]; then
-  printf 'DOTFILES_DOCKER=0\nDOTFILES_AGENTS=0\n' >"$override"
+  printf 'DOTFILES_DOCKER=0\nDOTFILES_AGENTS=0\nDOTFILES_RGB=0\n' >"$override"
   run omarchy --packages
   rm -f "$override"
   rmdir "$ROOT/local" 2>/dev/null || true
   reject_log "docker"
+  reject_log "openrgb"
   expect_log "skip:  agents"
+  expect_log "skip:  rgb"
 fi
 pass
 

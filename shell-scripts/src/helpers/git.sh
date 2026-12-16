@@ -8,4 +8,4 @@ gco() {
   [ -n "$branch" ] && command git switch "$branch"
 }
 
-echo "✅ Initialized Git Helpers"
+_shell_scripts_loaded "git"
