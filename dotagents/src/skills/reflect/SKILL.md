@@ -1,11 +1,9 @@
 ---
 name: reflect
 description: >-
-  Review ~/.agents/systemic-findings.md (delayed batch reflection across
-  weeks) or mine the active session for durable systemic learnings, and route
-  each pattern to a concrete edit on a deterministic check, skill, glossary,
-  or AGENTS.md. Use weekly/bi-weekly or when Brian says "reflect".
-disable-model-invocation: true
+  Trigger this only if the user says 'reflect' or asks to review
+  ~/.agents/systemic-findings.md or mine the session for durable systemic
+  learnings.
 ---
 
 # Reflect (Delayed & Session Systemic Learning)

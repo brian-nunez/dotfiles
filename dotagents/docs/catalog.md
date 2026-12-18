@@ -1,6 +1,6 @@
 # Complete Skill Catalog (36 Skills)
 
-All 36 skills in `dotagents/src/skills/`, split into **17 Auto** (loaded by agents when the task matches) and **19 Manual** (`disable-model-invocation: true`, invoked only by Brian).
+All skills in `dotagents/src/skills/` are enabled for model discovery, split into **17 Auto** (loaded when the task matches) and **20 Explicit-trigger** (guarded by tight `"Trigger this only if the user says ..."` descriptions instead of `disable-model-invocation: true`).
 
 ---
 

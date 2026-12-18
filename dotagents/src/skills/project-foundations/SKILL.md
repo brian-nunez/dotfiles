@@ -1,7 +1,6 @@
 ---
 name: project-foundations
-description: "Interview, then lay or complete the language-agnostic foundations of a repository: AGENTS.md, docs/ with MADR decision records, README, LICENSE, .gitignore, .gitattributes, CODEOWNERS, project skills and optional APM."
-disable-model-invocation: true
+description: "Trigger this only if the user says 'project foundations' or asks to lay or complete a repository's language-agnostic foundations (AGENTS.md, MADR ADRs, README, LICENSE, ignore files, CODEOWNERS)."
 ---
 # Project Foundations
 

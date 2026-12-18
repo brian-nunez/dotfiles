@@ -1,13 +1,9 @@
 ---
 name: trust-pyramid
 description: >-
-  Audit a repository's deterministic guardrails and verification stack, identify
-  gaps across formatting, linting, vet, architecture boundaries, security, and
-  testing layers, produce a phased migration plan, and implement approved waves.
-  Go-first in this version. Use when hardening a repo for high-trust
-  engineering, tightening linters/boundaries, adding contract/regression/fuzz/
-  integration tests, or migrating a codebase toward autonomous PR throughput.
-disable-model-invocation: true
+  Trigger this only if the user says 'trust pyramid' or asks to audit and
+  harden a repo's deterministic guardrails and verification stack (linting,
+  boundaries, testing waves).
 ---
 
 # Trust Pyramid

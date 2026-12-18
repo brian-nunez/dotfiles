@@ -1,11 +1,9 @@
 ---
 name: no-prose
 description: >-
-  Audit agent-facing prose (AGENTS.md, CLAUDE.md, copilot-instructions.md,
-  rules, and repo skills), move enforceable rules down into code, types, lints,
-  and tests, and cut redundant or stale instructions. Use when instructions grow
-  bloated, agents ignore rules, or hardening a repo's Trust Pyramid.
-disable-model-invocation: true
+  Trigger this only if the user says 'no prose' or asks to audit agent-facing
+  instructions (AGENTS.md, CLAUDE.md, rules, repo skills) and move
+  enforceable rules into deterministic checks.
 ---
 
 # No Prose (Thin Tip of the Trust Pyramid)
