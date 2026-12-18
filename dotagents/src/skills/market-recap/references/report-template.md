@@ -1,8 +1,8 @@
 # Report template
 
-Use this layout for chat replies and saved reports. In chat, trim the tables
-to the rows Brian asked about, but never drop the verdict, caveats, or
-sources.
+Use this for the full chat recap and Markdown exports. For narrow questions,
+trim to the requested scope. See [dashboard.md](dashboard.md) for the separate
+PDF. Keep the evidence, periods and verdict consistent across formats.
 
 ```markdown
 # Market recap: <Weekday, Month D, YYYY>
@@ -29,9 +29,13 @@ recession verdict>
 | Measure | Latest | Expected | Prior | Period | Released | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | Core PCE y/y | | | | | | |
+| Core PCE m/m | | | | | | |
 | PCE y/y | | | | | | |
+| PCE m/m | | | | | | |
 | Core CPI y/y | | | | | | |
+| Core CPI m/m | | | | | | |
 | CPI y/y | | | | | | |
+| CPI m/m | | | | | | |
 
 One line on the gap to the Fed's 2% target.
 
@@ -50,6 +54,8 @@ One line on the gap to the Fed's 2% target.
 | # | Indicator | Latest | Period | Signal threshold | Signal? | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 <one row per indicator in references/indicators.md>
+
+Count clear, mixed, triggered and missing readings separately. The total must be 24.
 
 **Verdict: Yes / No.** Two or three sentences: which rule decides it, which
 indicators signal, and the softest spot in the data.

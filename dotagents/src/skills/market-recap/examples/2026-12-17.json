@@ -1,0 +1,428 @@
+{
+  "date": "2026-12-17",
+  "session": "CLOSE",
+  "market": {
+    "title": "Chip stocks lead a broad rally",
+    "summary": "Nvidia lifted the S&P 500 to its second-best session of the year. The Nasdaq led the major indexes, while the Dow gained more than 1,000 points.",
+    "yield": "4.99%",
+    "yieldMove": "+9 basis points",
+    "bonds": "The benchmark yield rose from 4.90% at Wednesday’s close as stocks rallied.",
+    "economy": "Q3 real GDP grew at a 4.3% annual rate. November payrolls fell by 6,000 and industrial production declined for a second month. The recession reading reflects 24 indicators.",
+    "sources": {
+      "AP closes (secondary)": "https://apnews.com/article/b2472dc7c7411c261a8b7c7834f58d33",
+      "AP markets (secondary)": "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab",
+      "GDP": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+      "Production": "https://fred.stlouisfed.org/series/INDPRO",
+      "Payrolls": "https://fred.stlouisfed.org/series/PAYEMS"
+    }
+  },
+  "indices": [
+    [
+      "Nasdaq Composite",
+      "24,420.18",
+      "+971.68",
+      "+4.1%"
+    ],
+    [
+      "S&P 500",
+      "7,196.60",
+      "+222.52",
+      "+3.2%"
+    ],
+    [
+      "Russell 2000",
+      "2,667.86",
+      "+61.09",
+      "+2.3%"
+    ],
+    [
+      "Dow Jones",
+      "48,973.79",
+      "+1,057.37",
+      "+2.2%"
+    ]
+  ],
+  "stocks": [
+    [
+      "Nvidia   NVDA",
+      "+11.9%",
+      "AI chip shares rebounded."
+    ],
+    [
+      "Moderna   MRNA",
+      "+9.6%",
+      "Cancer vaccine trial showed promise."
+    ],
+    [
+      "Micron   MU",
+      "+7.2%",
+      "Shares rallied ahead of earnings."
+    ]
+  ],
+  "inflation": {
+    "title": "Cheaper gasoline pulled CPI lower",
+    "summary": "Consumer prices fell 0.1% in November. Excluding food and energy, prices rose 0.2%, a slower increase than October’s 0.3%.",
+    "target": "The Fed targets 2% annual inflation in the full PCE index. October PCE exceeded that goal by 1.8 percentage points. The indexes cover different months and weight spending differently.",
+    "revisions": "BEA left both September monthly rates unchanged. We could not verify monthly or annual consensus estimates.",
+    "driver": "Gasoline fell 8.6%, the biggest contributor to the overall decline. Energy fell 4.6%, which includes the gasoline drop.",
+    "underlying": "Food rose 0.5% and shelter rose 0.4%. Core CPI includes shelter and excludes food and energy.",
+    "timing": "BEA released October PCE on Nov 25 and BLS released November CPI on Dec 10, both at 8:30 a.m. ET. The Dec 23 release will allow a comparison for the same month.",
+    "sources": {
+      "BEA PCE": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "BEA prior": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
+      "BLS CPI": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "Fed target": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    }
+  },
+  "prices": {
+    "PCE": [
+      "October",
+      "3.8%",
+      "+0.5%",
+      "+0.3%",
+      "Not found"
+    ],
+    "Core PCE": [
+      "October",
+      "3.3%",
+      "+0.3%",
+      "+0.3%",
+      "Not found"
+    ],
+    "CPI": [
+      "November",
+      "3.7%",
+      "+0.4%",
+      "-0.1%",
+      "Not found"
+    ],
+    "Core CPI": [
+      "November",
+      "2.9%",
+      "+0.3%",
+      "+0.2%",
+      "Not found"
+    ]
+  },
+  "fed": {
+    "title": "Why did the Fed raise rates?",
+    "summary": "The December 9 vote came a day before the CPI release. Officials cited high inflation and strong growth. The latest annual PCE reading was 3.8%, well above the 2% goal.",
+    "range": "4.00–4.25%",
+    "action": "Raised December 9",
+    "change": "+25 bp",
+    "vote": "12 in favor / 0 opposed",
+    "reserves": "4.15%",
+    "interpretation": "The 2027 median sits half a percentage point above the 2026 median. Each year summarizes participants’ individual views. The sequence does not establish how often the committee will act or when.",
+    "target": "The committee sets a range for overnight federal funds trading. Its midpoint rounds to the 2026 median shown above.",
+    "implementation": "The Fed pays banks interest on eligible balances to help keep overnight trading within the range.",
+    "next": "JAN 27, 2027 / 2 P.M. ET EXPECTED",
+    "odds": "We could not verify CME FedWatch probabilities on December 17. The projections describe officials’ views. Futures prices reflect market expectations.",
+    "sources": {
+      "FOMC": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "Projections": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+      "Reserves": "https://fred.stlouisfed.org/series/IORB",
+      "Calendar": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "CME": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+      "AP (secondary)": "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab"
+    }
+  },
+  "projections": [
+    [
+      "2026",
+      "Year-end",
+      "4.1%"
+    ],
+    [
+      "2027",
+      "Year-end",
+      "4.6%"
+    ],
+    [
+      "2028",
+      "Year-end",
+      "4.1%"
+    ],
+    [
+      "2029",
+      "Year-end",
+      "3.6%"
+    ],
+    [
+      "Longer run",
+      "Median",
+      "3.4%"
+    ]
+  ],
+  "labor": {
+    "title": "Hiring slipped, but layoffs stayed low",
+    "summary": "Employers cut 6,000 jobs in November. The household survey recorded a small employment gain. One survey counts jobs, the other counts people.",
+    "context": "The four-week average of initial claims fell from 197,500 to 187,000 over four weeks. Continuing claims rose in the latest week but stayed below their level four weeks earlier. The data show no sustained rise in layoffs.",
+    "sources": {
+      "Four-week average": "https://fred.stlouisfed.org/series/IC4WSA",
+      "Continuing claims": "https://fred.stlouisfed.org/series/CCSA"
+    }
+  },
+  "risk": {
+    "title": "Industry shows the clearest weakness",
+    "summary": "Industrial output and capacity use declined for a second month. Purchasing managers still reported growth. Their surveys measure how widely conditions improved, while production measures actual output.",
+    "context": "The leading index rose 0.1% over six months. A warning requires an annualized decline exceeding 4.3% with half or fewer components rising.",
+    "reason": "Real GDP grew at annual rates of 2.2% in Q2 and 4.3% in Q3 (second estimate). No majority of core indicators signaled contraction.",
+    "sources": {
+      "GDP": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+      "NBER": "https://www.nber.org/research/business-cycle-dating",
+      "LEI": "https://www.conference-board.org/topics/us-leading-indicators/"
+    }
+  },
+  "calendar": {
+    "title": "What the next reports can tell us",
+    "summary": "Two releases arrive on December 23. November spending will show how households entered the holiday season. The GDP revision looks further back, at the quarter that ended in September.",
+    "caveats": "The opening page features selected stocks. A verified decliner ranking was unavailable. Some data lag the close. Dollar figures on pages 4–5 are in billions. Each series name links to its publisher or FRED.",
+    "sources": {
+      "AP (secondary)": "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab",
+      "NBER": "https://www.nber.org/research/business-cycle-dating",
+      "BEA": "https://www.bea.gov/news/schedule"
+    }
+  },
+  "gdpQuarters": [
+    "+2.2%",
+    "+4.3%"
+  ],
+  "indicators": {
+    "W875RX1": [
+      "Real income ex transfers",
+      "$17,056.8B",
+      "Oct",
+      "Sustained decline",
+      "Clear",
+      "https://fred.stlouisfed.org/series/W875RX1"
+    ],
+    "PAYEMS": [
+      "Payroll jobs",
+      "-6,000",
+      "Nov",
+      "Repeated job losses",
+      "Mixed",
+      "https://fred.stlouisfed.org/series/PAYEMS"
+    ],
+    "CE16OV": [
+      "Household employment",
+      "+22,000",
+      "Nov",
+      "Sustained decline",
+      "Clear",
+      "https://fred.stlouisfed.org/series/CE16OV"
+    ],
+    "PCEC96": [
+      "Real spending",
+      "$17,003B",
+      "Oct",
+      "Sustained decline",
+      "Mixed",
+      "https://fred.stlouisfed.org/series/PCEC96"
+    ],
+    "CMRMTSPL": [
+      "Real trade and mfg. sales",
+      "$1,599.7B",
+      "Sep",
+      "Sustained decline",
+      "Mixed",
+      "https://fred.stlouisfed.org/series/CMRMTSPL"
+    ],
+    "INDPRO": [
+      "Industrial production",
+      "102.29",
+      "Nov",
+      "Sustained decline",
+      "Mixed",
+      "https://fred.stlouisfed.org/series/INDPRO"
+    ],
+    "A191RL1Q225SBEA": [
+      "Real GDP",
+      "+4.3%",
+      "Q3",
+      "Two declines in a row",
+      "Clear",
+      "https://fred.stlouisfed.org/series/A191RL1Q225SBEA"
+    ],
+    "A261RL1Q225SBEA": [
+      "Real domestic income",
+      "+4.4%",
+      "Q3",
+      "Negative growth",
+      "Clear",
+      "https://fred.stlouisfed.org/series/A261RL1Q225SBEA"
+    ],
+    "UNRATE": [
+      "Unemployment rate",
+      "4.0%",
+      "Nov",
+      "Steady increase",
+      "Clear",
+      "https://fred.stlouisfed.org/series/UNRATE"
+    ],
+    "SAHMREALTIME": [
+      "Sahm rule",
+      "-0.03 pp",
+      "Nov",
+      "At least 0.50 pp",
+      "Clear",
+      "https://fred.stlouisfed.org/series/SAHMREALTIME"
+    ],
+    "ICSA": [
+      "Initial claims",
+      "181,000",
+      "Dec 12",
+      "Rising 4-week average",
+      "Clear",
+      "https://fred.stlouisfed.org/series/ICSA"
+    ],
+    "CCSA": [
+      "Continuing claims",
+      "1,683,000",
+      "Dec 5",
+      "Sustained rise",
+      "Clear",
+      "https://fred.stlouisfed.org/series/CCSA"
+    ],
+    "T10Y3M": [
+      "10-year less 3-month",
+      "+0.59 pp",
+      "Dec 17",
+      "Below zero",
+      "Clear",
+      "https://fred.stlouisfed.org/series/T10Y3M"
+    ],
+    "T10Y2Y": [
+      "10-year less 2-year",
+      "+0.18 pp",
+      "Dec 17",
+      "Below zero",
+      "Clear",
+      "https://fred.stlouisfed.org/series/T10Y2Y"
+    ],
+    "manufacturing": [
+      "ISM manufacturing",
+      "55.4",
+      "Nov",
+      "Below 50",
+      "Clear",
+      "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/"
+    ],
+    "services": [
+      "ISM services",
+      "55.8",
+      "Nov",
+      "Below 50",
+      "Clear",
+      "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/"
+    ],
+    "LEI": [
+      "Leading Economic Index",
+      "99.3",
+      "Oct",
+      "Three-part test below",
+      "Clear",
+      "https://www.conference-board.org/topics/us-leading-indicators/"
+    ],
+    "RRSFS": [
+      "Real retail sales",
+      "$222.05B",
+      "Nov",
+      "Sustained decline",
+      "Clear",
+      "https://fred.stlouisfed.org/series/RRSFS"
+    ],
+    "UMCSENT": [
+      "Michigan sentiment",
+      "55.7",
+      "Dec prelim.",
+      "Sharp, lasting decline",
+      "Clear",
+      "https://www.sca.isr.umich.edu/"
+    ],
+    "TCU": [
+      "Capacity utilization",
+      "76.69%",
+      "Nov",
+      "Steady decline",
+      "Mixed",
+      "https://fred.stlouisfed.org/series/TCU"
+    ],
+    "SOS": [
+      "Richmond Fed SOS",
+      "-0.004",
+      "Dec 5",
+      "Above 0.2",
+      "Clear",
+      "https://www.richmondfed.org/research/national_economy/sos_recession_indicator"
+    ],
+    "BAMLH0A0HYM2": [
+      "High-yield spread",
+      "3.89 pp",
+      "Dec 16",
+      "Rapid widening",
+      "Clear",
+      "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    ],
+    "VIXCLS": [
+      "VIX",
+      "23.77",
+      "Dec 16",
+      "Above 30 signals stress",
+      "Clear",
+      "https://fred.stlouisfed.org/series/VIXCLS"
+    ],
+    "USREC": [
+      "NBER declaration",
+      "None",
+      "Nov",
+      "Declared recession",
+      "Clear",
+      "https://fred.stlouisfed.org/series/USREC"
+    ]
+  },
+  "events": [
+    [
+      "Dec 18, 2026",
+      "10:00 a.m.",
+      "November leading indicators",
+      "October's monthly decline came after a flat September. Check whether weakness spread across more components.",
+      "https://www.conference-board.org/topics/us-leading-indicators/"
+    ],
+    [
+      "Dec 23, 2026",
+      "8:30 a.m.",
+      "November personal income and outlays",
+      "Compare core PCE with headline inflation. Then check real spending to see how much consumers bought after adjusting for prices.",
+      "https://www.bea.gov/news/schedule"
+    ],
+    [
+      "Dec 23, 2026",
+      "8:30 a.m.",
+      "Third-quarter GDP, third estimate",
+      "Compare the revision with the previous estimate of 4.3% annualized growth. A revision changes the historical baseline.",
+      "https://www.bea.gov/news/schedule"
+    ],
+    [
+      "Jan 8, 2027",
+      "8:30 a.m.",
+      "December employment report",
+      "Read the revised November payroll count alongside December hiring and the household unemployment rate.",
+      "https://www.bls.gov/schedule/news_release/empsit.htm"
+    ],
+    [
+      "Jan 13, 2027",
+      "8:30 a.m.",
+      "December consumer prices",
+      "Check whether gasoline still accounts for most of the monthly change and whether shelter inflation has slowed.",
+      "https://www.bls.gov/schedule/news_release/cpi.htm"
+    ],
+    [
+      "Jan 27, 2027",
+      "2:00 p.m. expected",
+      "Federal Reserve policy decision",
+      "Compare the new target range and vote with December's unanimous increase. The meeting date is tentative.",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm"
+    ]
+  ]
+}
