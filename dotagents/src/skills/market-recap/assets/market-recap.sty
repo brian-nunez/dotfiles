@@ -1,0 +1,55 @@
+\ProvidesPackage{market-recap}
+\RequirePackage[letterpaper,margin=.65in]{geometry}
+\RequirePackage{xcolor,tabularx,hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{132E42}
+\definecolor{soft}{HTML}{496174}
+\definecolor{gain}{HTML}{007356}
+\definecolor{loss}{HTML}{AE343E}
+\definecolor{watch}{HTML}{955400}
+\definecolor{mist}{HTML}{EFF4F6}
+\definecolor{linegray}{HTML}{D7E3E7}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{0pt}
+\newcommand{\labeltext}[1]{{\fontsize{8}{10}\selectfont\bfseries\color{soft}#1}}
+\newcommand{\divider}{\par\nointerlineskip{\color{linegray}\hrule height .7pt}}
+\newcommand{\heading}[2]{\par{\fontsize{15}{18}\selectfont\bfseries #1}\hfill
+  \labeltext{#2}\par\vspace{7pt}\divider\vspace{7pt}}
+\newcommand{\banner}[2]{\colorbox{ink}{\begin{minipage}{\linewidth}\vspace*{12pt}
+  \centering\begin{minipage}{.90\linewidth}\color{white}
+  {\fontsize{24}{28}\selectfont\bfseries #1\par}\vspace{5pt}
+  {\fontsize{11}{15}\selectfont #2\par}
+  \end{minipage}\par\vspace*{14pt}\end{minipage}}\par\vspace{19pt}}
+\newcommand{\sheet}[3]{\textbf{MARKET RECAP}\quad\textcolor{gain}{\bfseries /}\quad
+  \labeltext{#1}\hfill\labeltext{\stamp}\par
+  \vspace{9pt}\hrule height 1.5pt\vspace{15pt}\banner{#2}{#3}}
+\newcommand{\finish}[1]{\par\vfill\divider\vspace{8pt}
+  {\fontsize{8}{10}\selectfont\color{soft}#1\hfill\textbf{0\thepage}\par}\newpage}
+\newcommand{\metric}[4]{\colorbox{mist}{\begin{minipage}{.319\linewidth}\vspace*{9pt}
+  \centering\labeltext{#1}\par\vspace{4pt}
+  {\fontsize{20}{23}\selectfont\bfseries\color{#2}#3\par}\vspace{3pt}
+  {\fontsize{9}{11}\selectfont #4\par}\vspace*{10pt}\end{minipage}}}
+\newcommand{\trio}[3]{#1\hfill#2\hfill#3\par\vspace{11pt}}
+\newcommand{\barplot}[3]{\makebox[#1\linewidth][l]{%
+  \rlap{\textcolor{linegray}{\rule{#1\linewidth}{8pt}}}%
+  \textcolor{#2}{\rule{#3\linewidth}{8pt}}}}
+\newcommand{\quoteRow}[6]{\makebox[.245\linewidth][l]{\bfseries #1}%
+  \makebox[.150\linewidth][r]{#2}\makebox[.148\linewidth][r]{\color{soft}#3}%
+  \hspace{.04\linewidth}\barplot{.30}{#4}{#5}\hfill\textcolor{#4}{\bfseries #6}\par}
+\newcommand{\rateRow}[5]{\makebox[.22\linewidth][l]{\bfseries #1}%
+  \makebox[.16\linewidth][l]{\color{soft}#2}\barplot{.48}{#3}{#4}\hfill\textbf{#5}\par}
+\newcommand{\pair}[2]{\begin{minipage}[t]{.48\linewidth}\raggedright #1\end{minipage}\hfill
+  \begin{minipage}[t]{.46\linewidth}\raggedright #2\end{minipage}\par\vspace{19pt}}
+\newcommand{\itemline}[3]{\textbf{#1}\hfill#2\par{\color{soft}#3\par}\vspace{8pt}}
+\newcommand{\signalRow}[5]{#1 & #2 & #3 & #4 & #5\\[4pt]\hline}
+\newcommand{\signals}[1]{\begingroup\small\renewcommand{\arraystretch}{1.45}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}ll>{\raggedright\arraybackslash}Xr@{}}
+  \labeltext{SERIES / SOURCE}&\labeltext{READING}&\labeltext{PERIOD}&\labeltext{WARNING CONDITION}&\labeltext{STATUS}\\
+  #1
+  \end{tabularx}\par\endgroup\vspace{13pt}}
+\newcommand{\eventRow}[4]{\begin{minipage}[t]{.20\linewidth}\textbf{#1}\par\small #2\end{minipage}\hfill
+  \begin{minipage}[t]{.77\linewidth}\raggedright\textbf{\color{gain}#3}\par\vspace{3pt}#4\end{minipage}
+  \par\vspace{10pt}\divider\vspace{10pt}}
