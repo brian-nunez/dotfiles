@@ -1,10 +1,8 @@
 ---
 name: yo
 description: >-
-  Catch Brian up on what changed in this chat, branch, or deliver run in plain
-  human language, and lay out every waiting BIG decision or action item with
-  enough context to decide from one reply alone.
-disable-model-invocation: true
+  Trigger this only if the user says 'yo' or asks to catch them up on this
+  chat, branch, or deliver run and list waiting decisions.
 ---
 
 # Yo (Plain-English Catch-Up & Decision Brief)

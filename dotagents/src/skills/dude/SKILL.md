@@ -1,7 +1,6 @@
 ---
 name: dude
-description: Restate the last message in plain human language, with no jargon.
-disable-model-invocation: true
+description: Trigger this only if the user says 'dude' or asks to restate the last message in plain human language with no jargon.
 ---
 
 Restate your last message. Stop using jargon and speak coherently. State it

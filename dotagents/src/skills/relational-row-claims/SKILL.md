@@ -1,7 +1,6 @@
 ---
 name: relational-row-claims
-description: Use when designing or writing code where workers claim rows from a relational table (job queues, polling, batch processing, leases). Applies the standard claim columns, optional add-on columns (status, attempts, retry timing, failure message, deadline), indexing, and the correct locking syntax per database.
-disable-model-invocation: true
+description: Trigger this when the user asks to design or implement relational row claiming, leases, or worker locking on a SQL table (job queues, polling, batch processing).
 ---
  
 # Relational Row Claims

@@ -1,13 +1,8 @@
 ---
 name: royale
 description: >-
-  Spawn N parallel competing candidates on the same task using the host
-  harness's default model, score them with a fresh unanchored judge against a
-  hidden rubric, pick the strongest base, graft the best ideas from losing
-  candidates by hand, and verify the synthesized result. Use when a single
-  attempt at a non-trivial design, API, or implementation would risk locking in
-  the wrong shape.
-disable-model-invocation: true
+  Trigger this only if the user says 'royale' or asks to run parallel
+  competing candidates with an unanchored judge and graft the best ideas.
 ---
 
 # Royale (Competing Candidates & Hand-Grafted Synthesis)

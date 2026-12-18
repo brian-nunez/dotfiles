@@ -1,7 +1,6 @@
 ---
 name: project-bootstrapping
-description: Defines how new projects are scaffolded, including Go API templates, the BKit library ecosystem, JS/TS setup, and build tooling. Trigger when creating a new project, initializing a codebase, or deciding which libraries to use.
-disable-model-invocation: true
+description: Trigger this when the user asks to bootstrap or scaffold a new project, initialize a new codebase, or choose starter templates and libraries (e.g. bkit-api-template).
 ---
 # Project Bootstrapping Standards
 

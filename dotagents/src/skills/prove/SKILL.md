@@ -1,13 +1,9 @@
 ---
 name: prove
 description: >-
-  Formally verify high-stakes concurrency, state-machine, retry, lease, and
-  row-claim invariants — or bring an existing formal model back in sync after
-  code changes. Builds a pinned, reproducible model-checking harness (TLA+/TLC
-  by default), generates or maintains a project-local verification skill, and
-  reports results in plain English with Mermaid statecharts and shortest bug
-  paths.
-disable-model-invocation: true
+  Trigger this only if the user says 'prove' or asks to formally verify
+  concurrency, state-machine, retry, lease, or row-claim invariants with a
+  model checker (TLA+/TLC).
 ---
 
 # Prove (Formal Verification & Statechart Reporting)

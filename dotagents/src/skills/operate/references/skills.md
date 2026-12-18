@@ -2,7 +2,7 @@
 
 Brian's proven skills for recurring kinds of work. Reach for the matching skill before you brief from scratch. Every skill lives at `~/.agents/skills/<name>/SKILL.md` once `install.sh` has run. Give subagents that absolute path, since other providers may not auto-load them.
 
-Two skills are manual (`disable-model-invocation: true`), so the harness will not surface them. Load them by reading their `SKILL.md` directly.
+Two skills (`messaging-architecture` and `project-foundations`) use explicit trigger phrases and are normally user-initiated. When delegating them, load them by reading their `SKILL.md` directly.
 
 | Skill | Use for | Who runs it |
 | --- | --- | --- |

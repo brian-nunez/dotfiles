@@ -1,6 +1,6 @@
 # dotagents Documentation
 
-`dotagents` is a portable engineering operating system for AI coding agents. It pairs one thin global baseline ([`src/AGENTS.md`](../src/AGENTS.md)) with 36 modular skills (`17 Auto`, `19 Manual`) that run identically across GitHub Copilot Desktop, Codex Desktop, Antigravity Desktop, Claude Code, OpenCode, and T3 Code.
+`dotagents` is a portable engineering operating system for AI coding agents. It pairs one thin global baseline ([`src/AGENTS.md`](../src/AGENTS.md)) with 37 modular skills (`17 Auto`, `20 Explicit-trigger`) that run identically across GitHub Copilot Desktop, Codex Desktop, Antigravity Desktop, Claude Code, OpenCode, and T3 Code.
 
 Read these documents in order to understand not only what each skill does, but the worldview that makes them work together as one system.
 

@@ -1,12 +1,8 @@
 ---
 name: lock-in
 description: >-
-  Teach the established expert vocabulary for what Brian is building from his
-  real files, code, and description, borrow proven terms from neighboring
-  fields, surface unmentioned concerns, rewrite the description with the
-  sharper words, and optionally offer to add durable terms to the shared
-  glossary.
-disable-model-invocation: true
+  Trigger this only if the user says 'lock in' or asks to teach the expert
+  vocabulary for what they are building and rewrite the problem framing.
 ---
 
 # Lock In (Expert Vocabulary & Problem Framing)

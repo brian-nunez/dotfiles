@@ -1,7 +1,6 @@
 ---
 name: messaging-architecture
-description: Shape an audience-first message before writing its slides, diagrams, talk track, or document.
-disable-model-invocation: true
+description: Trigger this only if the user says 'messaging architecture' or asks to shape an audience-first message before writing slides, diagrams, a talk track, or a document.
 ---
 
 # Message architecture

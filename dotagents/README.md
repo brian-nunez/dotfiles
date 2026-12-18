@@ -53,7 +53,7 @@
 - **One source.** [`src/AGENTS.md`](src/AGENTS.md) holds the universal guidelines (communication, decision ownership, planning, safety and verification) and every supported agent reads that same file.
 - **Live.** Everything is symlinked, not copied. Edit a file in this repository and every agent sees the change on its next session, with no reinstall.
 - **Non-destructive for skills.** Skills are linked one directory at a time, so skills that other tools install into the same `skills/` directory stay in place. The installer stops instead of overwriting a skill directory that is not a symlink.
-- **Opt-in skills.** Skills that should only run on request set `disable-model-invocation: true`, so the agent does not load them on its own.
+- **Explicit trigger phrases.** All skills are enabled for model discovery across harnesses. Skills that should only run on request use tight, explicit trigger phrases in their `description` (for example, `"Trigger this only if the user says 'deliver'..."`) instead of `disable-model-invocation: true`, so they work across every harness without accidentally firing on routine turns.
 
 ## Documentation
 
@@ -66,7 +66,7 @@ The full design rationale, ordering, diagrams, and per-skill reference live in [
 
 ## Skills
 
-Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` file. Auto skills can be loaded by the agent when the task matches the description; manual skills run only when you invoke them by name (for example `/readme-writing` in Claude Code).
+Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` file. Every skill is discoverable by the agent: Auto skills trigger when the task matches the description; Explicit-trigger skills only run when you invoke them by their trigger phrase (for example, saying `"deliver"`, `"sus"`, or `"market recap"`).
 
 | Skill | Invocation | Description |
 | ----- | ---------- | ----------- |
@@ -143,12 +143,11 @@ Create a directory under `src/skills/` that contains a `SKILL.md` with `name` an
 ```markdown
 ---
 name: messaging-architecture
-description: Shape an audience-first message before writing its slides, diagrams, talk track, or document.
-disable-model-invocation: true
+description: Trigger this only if the user says 'messaging architecture' or asks to shape an audience-first message before writing slides, diagrams, a talk track, or a document.
 ---
 ```
 
-Leave out `disable-model-invocation` if the agent may load the skill on its own. Then run `./install.sh` so the new directory is linked into each agent; edits to existing skills need no reinstall. Directories without a `SKILL.md` are skipped.
+Use an explicit `"Trigger this only if the user says '...'"` description for skills that should only run on request. Then run `./install.sh` so the new directory is linked into each agent; edits to existing skills need no reinstall. Directories without a `SKILL.md` are skipped.
 
 ## Repository layout
 
