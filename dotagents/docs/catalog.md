@@ -74,14 +74,14 @@ All 36 skills in `dotagents/src/skills/`, split into **17 Auto** (loaded by agen
 
 | Skill | Mode | Purpose | When to use / not use | Feeds into |
 | :--- | :--- | :--- | :--- | :--- |
-| **[trust-pyramid](../src/skills/trust-pyramid/SKILL.md)** | Manual | 7-wave Go repo hardening: pinned `scripts/tools.sh`, explicit deny-by-default `golangci-strict.yml`, AST `boundary_test.go`, tamper-evident `guardrails.yml`, contract/property/fuzz/integration/mutation tests. | Use when hardening a repo toward high-trust autonomous throughput. | Repo CI, `Makefile`, `.golangci.yml` |
+| **[trust-pyramid](../src/skills/trust-pyramid/SKILL.md)** | Manual | 7-wave Go and TypeScript repo hardening: pinned tools, explicit deny-by-default `golangci-strict.yml` or the `ts-strict` ESLint registry (React TSX profile included), AST `boundary_test.go` or dependency-cruiser, tamper-evident `guardrails.yml`, contract/property/fuzz/integration/mutation/E2E tests. | Use when hardening a repo toward high-trust autonomous throughput. | Repo CI, `Makefile`, `.golangci.yml`, `eslint.config.ts` |
 | **[correct](../src/skills/correct/SKILL.md)** | Auto | Turns any recurring mistake or review correction into the lowest deterministic check (`architecture -> types -> lint -> test -> docs last`) and proves it fails on the real past mistake. | Use whenever Brian corrects an agent or a bug slips through review. | Repo linters, AST tests, regression tests |
 | **[no-comments](../src/skills/no-comments/SKILL.md)** | Auto | Strips slop, restatement, stale notes, and workaround-justifying comments from diffs; encodes real invariants claimed in comments into types, lints, or tests. | Use before opening a PR or cleaning up agent-generated code. | Clean diff before `red-team` |
 | **[no-prose](../src/skills/no-prose/SKILL.md)** | Manual | Audits `AGENTS.md`, rules, and repo skills; pushes enforceable prose down into deterministic checks and cuts bloated or stale instructions. | Use periodically when instruction files grow bloated or agents ignore written rules. | Slimmer `AGENTS.md` + new checks via `correct` |
 | **[reflect](../src/skills/reflect/SKILL.md)** | Manual | Delayed batch review of `~/.agents/systemic-findings.md` (weekly/bi-weekly) or active-session mining to route recurring systemic patterns into `correct`, `trust-pyramid`, skills, or `glossary.md`. | Run periodically on Brian's schedule — never mid-feature. | `dotagents` & guardrail upgrades |
 
 **Example prompts:**
-- `/trust-pyramid Audit this Go repo and give me the phased migration plan.`
+- `/trust-pyramid Audit this Go (or TypeScript) repo and give me the phased migration plan.`
 - `/reflect Review ~/.agents/systemic-findings.md and propose upgrades for repeated gaps.`
 - `/no-prose Audit this repo's AGENTS.md and move enforceable rules into .golangci.yml.`
 

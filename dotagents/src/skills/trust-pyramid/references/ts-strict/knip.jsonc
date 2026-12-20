@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "src/server/main.ts",
+        "src/web/main.tsx",
+        "**/*.test.ts",
+        "e2e/**/*.spec.ts",
+        "*.config.ts",
+      ],
+      "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "*.ts"],
+      // The plugin loads playwright.config.ts, which requires BASE_URL; the specs are entries above.
+      "playwright": false,
+    },
+    "tools/lint": {
+      "entry": [],
+      "project": ["*.ts"],
+      // The Makefile runs these as binaries (tsc, prettier, depcruise, stryker).
+      "ignoreDependencies": [
+        "@stryker-mutator/core",
+        "@typescript/native",
+        "dependency-cruiser",
+        "prettier",
+      ],
+    },
+  },
+}
