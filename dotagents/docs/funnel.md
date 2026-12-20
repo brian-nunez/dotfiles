@@ -121,7 +121,7 @@ flowchart LR
 ### Recipe A: Brand-new repository from zero to high trust
 1. `project-foundations` (Manual) — lays `AGENTS.md`, `docs/adr/`, `LICENSE`, `.gitignore`, `.gitattributes`, `CODEOWNERS`, `README.md`.
 2. `project-bootstrapping` (Manual) — scaffolds Go API (`bkit-api-template` + BKit ecosystem) or JS/Python baseline.
-3. `trust-pyramid` (Manual) — installs pinned tooling (`scripts/tools.sh`), explicit `golangci-strict.yml`, AST `boundary_test.go`, tamper-evident `guardrails.yml`, and testing layers.
+3. `trust-pyramid` (Manual) — installs pinned tooling, explicit `golangci-strict.yml` (Go) or the `ts-strict` ESLint registry (TypeScript, plus the React TSX profile), architecture boundary checks, tamper-evident `guardrails.yml`, and testing layers.
 4. `verify-app` (Auto) — creates `.agents/skills/verify-<app>/SKILL.md`, feature map, and reusable live smoke driver.
 
 ### Recipe B: Fuzzy idea to merged multi-ticket feature
