@@ -1,6 +1,6 @@
-# Complete Skill Catalog (37 Skills)
+# Complete Skill Catalog (36 Skills)
 
-All 37 skills in `dotagents/src/skills/`, split into **17 Auto** (loaded by agents when the task matches) and **20 Manual** (`disable-model-invocation: true`, invoked only by Brian).
+All 36 skills in `dotagents/src/skills/`, split into **17 Auto** (loaded by agents when the task matches) and **19 Manual** (`disable-model-invocation: true`, invoked only by Brian).
 
 ---
 
@@ -112,5 +112,4 @@ All 37 skills in `dotagents/src/skills/`, split into **17 Auto** (loaded by agen
 | **[project-bootstrapping](../src/skills/project-bootstrapping/SKILL.md)** | Manual | Scaffolds new projects: Go APIs from `bkit-api-template` + BKit ecosystem (`bconfig`, `bdb`, `bkv`, `btelemetry`, `bsuite`, `brun`, `baccess`, `objex`), JS/TS (`npm`), Python (`uv`). | Use when creating a new codebase or picking core libraries. | `trust-pyramid`, `deliver` |
 | **[infrastructure-and-networking](../src/skills/infrastructure-and-networking/SKILL.md)** | Manual | Guidelines for deploying, managing, and securing servers, networks, Traefik/Keycloak, and self-hosted services. | Use for homelab or server/network architecture and deployment tasks. | Infra configs & runbooks |
 | **[decommissioning](../src/skills/decommissioning/SKILL.md)** | Manual | Safe step-by-step teardown procedures for infrastructure, services, databases, and networks. | Use when retiring or deleting services/infra to avoid orphaned resources or outages. | Clean teardown |
-| **[interview-drill](../src/skills/interview-drill/SKILL.md)** | Manual | Adds coding problems and theory questions to the Mochi "Interview LeetCode" deck through a bundled script, picks a random saved problem, and recommends gaps. | Use for interview cards only. Not for other Mochi decks. | Mochi cards |
 | **[market-recap](../src/skills/market-recap/SKILL.md)** | Manual | Full chat recap and six-page LaTeX PDF covering S&P 500/Nasdaq/Dow moves, movers, breaking news, inflation, Fed rate/calendar, and recession checklist with a yes/no verdict. | Use only when explicitly asking for a market/macro brief. | Chat and PDF |
