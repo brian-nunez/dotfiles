@@ -1,12 +1,9 @@
 ---
 name: try-this
 description: >-
-  Build a fast, zero-ceremony throwaway spike to answer one concrete design,
-  logic, UX vibe, or backend/API question. Produces a self-contained HTML
-  logic demo, a plain HTML/CSS/JS multi-layout UX vibe check, or an isolated
-  backend spike under .operate/spike/ — never polluting main or production
-  guardrails.
-disable-model-invocation: true
+  Trigger this only if the user says 'try this' or asks for a fast throwaway
+  spike (HTML logic demo, UX vibe check, or isolated backend spike under
+  .operate/spike/).
 ---
 
 # Try This (Zero-Ceremony Throwaway Spikes)

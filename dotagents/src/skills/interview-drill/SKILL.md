@@ -1,9 +1,9 @@
 ---
 name: interview-drill
 description: >-
-  Add, list, pick, and update coding problem cards in Brian's Mochi deck
-  "Interview LeetCode" / "Problems" with a bundled script.
-disable-model-invocation: true
+  Trigger this only if the user says 'interview drill' or asks to add, list,
+  pick, update, or delete coding problem cards in the Mochi "Interview
+  LeetCode" / "Problems" deck.
 ---
 
 # Interview Drill

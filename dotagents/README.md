@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 37" src="https://img.shields.io/badge/skills-37-4338ca?style=flat-square">
+  <img alt="Skills: 38" src="https://img.shields.io/badge/skills-38-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -53,20 +53,20 @@
 - **One source.** [`src/AGENTS.md`](src/AGENTS.md) holds the universal guidelines (communication, decision ownership, planning, safety and verification) and every supported agent reads that same file.
 - **Live.** Everything is symlinked, not copied. Edit a file in this repository and every agent sees the change on its next session, with no reinstall.
 - **Non-destructive for skills.** Skills are linked one directory at a time, so skills that other tools install into the same `skills/` directory stay in place. The installer stops instead of overwriting a skill directory that is not a symlink.
-- **Opt-in skills.** Skills that should only run on request set `disable-model-invocation: true`, so the agent does not load them on its own.
+- **Explicit trigger phrases.** All skills are enabled for model discovery across harnesses. Skills that should only run on request use tight, explicit trigger phrases in their `description` (for example, `"Trigger this only if the user says 'deliver'..."`) instead of `disable-model-invocation: true`, so they work across every harness without accidentally firing on routine turns.
 
 ## Documentation
 
 The full design rationale, ordering, diagrams, and per-skill reference live in [`docs/`](docs/README.md):
 
-- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 37 skills.
+- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 38 skills.
 - **[Worldview & Mindset](docs/worldview.md)** — Why the suite is built this way: inverted Trust Pyramid, deny-by-default guardrails, hostile-repo posture, uniform `operate`, harness independence, delayed 3-gate systemic findings, and hostile acceptance.
 - **[The Engineering Funnel & Workflows](docs/funnel.md)** — End-to-end Mermaid diagrams, decision ownership, `.operate/` handoffs, exploration skill selection, and step-by-step recipes.
-- **[Complete 37-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Manual (20) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
+- **[Complete 38-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Explicit-trigger (21) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
 
 ## Skills
 
-Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` file. Auto skills can be loaded by the agent when the task matches the description; manual skills run only when you invoke them by name (for example `/readme-writing` in Claude Code).
+Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` file. Every skill is discoverable by the agent: Auto skills trigger when the task matches the description; Explicit-trigger skills only run when you invoke them by their trigger phrase (for example, saying `"deliver"`, `"sus"`, or `"market recap"`).
 
 | Skill | Invocation | Description |
 | ----- | ---------- | ----------- |
@@ -87,26 +87,27 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[README Writing](src/skills/readme-writing/SKILL.md)** | Auto | Writes a README in a fixed house style, then renders and checks it visually with the bundled [scripts](src/skills/readme-writing/scripts). |
 | **[UI Design](src/skills/ui-design/SKILL.md)** | Auto | Designs the look, feel and UX of a page or screen: discovery interview, confirmed brief, grayscale directions, an HTML mockup and screenshot-driven self-critique, with bundled tokens, palettes and icons. |
 | **[UX Design](src/skills/ux-design/SKILL.md)** | Auto | Uses an adaptive discovery interview, an agreed brief and iterative design-tool or isolated HTML mockups to refine visual direction, UX flows and responsive interfaces, with 14 focused references. |
-| **[Decommissioning](src/skills/decommissioning/SKILL.md)** | Manual | Procedures for tearing down infrastructure, services, databases and networks. |
-| **[Deliver](src/skills/deliver/SKILL.md)** | Manual | High-level autonomous feature orchestrator for 1–10 ticket features: gauges complexity, treats repos as hostile, dispatches `operate` workers via `.operate/`, verifies via `red-team`/`what-breaks`/`verify-app`, ships GitHub Stacked PRs, and logs 3-gate systemic findings. |
-| **[Dude](src/skills/dude/SKILL.md)** | Manual | Restates the last message in plain human language, with no jargon. |
-| **[Infrastructure and Networking](src/skills/infrastructure-and-networking/SKILL.md)** | Manual | Guidelines for deploying, managing and securing servers, networks and services. |
-| **[Interview Drill](src/skills/interview-drill/SKILL.md)** | Manual | Adds, lists, picks, and updates coding problem cards in the Mochi "Interview LeetCode / Problems" deck through a bundled script. |
-| **[Lock In](src/skills/lock-in/SKILL.md)** | Manual | Teaches the established expert vocabulary and neighboring-field terms for what you are building, surfaces omitted concerns, and rewrites your description with sharper words. |
-| **[Market Recap](src/skills/market-recap/SKILL.md)** | Manual | Delivers a full chat recap and a six-page LaTeX PDF covering index moves and their causes, movers, breaking news, inflation prints, the Fed rate and calendar, and a full recession-indicator checklist ending in a yes or no verdict, with a worked [example](src/skills/market-recap/examples/2026-11-25.md). |
-| **[Messaging Architecture](src/skills/messaging-architecture/SKILL.md)** | Manual | Shapes an audience-first message before writing slides, diagrams, a talk track or a document. |
-| **[No Prose](src/skills/no-prose/SKILL.md)** | Manual | Audits agent-facing prose (`AGENTS.md`, rules, repo skills), moves enforceable rules down into deterministic checks, and cuts redundant instructions. |
-| **[Project Bootstrapping](src/skills/project-bootstrapping/SKILL.md)** | Manual | How new projects are scaffolded: Go API templates, the BKit library ecosystem, JS/TS setup and build tooling. |
-| **[Project Foundations](src/skills/project-foundations/SKILL.md)** | Manual | Interviews you, then lays or completes a repository's language-agnostic foundations: AGENTS.md, MADR decision records, LICENSE, .gitignore, .gitattributes, CODEOWNERS, project skills, optional APM and the README. |
-| **[Prove](src/skills/prove/SKILL.md)** | Manual | Creates and maintains project-local formal verification (TLA+/TLC or domain-fit verifiers) with mutation-tested invariants and plain-English + Mermaid shortest-bug-path reports. |
-| **[Refine](src/skills/refine/SKILL.md)** | Manual | Read-only, platform-agnostic drafting aid: inspects the repo when present, deepens rough prompts/stories/issues without bloating scope, flags untestable criteria, drafts single-behavior Given/When/Then criteria and domain edge cases, and surfaces unsettled open questions. |
-| **[Reflect](src/skills/reflect/SKILL.md)** | Manual | Batch-reviews `~/.agents/systemic-findings.md` (or the active session) for recurring systemic patterns and routes each to a concrete edit on a check, skill, or glossary. |
-| **[Relational Row Claims](src/skills/relational-row-claims/SKILL.md)** | Manual | Claim columns, indexing and locking syntax for workers that claim rows from a relational table. |
-| **[Royale](src/skills/royale/SKILL.md)** | Manual | Spawns 2–3 competing candidates on the same task using the harness default model, scores them with an unanchored judge, picks the strongest base, grafts the best ideas by hand, and verifies the result. |
-| **[Sus](src/skills/sus/SKILL.md)** | Manual | Evaluates incoming PR comments, reviews, or external opinions with hostile skepticism (assumed incorrect until proven against real code/tests), outputting a 5-bucket verdict table and calm, copy-pasteable replies. |
-| **[Trust Pyramid](src/skills/trust-pyramid/SKILL.md)** | Manual | Audits a repository's deterministic guardrails and verification stack (Go and TypeScript, with a schema-verified strict `.golangci.yml` v2 template, a verified strict ESLint registry, and a React TSX profile), identifies gaps across formatting, linting, vet, architecture boundaries, security, and testing layers, produces a phased migration plan, and implements approved waves. |
-| **[Try This](src/skills/try-this/SKILL.md)** | Manual | Builds fast, zero-ceremony throwaway spikes under `.operate/spike/` to answer one question: plain HTML/CSS/JS interactive logic demos, multi-layout UX vibe checks (`← / →` switcher), or isolated backend/Go API spikes. |
-| **[Yo](src/skills/yo/SKILL.md)** | Manual | Read-only plain-English catch-up (in `dude`'s voice) summarizing what changed and laying out every waiting decision with enough context to decide from one reply. |
+| **[ASD-STE100](src/skills/asd-ste100/SKILL.md)** | Explicit-trigger | Rewrites technical or agent-facing English using ASD-STE100 Simplified Technical English rules to remove ambiguity. |
+| **[Decommissioning](src/skills/decommissioning/SKILL.md)** | Explicit-trigger | Procedures for tearing down infrastructure, services, databases and networks. |
+| **[Deliver](src/skills/deliver/SKILL.md)** | Explicit-trigger | High-level autonomous feature orchestrator for 1–10 ticket features: gauges complexity, treats repos as hostile, dispatches `operate` workers via `.operate/`, verifies via `red-team`/`what-breaks`/`verify-app`, ships GitHub Stacked PRs, and logs 3-gate systemic findings. |
+| **[Dude](src/skills/dude/SKILL.md)** | Explicit-trigger | Restates the last message in plain human language, with no jargon. |
+| **[Infrastructure and Networking](src/skills/infrastructure-and-networking/SKILL.md)** | Explicit-trigger | Guidelines for deploying, managing and securing servers, networks and services. |
+| **[Interview Drill](src/skills/interview-drill/SKILL.md)** | Explicit-trigger | Adds, lists, picks, updates, and deletes coding problem cards in the Mochi "Interview LeetCode / Problems" deck through a bundled script. |
+| **[Lock In](src/skills/lock-in/SKILL.md)** | Explicit-trigger | Teaches the established expert vocabulary and neighboring-field terms for what you are building, surfaces omitted concerns, and rewrites your description with sharper words. |
+| **[Market Recap](src/skills/market-recap/SKILL.md)** | Explicit-trigger | Delivers a full chat recap and a six-page LaTeX PDF covering index moves and their causes, movers, breaking news, inflation prints, the Fed rate and calendar, and a full recession-indicator checklist ending in a yes or no verdict, with a worked [example](src/skills/market-recap/examples/2026-11-25.md). |
+| **[Messaging Architecture](src/skills/messaging-architecture/SKILL.md)** | Explicit-trigger | Shapes an audience-first message before writing slides, diagrams, a talk track or a document. |
+| **[No Prose](src/skills/no-prose/SKILL.md)** | Explicit-trigger | Audits agent-facing prose (`AGENTS.md`, rules, repo skills), moves enforceable rules down into deterministic checks, and cuts redundant instructions. |
+| **[Project Bootstrapping](src/skills/project-bootstrapping/SKILL.md)** | Explicit-trigger | How new projects are scaffolded: Go API templates, the BKit library ecosystem, JS/TS setup and build tooling. |
+| **[Project Foundations](src/skills/project-foundations/SKILL.md)** | Explicit-trigger | Interviews you, then lays or completes a repository's language-agnostic foundations: AGENTS.md, MADR decision records, LICENSE, .gitignore, .gitattributes, CODEOWNERS, project skills, optional APM and the README. |
+| **[Prove](src/skills/prove/SKILL.md)** | Explicit-trigger | Creates and maintains project-local formal verification (TLA+/TLC or domain-fit verifiers) with mutation-tested invariants and plain-English + Mermaid shortest-bug-path reports. |
+| **[Refine](src/skills/refine/SKILL.md)** | Explicit-trigger | Read-only, platform-agnostic drafting aid: inspects the repo when present, deepens rough prompts/stories/issues without bloating scope, flags untestable criteria, drafts single-behavior Given/When/Then criteria and domain edge cases, and surfaces unsettled open questions. |
+| **[Reflect](src/skills/reflect/SKILL.md)** | Explicit-trigger | Batch-reviews `~/.agents/systemic-findings.md` (or the active session) for recurring systemic patterns and routes each to a concrete edit on a check, skill, or glossary. |
+| **[Relational Row Claims](src/skills/relational-row-claims/SKILL.md)** | Explicit-trigger | Claim columns, indexing and locking syntax for workers that claim rows from a relational table. |
+| **[Royale](src/skills/royale/SKILL.md)** | Explicit-trigger | Spawns 2–3 competing candidates on the same task using the harness default model, scores them with an unanchored judge, picks the strongest base, grafts the best ideas by hand, and verifies the result. |
+| **[Sus](src/skills/sus/SKILL.md)** | Explicit-trigger | Evaluates incoming PR comments, reviews, or external opinions with hostile skepticism (assumed incorrect until proven against real code/tests), outputting a 5-bucket verdict table and calm, copy-pasteable replies. |
+| **[Trust Pyramid](src/skills/trust-pyramid/SKILL.md)** | Explicit-trigger | Audits a repository's deterministic guardrails and verification stack (Go and TypeScript, with a schema-verified strict `.golangci.yml` v2 template, a verified strict ESLint registry, and a React TSX profile), identifies gaps across formatting, linting, vet, architecture boundaries, security, and testing layers, produces a phased migration plan, and implements approved waves. |
+| **[Try This](src/skills/try-this/SKILL.md)** | Explicit-trigger | Builds fast, zero-ceremony throwaway spikes under `.operate/spike/` to answer one question: plain HTML/CSS/JS interactive logic demos, multi-layout UX vibe checks (`← / →` switcher), or isolated backend/Go API spikes. |
+| **[Yo](src/skills/yo/SKILL.md)** | Explicit-trigger | Read-only plain-English catch-up (in `dude`'s voice) summarizing what changed and laying out every waiting decision with enough context to decide from one reply. |
 
 ## Supported agents
 
@@ -144,12 +145,11 @@ Create a directory under `src/skills/` that contains a `SKILL.md` with `name` an
 ```markdown
 ---
 name: messaging-architecture
-description: Shape an audience-first message before writing its slides, diagrams, talk track, or document.
-disable-model-invocation: true
+description: Trigger this only if the user says 'messaging architecture' or asks to shape an audience-first message before writing slides, diagrams, a talk track, or a document.
 ---
 ```
 
-Leave out `disable-model-invocation` if the agent may load the skill on its own. Then run `./install.sh` so the new directory is linked into each agent; edits to existing skills need no reinstall. Directories without a `SKILL.md` are skipped.
+Use an explicit `"Trigger this only if the user says '...'"` description for skills that should only run on request. Then run `./install.sh` so the new directory is linked into each agent; edits to existing skills need no reinstall. Directories without a `SKILL.md` are skipped.
 
 ## Repository layout
 
@@ -160,7 +160,7 @@ dotagents/
 │   ├── README.md        # documentation hub and reading order
 │   ├── worldview.md     # philosophy, mental model, and design context
 │   ├── funnel.md        # end-to-end workflows, ordering, and diagrams
-│   ├── catalog.md       # all 37 skills grouped by lifecycle stage
+│   ├── catalog.md       # all 38 skills grouped by lifecycle stage
 │   └── brand/           # project icon
 └── src/
     ├── AGENTS.md        # universal agent guidelines

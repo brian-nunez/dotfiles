@@ -2,7 +2,7 @@
 
 Brian's proven skills for recurring kinds of work. Reach for the matching skill before you brief from scratch. Every skill lives at `~/.agents/skills/<name>/SKILL.md` once `install.sh` has run. Give subagents that absolute path, since other providers may not auto-load them.
 
-Two skills are manual (`disable-model-invocation: true`), so the harness will not surface them. Load them by reading their `SKILL.md` directly.
+Two skills (`messaging-architecture` and `project-foundations`) use explicit trigger phrases and are normally user-initiated. When delegating them, load them by reading their `SKILL.md` directly.
 
 | Skill | Use for | Who runs it |
 | --- | --- | --- |
@@ -11,11 +11,11 @@ Two skills are manual (`disable-model-invocation: true`), so the harness will no
 | `explain` | Evidence-backed runtime walkthroughs (`how`) and design/git rationale (`why`) | Orchestrator, operator, or subagent |
 | `go-library-dx` | Designing or reviewing a Go library's public API by its call sites | **Orchestrator (`deliver`) or standalone `operate`** |
 | `human-writing` | Cutting AI writing tells and rewriting docs, READMEs, ADRs, and PR descriptions into plain, direct English | Orchestrator, operator, or subagent |
-| `messaging-architecture` (manual) | Shaping the full message of an idea or an entire project before slides, docs, or a talk | **Orchestrator / interactive only.** It interviews Brian and sets the narrative |
+| `messaging-architecture` (explicit-trigger) | Shaping the full message of an idea or an entire project before slides, docs, or a talk | **Orchestrator / interactive only.** It interviews Brian and sets the narrative |
 | `no-comments` | Stripping slop/restatement/hack comments and encoding claimed invariants | `operate` worker or subagent |
 | `operate` | Ground-level ticket/task operator (one bounded ticket, default harness model, uniform behavior) | Ticket operator |
 | `principles` | Brian's 10 core engineering principles and shared [glossary](../../principles/references/glossary.md) | Every agent |
-| `project-foundations` (manual) | A repository's small details: AGENTS.md, ADRs, LICENSE, ignore files, CODEOWNERS, README | Operator or subagent |
+| `project-foundations` (explicit-trigger) | A repository's small details: AGENTS.md, ADRs, LICENSE, ignore files, CODEOWNERS, README | Operator or subagent |
 | `readme-writing` | A README in Brian's house style, rendered and checked visually | Operator or subagent |
 | `red-team` | Adversarial, proof-only review trying to break a diff or design | Independent fresh reviewer subagent |
 | `state-machine-analysis` | Rare, deep work: documenting explicit and implicit state machines in Go systems | Operator or subagent |

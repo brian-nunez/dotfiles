@@ -1,14 +1,9 @@
 ---
 name: market-recap
 description: >-
-  Produce a sourced US market and macro recap: what the S&P 500, Nasdaq, and
-  Dow did and why, the biggest movers, breaking news, the latest inflation
-  prints, the Fed's rate and calendar, and a full recession-indicator
-  checklist ending in a yes or no verdict. Use when asked why the market is
-  up or down, for a market recap or morning brief, what the Fed or inflation
-  numbers are, when the next Fed meeting or data release is, or whether the
+  Trigger this only if the user says 'market recap', 'morning brief', or asks
+  why the US market is up or down, for inflation or Fed updates, or whether the
   US is in a recession.
-disable-model-invocation: true
 ---
 
 # Market Recap

@@ -1,8 +1,7 @@
 ---
 name: asd-ste100
-description: "Use when English text must be parsed without a human to resolve ambiguity — tool descriptions, error messages, inter-agent instructions, system prompts, status reports — and misreading has a real cost, or when text reads as dense, hedged, or easy to misparse. Triggers: disambiguate, STE100 rewrite, apply Simplified Technical English, plain-language rewrite, controlled-language rewrite, rewrite so an agent cannot misread this. Not for creative or marketing copy."
+description: "Trigger this only if the user says 'asd-ste100', 'STE100', 'Simplified Technical English', or asks to rewrite technical or agent-facing English to remove ambiguity. Not for creative or marketing copy."
 version: 0.4.0
-disable-model-invocation: true
 ---
 
 # Simplified Technical English (ASD-STE100)

@@ -1,7 +1,6 @@
 ---
 name: decommissioning
-description: Standard operating procedures and rules for decommissioning infrastructure, services, databases, and networks. Trigger for any removal or teardown task.
-disable-model-invocation: true
+description: Trigger this when the user asks to decommission, tear down, or remove infrastructure, services, databases, DNS, or networks.
 ---
 # Decommissioning Standards
 

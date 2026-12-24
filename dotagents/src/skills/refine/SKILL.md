@@ -1,12 +1,8 @@
 ---
 name: refine
 description: >-
-  Turn any rough prompt, story, issue, or codebase component into a deeper,
-  testable specification ready for deliver or any issue tracker. Inspects the
-  real codebase read-only when present, deepens scope without bloating it,
-  flags untestable criteria, drafts single-behavior Given/When/Then criteria
-  and domain-relevant edge cases, and surfaces unsettled BIG/product questions.
-disable-model-invocation: true
+  Trigger this only if the user says 'refine' or asks to turn a rough prompt,
+  story, or issue into a deeper, testable Given/When/Then specification.
 ---
 
 # Refine (Deepen & Specify Before Delivery)

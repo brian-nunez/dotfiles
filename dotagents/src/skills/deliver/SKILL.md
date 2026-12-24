@@ -1,11 +1,9 @@
 ---
 name: deliver
 description: >-
-  High-level autonomous feature orchestrator. Triages complexity across 1-10
-  tickets, treats the target repo as hostile, funnels work through architect ->
-  operate workers -> red-team/what-breaks/verify-app -> GitHub Stacked PRs,
-  escalates only BIG decisions to Brian, and logs only 3-gate systemic findings.
-disable-model-invocation: true
+  Trigger this only if the user says 'deliver' or asks to deliver a feature
+  end-to-end. High-level autonomous feature orchestrator (1-10 tickets)
+  through architect, operate workers, verification, and GitHub Stacked PRs.
 ---
 
 # Deliver (Autonomous Feature Orchestrator)

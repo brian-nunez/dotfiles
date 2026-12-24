@@ -109,8 +109,8 @@ flowchart LR
     UX --> UI
 ```
 
-- **`try-this` (Manual):** Throwaway HTML logic demo, 3-layout HTML vibe check, or `.operate/spike/` Go runnable to answer one question fast.
-- **`royale` (Manual):** 2–3 competing parallel attempts scored by an unanchored judge, then hand-grafted.
+- **`try-this` (Explicit-trigger):** Throwaway HTML logic demo, 3-layout HTML vibe check, or `.operate/spike/` Go runnable to answer one question fast.
+- **`royale` (Explicit-trigger):** 2–3 competing parallel attempts scored by an unanchored judge, then hand-grafted.
 - **`ux-design` (Auto):** Discovery interview, confirmed brief, and UX/flow mockups.
 - **`ui-design` (Auto):** Design tokens, grayscale directions, high-fidelity HTML, and screenshot critique.
 
@@ -119,25 +119,25 @@ flowchart LR
 ## 5. End-to-End Recipes (How You Actually Use This)
 
 ### Recipe A: Brand-new repository from zero to high trust
-1. `project-foundations` (Manual) — lays `AGENTS.md`, `docs/adr/`, `LICENSE`, `.gitignore`, `.gitattributes`, `CODEOWNERS`, `README.md`.
-2. `project-bootstrapping` (Manual) — scaffolds Go API (`bkit-api-template` + BKit ecosystem) or JS/Python baseline.
-3. `trust-pyramid` (Manual) — installs pinned tooling, explicit `golangci-strict.yml` (Go) or the `ts-strict` ESLint registry (TypeScript, plus the React TSX profile), architecture boundary checks, tamper-evident `guardrails.yml`, and testing layers.
+1. `project-foundations` (Explicit-trigger) — lays `AGENTS.md`, `docs/adr/`, `LICENSE`, `.gitignore`, `.gitattributes`, `CODEOWNERS`, `README.md`.
+2. `project-bootstrapping` (Explicit-trigger) — scaffolds Go API (`bkit-api-template` + BKit ecosystem) or JS/Python baseline.
+3. `trust-pyramid` (Explicit-trigger) — installs pinned tooling, explicit `golangci-strict.yml` (Go) or the `ts-strict` ESLint registry (TypeScript, plus the React TSX profile), architecture boundary checks, tamper-evident `guardrails.yml`, and testing layers.
 4. `verify-app` (Auto) — creates `.agents/skills/verify-<app>/SKILL.md`, feature map, and reusable live smoke driver.
 
 ### Recipe B: Fuzzy idea to merged multi-ticket feature
-1. `lock-in` *(optional, Manual)* — sharpen domain vocabulary if the problem feels vague.
-2. `try-this` *(optional, Manual)* — 5-minute HTML logic demo, 3-layout vibe check, or `.operate/spike/` Go test to settle an uncertain choice.
-3. `refine` *(Manual)* — inspect the repo read-only and generate `GIVEN / WHEN / THEN` criteria, edge cases, open questions, and verification oracle.
-4. `deliver` *(Manual)* — pass the refined spec; let it funnel through `architect` -> `operate` workers -> `red-team` -> `what-breaks` -> live proof -> GitHub Stacked PRs.
-5. `yo` *(Manual, anytime mid-run)* — plain-English catch-up on what changed and what waits on you.
-6. `sus` *(Manual, once teammates review)* — hostile-skepticism triage of incoming PR comments + calm copy-pasteable replies.
+1. `lock-in` *(optional, Explicit-trigger)* — sharpen domain vocabulary if the problem feels vague.
+2. `try-this` *(optional, Explicit-trigger)* — 5-minute HTML logic demo, 3-layout vibe check, or `.operate/spike/` Go test to settle an uncertain choice.
+3. `refine` *(Explicit-trigger)* — inspect the repo read-only and generate `GIVEN / WHEN / THEN` criteria, edge cases, open questions, and verification oracle.
+4. `deliver` *(Explicit-trigger)* — pass the refined spec; let it funnel through `architect` -> `operate` workers -> `red-team` -> `what-breaks` -> live proof -> GitHub Stacked PRs.
+5. `yo` *(Explicit-trigger, anytime mid-run)* — plain-English catch-up on what changed and what waits on you.
+6. `sus` *(Explicit-trigger, once teammates review)* — hostile-skepticism triage of incoming PR comments + calm copy-pasteable replies.
 
 ### Recipe C: High-stakes concurrency or database worker
-1. `relational-row-claims` *(Manual)* — safe row-claim columns, indexes, and locking SQL (`FOR UPDATE SKIP LOCKED` / fencing).
+1. `relational-row-claims` *(Explicit-trigger)* — safe row-claim columns, indexes, and locking SQL (`FOR UPDATE SKIP LOCKED` / fencing).
 2. `state-machine-analysis` *(Auto)* — map explicit and implicit Go state transitions and recovery paths.
-3. `prove` *(Manual)* — model-check invariants in TLA+/TLC, prove the check fails on a planted break, and generate a Mermaid shortest-bug-path report.
+3. `prove` *(Explicit-trigger)* — model-check invariants in TLA+/TLC, prove the check fails on a planted break, and generate a Mermaid shortest-bug-path report.
 
 ### Recipe D: Weekly / bi-weekly systemic hardening
-1. `reflect` *(Manual)* — batch-review `~/.agents/systemic-findings.md` for gaps that repeated across repos over the past 1–2 weeks.
+1. `reflect` *(Explicit-trigger)* — batch-review `~/.agents/systemic-findings.md` for gaps that repeated across repos over the past 1–2 weeks.
 2. `correct` *(Auto)* — push each repeated failure class down into `golangci-strict.yml`, `boundary_test.go`, or regression tests.
-3. `no-prose` *(Manual)* — prune `AGENTS.md` and repo instructions after rules graduate into deterministic checks.
+3. `no-prose` *(Explicit-trigger)* — prune `AGENTS.md` and repo instructions after rules graduate into deterministic checks.

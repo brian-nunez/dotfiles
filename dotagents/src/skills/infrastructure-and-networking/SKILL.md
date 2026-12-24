@@ -1,7 +1,6 @@
 ---
 name: infrastructure-and-networking
-description: Architectural guidelines and tech stack rules for deploying, managing, and securing servers, networks, and services. Trigger for any sysadmin, DevOps, routing, or IaC task.
-disable-model-invocation: true
+description: Trigger this when the user asks to deploy, manage, or secure servers, networks, routing, DNS, or IaC (OpenTofu, Ansible, Tailscale, Cloudflare).
 ---
 # Infrastructure & Networking Standards
 

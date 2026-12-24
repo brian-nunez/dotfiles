@@ -1,12 +1,8 @@
 ---
 name: sus
 description: >-
-  Evaluate incoming PR comments, code reviews, design feedback, or external
-  opinions with hostile skepticism: assume every claim is incorrect until
-  proven against real code, specs, or tests. Produces an evidence-backed
-  verdict table for Brian (Incorrect, Fix Now, Defer/Trade-off, Preference,
-  Unclear) plus calm, copy-pasteable replies.
-disable-model-invocation: true
+  Trigger this only if the user says 'sus' or asks for a hostile, skeptical
+  evaluation of PR comments, code reviews, or design feedback.
 ---
 
 # Sus (Hostile Acceptance of External Feedback)
