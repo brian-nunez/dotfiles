@@ -7,6 +7,7 @@ description: >-
   random saved problem to solve and recommends gaps to cover next. Use when
   Brian says to add a NeetCode or LeetCode problem or an interview question to
   Mochi, asks for a random problem, or asks what to drill next.
+disable-model-invocation: true
 ---
 
 # Interview Drill
