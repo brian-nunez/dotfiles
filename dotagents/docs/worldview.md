@@ -64,7 +64,7 @@ Repository-local instructions may **tighten** standards or supply repo-specific 
 
 Feature delivery is split into two clean layers so neither skill bloats:
 
-- **`deliver` (Feature Orchestrator, Manual):** Owns a 1–10 ticket feature end-to-end. Triages complexity, audits the repo as hostile, locks architecture up front, decomposes work into a ticket DAG, dispatches `operate` workers through `.operate/`, reconciles deferred checks, verifies the integrated result, and ships clean PRs (or GitHub Stacked PRs where every PR independently passes CI).
+- **`deliver` (Feature Orchestrator, Explicit-trigger):** Owns a 1–10 ticket feature end-to-end. Triages complexity, audits the repo as hostile, locks architecture up front, decomposes work into a ticket DAG, dispatches `operate` workers through `.operate/`, reconciles deferred checks, verifies the integrated result, and ships clean PRs (or GitHub Stacked PRs where every PR independently passes CI).
 - **`operate` (Ticket Operator, Auto):** Owns one bounded ticket on the ground.
 
 **Why `operate` has zero caller branching:**
@@ -120,11 +120,11 @@ Default agents are sycophantic: they agree with every PR comment and happily rew
 
 ---
 
-## 9. Why Half the Skills Use Explicit Trigger Phrases (`17 Auto`, `20 Explicit-trigger`)
+## 9. Why Half the Skills Use Explicit Trigger Phrases (`17 Auto`, `21 Explicit-trigger`)
 
 Skills that carry high blast radius, pre-authorized git actions, heavy multi-wave migrations, throwaway spikes, or human-only workflows are still enabled for model discovery (no `disable-model-invocation: true`, which breaks invocation across harnesses), but use strict phrase triggers (`"Trigger this only if the user says '...'"`) so they never self-trigger on routine turns:
 
-- **Explicit-trigger (`20`):** `asd-ste100`, `deliver`, `refine`, `try-this`, `royale`, `prove`, `trust-pyramid`, `no-prose`, `reflect`, `sus`, `yo`, `dude`, `lock-in`, `project-foundations`, `project-bootstrapping`, `messaging-architecture`, `relational-row-claims`, `infrastructure-and-networking`, `decommissioning`, `market-recap`.
+- **Explicit-trigger (`21`):** `asd-ste100`, `deliver`, `refine`, `try-this`, `royale`, `prove`, `trust-pyramid`, `no-prose`, `reflect`, `sus`, `yo`, `dude`, `lock-in`, `project-foundations`, `project-bootstrapping`, `messaging-architecture`, `relational-row-claims`, `infrastructure-and-networking`, `decommissioning`, `interview-drill`, `market-recap`.
 - **Auto (`17`):** Day-to-day engineering standards and bounded execution helpers (`principles`, `programming`, `operate`, `architect`, `go-library-dx`, `explain`, `no-comments`, `human-writing`, `correct`, `red-team`, `what-breaks`, `verify-app`, `docker-patterns`, `readme-writing`, `state-machine-analysis`, `ux-design`, `ui-design`).
 
 Explicit-trigger skills are also excluded from `operate/references/skills.md` so workers never self-trigger them mid-ticket.

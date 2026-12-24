@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  // The tools' config files. They load tools/lint, whose third-party plugin typings are not ours to fix.
+  "compilerOptions": { "lib": ["esnext", "dom"], "types": ["node"], "skipLibCheck": true },
+  "include": ["*.ts", "tools/lint/types.d.ts"]
+}

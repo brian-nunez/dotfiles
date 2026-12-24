@@ -1,8 +1,8 @@
 ---
 name: market-recap
 description: >-
-  Trigger this if the user says 'market recap', 'morning brief', or asks why
-  the US market is up or down, for inflation or Fed updates, or whether the
+  Trigger this only if the user says 'market recap', 'morning brief', or asks
+  why the US market is up or down, for inflation or Fed updates, or whether the
   US is in a recession.
 ---
 
@@ -91,9 +91,22 @@ found" and keep going.
 - State that only the NBER officially dates US recessions, and that it does
   so months after the fact.
 
-### 5. Deliver
+### 5. Deliver the chat recap and PDF together
 
-Follow `references/report-template.md`. Lead with the one-line answer, then
-the tables, then caveats, then the source list with every URL used. Keep chat
-replies short and scannable. When Brian asks for a saved report, write it as
-a Markdown file named `YYYY-MM-DD.md` using the same template.
+For a full recap or morning brief, always deliver both formats unless Brian
+requests just one. Use the same verified snapshot and cutoff for both.
+
+- **Chat** follows [the report template](references/report-template.md).
+  Give the full standalone recap with the one-line conclusion, market moves,
+  causes, movers, news, inflation, Fed, all 24 indicators, scorecard,
+  verdict, upcoming releases, caveats and linked sources. Keep the tables
+  scannable with green, amber and red status markers plus text. Don't
+  substitute a short teaser or a PDF link for the recap.
+- **PDF** follows [the dashboard workflow](references/dashboard.md).
+  Compile the bundled LaTeX design. Use the opening dashboard for the
+  close or timestamped snapshot. Explain the evidence, discrepancies,
+  timing and significance on the five interior pages. Link the verified
+  PDF in chat. Never reuse the example as today's report.
+
+For a narrow question, answer the requested scope. For an explicit Markdown
+export, save the chat version as YYYY-MM-DD.md. Honor requested output paths.

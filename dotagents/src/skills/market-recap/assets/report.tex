@@ -1,0 +1,75 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{market-recap}
+\newcommand{\stamp}{@@stamp@@}
+\begin{document}
+\color{ink}\raggedright
+\sheet{UNITED STATES}{@@market.title@@}{@@market.summary@@}
+\heading{Index performance}{DAILY MOVE \quad / \quad MAGNITUDE 0 TO @@marketScale@@}
+\makebox[.245\linewidth][l]{\labeltext{INDEX}}\makebox[.15\linewidth][r]{\labeltext{@@level@@}}\makebox[.148\linewidth][r]{\labeltext{POINTS}}\hfill\labeltext{RETURN}\par
+\vspace{4pt}
+{\fontsize{10.5}{22}\selectfont @@quotes@@}
+\vspace{9pt}\divider\vspace{16pt}
+\pair{\heading{Stocks in focus}{}\small @@stocks@@}
+{\heading{Treasury yields}{10-YEAR}
+{\LARGE\bfseries @@market.yield@@}\hfill\textcolor{watch}{\bfseries @@market.yieldMove@@}\par
+\vspace{6pt}\small @@market.bonds@@\par\vspace{10pt}
+\labeltext{NEXT RELEASE}\par\vspace{3pt}@@nextEvent@@}
+\heading{Economic snapshot}{LATEST AVAILABLE READINGS}
+\trio{\metric{PCE INFLATION}{@@pceColor@@}{@@pce@@}{@@pcePeriod@@, year over year}}
+{\metric{FED FUNDS RATE}{watch}{@@fed.range@@}{@@fed.action@@}}
+{\metric{RECESSION}{@@decisionColor@@}{@@decision@@}{@@tally@@}}
+\small @@market.economy@@\par\normalsize
+\finish{@@marketSources@@}
+\sheet{INFLATION}{@@inflation.title@@}{@@inflation.summary@@}
+\heading{Inflation over the past year}{MAGNITUDE 0 TO @@inflationScale@@}
+{\fontsize{11}{22}\selectfont @@inflationBars@@}
+\vspace{7pt}\small @@inflation.target@@\par\vspace{17pt}
+\heading{How the monthly pace changed}{SEASONALLY ADJUSTED}
+{\renewcommand{\arraystretch}{1.5}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\labeltext{MEASURE}&\labeltext{PERIOD}&\labeltext{PRIOR}&\labeltext{LATEST}&\labeltext{CONSENSUS}\\
+@@monthly@@
+\end{tabular*}\par}
+\vspace{7pt}@@inflation.revisions@@\par\vspace{17pt}
+\heading{Inside consumer prices}{MONTHLY}
+\pair{@@inflation.driver@@}{@@inflation.underlying@@}
+\heading{Timing matters}{RELEASES / ET}
+@@inflation.timing@@\par\normalsize
+\finish{@@inflationSources@@}
+\sheet{MONETARY POLICY}{@@fed.title@@}{@@fed.summary@@}
+\trio{\metric{FED FUNDS TARGET}{ink}{@@fed.range@@}{@@fed.action@@}}
+{\metric{DECISION}{watch}{@@fed.change@@}{@@fed.vote@@}}
+{\metric{RESERVE BALANCES}{ink}{@@fed.reserves@@}{Interest paid by the Fed}}
+\heading{Where officials see rates heading}{MEDIANS \quad / \quad MAGNITUDE 0 TO @@fedScale@@}
+{\fontsize{11}{22}\selectfont @@projections@@}\vspace{8pt}
+\small @@fed.interpretation@@\par\vspace{16pt}
+\heading{Three rates, three different roles}{POLICY AND IMPLEMENTATION}
+\textbf{Target range.} @@fed.target@@\par\vspace{6pt}
+\textbf{Interest on reserves.} @@fed.implementation@@\par\vspace{6pt}
+\textbf{Treasury yield.} @@market.bonds@@\par\vspace{16pt}
+\heading{Next decision}{@@fed.next@@}
+@@fed.odds@@\par\normalsize
+\finish{@@fedSources@@}
+\sheet{RECESSION CHECK / 1 OF 2}{@@labor.title@@}{@@labor.summary@@}
+\heading{Income, jobs and production}{MONTHLY}
+\signals{@@activity@@}
+\heading{Growth and labor market stress}{QUARTERLY TO WEEKLY}
+\signals{@@employment@@}
+\small @@labor.context@@\par\normalsize
+\finish{@@laborSources@@}
+\sheet{RECESSION CHECK / 2 OF 2}{@@risk.title@@}{@@risk.summary@@}
+\heading{Leading indicators and financial conditions}{LATEST AVAILABLE}
+\signals{@@leading@@}
+\small @@risk.context@@\par\vspace{12pt}
+\heading{Recession assessment}{@@decision@@}
+@@score@@
+@@risk.reason@@\par\normalsize
+\finish{@@riskSources@@}
+\sheet{RELEASE CALENDAR}{@@calendar.title@@}{@@calendar.summary@@}
+\heading{Upcoming releases}{EASTERN TIME / SELECT A TITLE FOR THE SCHEDULE}
+@@events@@
+\heading{How to read this edition}{}
+\small @@calendar.caveats@@\par\vspace{7pt}
+A recession reading requires an NBER declaration, two consecutive declines in real GDP, or a majority of the six core measures in contraction. Only the NBER officially dates recessions, typically months later.
+\finish{@@calendarSources@@}
+\end{document}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sverweij/dependency-cruiser/main/src/schema/configuration.schema.json",
+  "forbidden": [
+    {
+      "name": "no-cycles",
+      "severity": "error",
+      "comment": "Break the cycle: move the shared part into a lower module both import.",
+      "from": {},
+      "to": {
+        "circular": true
+      }
+    },
+    {
+      "name": "core-has-no-adapters",
+      "severity": "error",
+      "comment": "Core (orders, config) imports no adapter: pass what it needs in as values.",
+      "from": {
+        "path": "^src/server/(orders|config)\\.ts$"
+      },
+      "to": {
+        "path": "^src/server/(http|log|main)\\.ts$"
+      }
+    },
+    {
+      "name": "web-is-not-server",
+      "severity": "error",
+      "comment": "The browser code shares types through a module both may import, never server code.",
+      "from": {
+        "path": "^src/web/"
+      },
+      "to": {
+        "path": "^src/server/"
+      }
+    },
+    {
+      "name": "no-orphans",
+      "severity": "error",
+      "comment": "Every module is reached from an entry point; delete it or import it.",
+      "from": {
+        "orphan": true,
+        "pathNot": [
+          "\\.d\\.ts$",
+          "(^|/)tsconfig.*\\.json$",
+          "\\.config\\.ts$",
+          "\\.test\\.ts$",
+          "\\.spec\\.ts$"
+        ]
+      },
+      "to": {}
+    }
+  ],
+  "allowed": [
+    {
+      "from": {
+        "path": "^src/server/"
+      },
+      "to": {
+        "path": "^src/server/"
+      }
+    },
+    {
+      "from": {
+        "path": "^src/server/"
+      },
+      "to": {
+        "dependencyTypes": ["core", "npm", "npm-dev"]
+      }
+    },
+    {
+      "from": {
+        "path": "^src/web/"
+      },
+      "to": {
+        "path": "^src/web/"
+      }
+    },
+    {
+      "from": {
+        "path": "^src/web/"
+      },
+      "to": {
+        "dependencyTypes": ["npm", "npm-dev"]
+      }
+    },
+    {
+      "from": {
+        "path": "^e2e/"
+      },
+      "to": {
+        "path": "^e2e/"
+      }
+    },
+    {
+      "from": {
+        "path": "^e2e/"
+      },
+      "to": {
+        "dependencyTypes": ["core", "npm", "npm-dev"]
+      }
+    }
+  ],
+  "allowedSeverity": "error",
+  "options": {
+    "doNotFollow": {
+      "path": "node_modules"
+    },
+    "exclude": {
+      "path": "^tools/"
+    },
+    "tsPreCompilationDeps": true,
+    "tsConfig": {
+      "fileName": "tsconfig.base.json"
+    },
+    "enhancedResolveOptions": {
+      "exportsFields": ["exports"],
+      "conditionNames": ["import", "require", "node", "default", "types"],
+      "mainFields": ["module", "main", "types"],
+      "extensions": [".ts", ".tsx", ".js", ".mjs", ".cjs", ".d.ts"]
+    }
+  }
+}
