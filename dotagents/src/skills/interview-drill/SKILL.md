@@ -41,6 +41,7 @@ scripts/drill.py problem "TITLE" --solution FILE [--lang LANG] \
   [--neetcode URL] [--leetcode URL] [--tag TAG] [--dry-run]
 scripts/drill.py update (--id ID | --title "TITLE") \
   [--front FILE] [--back FILE] [--tag TAG] [--dry-run]
+scripts/drill.py delete (--id ID | --title "TITLE") [--dry-run]
 ```
 
 - `init` ensures `Interview LeetCode` and `Problems` exist and leaves all
@@ -48,5 +49,7 @@ scripts/drill.py update (--id ID | --title "TITLE") \
 - `problem` rejects a title that already exists in `Problems`.
 - `update` replaces only the sides passed via `--front` / `--back` and
   replaces `manual-tags` when `--tag` is passed. It errors if `--title`
+  matches zero or multiple cards.
+- `delete` permanently deletes a card in `Problems`. It errors if `--title`
   matches zero or multiple cards.
 - `--dry-run` prints the rendered output without sending a write request.

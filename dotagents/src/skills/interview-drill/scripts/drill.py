@@ -50,7 +50,8 @@ class Mochi:
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
                 with urllib.request.urlopen(req, timeout=30) as resp:
-                    return json.load(resp)
+                    raw = resp.read()
+                    return json.loads(raw) if raw.strip() else None
             except urllib.error.HTTPError as err:
                 if err.code == 429 and attempt < MAX_ATTEMPTS:
                     time.sleep(2**attempt)
@@ -272,6 +273,17 @@ def cmd_update(mochi: Mochi, args) -> None:
     print("updated", card["id"], title_of(merged), sep="\t")
 
 
+def cmd_delete(mochi: Mochi, args) -> None:
+    cards = mochi.cards(require_problems_deck(mochi)["id"])
+    card = resolve_card(cards, args.id, args.title)
+    title = title_of(card)
+    if args.dry_run:
+        print("would delete", card["id"], title, sep="\t")
+        return
+    mochi.request("DELETE", f"/cards/{urllib.parse.quote(card['id'], safe='')}")
+    print("deleted", card["id"], title, sep="\t")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key-file", default=os.environ.get("MOCHI_API_KEY_FILE", DEFAULT_KEY_FILE))
@@ -304,6 +316,13 @@ def build_parser() -> argparse.ArgumentParser:
     update.add_argument("--tag", action="append", default=None, help="replace manual tags")
     update.add_argument("--dry-run", action="store_true", help="print the change without updating")
     update.set_defaults(run=cmd_update)
+
+    delete = sub.add_parser("delete", help="permanently delete a problem card")
+    delete_target = delete.add_mutually_exclusive_group(required=True)
+    delete_target.add_argument("--id", metavar="ID", help="card ID")
+    delete_target.add_argument("--title", metavar="TITLE", help="exact card title")
+    delete.add_argument("--dry-run", action="store_true", help="print the card without deleting it")
+    delete.set_defaults(run=cmd_delete)
 
     return parser
 
