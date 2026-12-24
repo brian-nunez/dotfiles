@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 37" src="https://img.shields.io/badge/skills-37-4338ca?style=flat-square">
+  <img alt="Skills: 36" src="https://img.shields.io/badge/skills-36-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -59,10 +59,10 @@
 
 The full design rationale, ordering, diagrams, and per-skill reference live in [`docs/`](docs/README.md):
 
-- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 37 skills.
+- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 36 skills.
 - **[Worldview & Mindset](docs/worldview.md)** — Why the suite is built this way: inverted Trust Pyramid, deny-by-default guardrails, hostile-repo posture, uniform `operate`, harness independence, delayed 3-gate systemic findings, and hostile acceptance.
 - **[The Engineering Funnel & Workflows](docs/funnel.md)** — End-to-end Mermaid diagrams, decision ownership, `.operate/` handoffs, exploration skill selection, and step-by-step recipes.
-- **[Complete 37-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Manual (20) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
+- **[Complete 36-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Manual (19) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
 
 ## Skills
 
@@ -76,7 +76,6 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[Explain](src/skills/explain/SKILL.md)** | Auto | Evidence-backed runtime walkthroughs (`how`) and design/git rationale (`why`) citing exact files, lines, ADRs, and commits. |
 | **[Go Library DX](src/skills/go-library-dx/SKILL.md)** | Auto | Designs and reviews Go library APIs by their call sites: write the usage first, hold it to usage rules with good and bad examples, then build the internals. Adds parity rules for libraries with pluggable backends or drivers. |
 | **[Human Writing](src/skills/human-writing/SKILL.md)** | Auto | Cuts AI writing tells (em dashes, semicolons, filler, vague hype, ownership framing, and "not X, it's Y" contrasts) and rewrites prose into plain, direct English. |
-| **[Interview Drill](src/skills/interview-drill/SKILL.md)** | Manual | Adds NeetCode and LeetCode problems and theory questions to a Mochi deck through a bundled script, picks a random saved problem to solve, and recommends gaps to cover next. |
 | **[No Comments](src/skills/no-comments/SKILL.md)** | Auto | Audits code comments, strips slop, restatement, and workaround-justifying comments, and encodes real invariants into types, lints, or tests. |
 | **[Operate](src/skills/operate/SKILL.md)** | Auto | Ground-level ticket/task operator using the host harness's default model: executes one bounded ticket with uniform behavior, asks questions on real ambiguity, strips slop comments, verifies locally, and uses [workspace.md](src/skills/operate/references/workspace.md), [briefing.md](src/skills/operate/references/briefing.md), and [skills.md](src/skills/operate/references/skills.md). |
 | **[Principles](src/skills/principles/SKILL.md)** | Auto | Brian's 10 core engineering principles extracted from `breadboard` and `bkit` plus the shared workflow [glossary](src/skills/principles/references/glossary.md). |
@@ -160,7 +159,7 @@ dotagents/
 │   ├── README.md        # documentation hub and reading order
 │   ├── worldview.md     # philosophy, mental model, and design context
 │   ├── funnel.md        # end-to-end workflows, ordering, and diagrams
-│   ├── catalog.md       # all 37 skills grouped by lifecycle stage
+│   ├── catalog.md       # all 36 skills grouped by lifecycle stage
 │   └── brand/           # project icon
 └── src/
     ├── AGENTS.md        # universal agent guidelines
