@@ -100,16 +100,32 @@ def title_of(card: dict) -> str:
     return first_line.lstrip("# ").strip()
 
 
-def render(title: str, links: dict[str, str], notes: str | None) -> str:
+def read_solution(path: str) -> str:
+    try:
+        code = sys.stdin.read() if path == "-" else Path(path).expanduser().read_text()
+    except OSError as err:
+        raise DrillError(f"cannot read solution file {path}: {err.strerror}") from err
+    if not code.strip():
+        raise DrillError("solution is empty")
+    if "```" in code:
+        raise DrillError("solution must be plain code without ``` fences")
+    return code.strip("\n")
+
+
+def render_front(title: str, links: dict[str, str]) -> str:
     labels = {"neetcode": "NeetCode", "leetcode": "LeetCode"}
     front = [f"# {title}", "Implement it from scratch. No notes, no hints."]
     if links:
         front.append(" · ".join(f"[{labels[s]}]({u})" for s, u in links.items()))
-    back = ["**Remembered:** you got it passing without looking anything up.",
-            "**Forgot:** you needed a hint or couldn't finish."]
-    if notes:
-        back.append(notes)
-    return "\n\n".join(front) + "\n\n---\n\n" + "\n\n".join(back)
+    return "\n\n".join(front)
+
+
+def front_of(card: dict) -> str:
+    return card["content"].split("\n---\n", 1)[0].strip()
+
+
+def with_solution(front: str, solution: str) -> str:
+    return f"{front}\n\n---\n\n```\n{solution}\n```"
 
 
 def find_deck(decks: list[dict], name: str, parent_id: str | None) -> dict | None:
@@ -177,13 +193,27 @@ def cmd_random(mochi: Mochi, args) -> None:
         cards = [c for c in cards if set(args.tag) & set(c.get("tags") or [])]
     if not cards:
         raise DrillError("no matching problems in the deck")
-    print(random.choice(cards)["content"].split("\n---\n", 1)[0].strip())
+    print(front_of(random.choice(cards)))
 
 
 def cmd_problem(mochi: Mochi | None, args) -> None:
     title = " ".join(args.title.split())
     links = {s: check_link(s, getattr(args, s)) for s in LINK_HOSTS if getattr(args, s)}
-    add_card(mochi, PROBLEMS, title, render(title, links, args.notes), args)
+    content = with_solution(render_front(title, links), read_solution(args.solution))
+    add_card(mochi, PROBLEMS, title, content, args)
+
+
+def cmd_update(mochi: Mochi, args) -> None:
+    title = " ".join(args.title.split())
+    solution = read_solution(args.solution)
+    cards = mochi.cards(require_section(mochi, PROBLEMS)["id"])
+    matches = [c for c in cards if title_of(c).casefold() == title.casefold()]
+    if len(matches) != 1:
+        raise DrillError(f"expected one problem named {title}, found {len(matches)}")
+    card = matches[0]
+    body = {"content": with_solution(front_of(card), solution)}
+    mochi.request("POST", f"/cards/{card['id']}", body)
+    print("updated", PROBLEMS, card["id"], title_of(card), sep="\t")
 
 
 def cmd_theory(mochi: Mochi | None, args) -> None:
@@ -205,8 +235,17 @@ def main() -> int:
     problem.add_argument("title")
     problem.add_argument("--neetcode", metavar="URL")
     problem.add_argument("--leetcode", metavar="URL")
-    problem.add_argument("--notes", help="Markdown shown on the back")
     problem.set_defaults(run=cmd_problem)
+    update = sub.add_parser("update", help="replace the back of an existing problem")
+    update.add_argument("title")
+    update.set_defaults(run=cmd_update)
+    for command in (problem, update):
+        command.add_argument(
+            "--solution",
+            metavar="FILE",
+            required=True,
+            help="Brian's code, shown on the back (- reads stdin)",
+        )
     theory = sub.add_parser("theory", help="add a theory question")
     theory.add_argument("question")
     theory.add_argument("answer", help="Markdown shown on the back")

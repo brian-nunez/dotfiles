@@ -18,7 +18,7 @@ needed, tell Brian and extend it here.
 
 The deck "Interview LeetCode" has two subdecks:
 
-- **Problems:** re-implement it from scratch, with links.
+- **Problems:** links on the front, Brian's own solution on the back.
 - **Theory:** question on the front, answer on the back.
 
 ## Commands
@@ -30,12 +30,15 @@ Run the script by its path inside this skill directory. It needs only Python
 scripts/drill.py list
 scripts/drill.py random [--tag heap]
 scripts/drill.py problem "Merge K Sorted Lists" --neetcode URL --leetcode URL \
-  --notes "Min-heap of list heads. O(n log k) time, O(k) space." --tag heap
+  --solution FILE --tag heap
+scripts/drill.py update "Merge K Sorted Lists" --solution FILE
 scripts/drill.py theory "What are the steps in quicksort?" "1. Pick a pivot..." \
   --tag sorting
 scripts/drill.py init
 ```
 
+- `--solution` takes a file, or `-` for stdin.
+- `update` replaces the back of an existing problem and keeps the front.
 - `--dry-run` on `problem` and `theory` prints the card without sending it.
 - `init` creates any missing decks and leaves existing ones alone.
 - A title already in the same subdeck is rejected. Report it and move on.
@@ -48,8 +51,9 @@ scripts/drill.py init
    NeetCode slugs often differ from LeetCode slugs, and neither site can be
    checked reliably with a plain fetch. If you supply a link yourself, say it
    is unverified and ask Brian to click it.
-3. Put the pattern and complexity in `--notes`. Notes show on the back only.
-   Never put a hint in the title.
+3. The back is the code Brian pastes, unchanged, and nothing else. Never write
+   or edit the solution. If it is missing, ask for it. Never put a hint in the
+   title.
 4. Tag by pattern in lowercase: `heap`, `linked-list`, `sliding-window`. Run
    `list` first when unsure whether a card exists.
 
@@ -63,7 +67,7 @@ scripts/drill.py init
 ## Random problem
 
 Run `random` and relay the front as printed. Do not reveal the pattern, tags,
-or notes unless Brian asks.
+or solution unless Brian asks.
 
 ## Recommending
 
