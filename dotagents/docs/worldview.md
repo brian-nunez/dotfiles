@@ -120,11 +120,11 @@ Default agents are sycophantic: they agree with every PR comment and happily rew
 
 ---
 
-## 9. Why Half the Skills Are Manual (`17 Auto`, `19 Manual`)
+## 9. Why Half the Skills Are Manual (`18 Auto`, `19 Manual`)
 
 Every Auto skill adds its trigger to the agent's routing surface on every turn. Skills that carry high blast radius, pre-authorized git actions, heavy multi-wave migrations, throwaway spikes, or human-only workflows set `disable-model-invocation: true`:
 
 - **Manual-only (`19`):** `deliver`, `refine`, `try-this`, `royale`, `prove`, `trust-pyramid`, `no-prose`, `reflect`, `sus`, `yo`, `dude`, `lock-in`, `project-foundations`, `project-bootstrapping`, `messaging-architecture`, `relational-row-claims`, `infrastructure-and-networking`, `decommissioning`, `market-recap`.
-- **Auto (`17`):** Day-to-day engineering standards and bounded execution helpers (`principles`, `programming`, `operate`, `architect`, `go-library-dx`, `explain`, `no-comments`, `human-writing`, `correct`, `red-team`, `what-breaks`, `verify-app`, `docker-patterns`, `readme-writing`, `state-machine-analysis`, `ux-design`, `ui-design`).
+- **Auto (`18`):** Day-to-day engineering standards and bounded execution helpers (`principles`, `programming`, `operate`, `architect`, `go-library-dx`, `explain`, `no-comments`, `human-writing`, `correct`, `red-team`, `what-breaks`, `verify-app`, `docker-patterns`, `readme-writing`, `state-machine-analysis`, `ux-design`, `ui-design`, `interview-drill`).
 
 Manual skills are also excluded from `operate/references/skills.md` so workers never self-trigger them mid-ticket.
