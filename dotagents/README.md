@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="Written in Bash and Markdown" src="https://img.shields.io/badge/written%20in-Bash%20%C2%B7%20Markdown-4338ca?style=flat-square&logo=gnubash&logoColor=white">
   <img alt="Agents: Claude Code, Codex, Gemini, OpenCode, Copilot" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20%C2%B7%20OpenCode%20%C2%B7%20Copilot-6366f1?style=flat-square">
-  <img alt="Skills: 36" src="https://img.shields.io/badge/skills-36-4338ca?style=flat-square">
+  <img alt="Skills: 37" src="https://img.shields.io/badge/skills-37-4338ca?style=flat-square">
   <br>
   <a href="https://www.linkedin.com/in/brianjnunez/"><img alt="LinkedIn: Brian Nunez" src="https://img.shields.io/badge/LinkedIn-Brian%20Nunez-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
 </p>
@@ -59,10 +59,10 @@
 
 The full design rationale, ordering, diagrams, and per-skill reference live in [`docs/`](docs/README.md):
 
-- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 36 skills.
+- **[Documentation Hub](docs/README.md)** — Reading order and quick orientation across the 37 skills.
 - **[Worldview & Mindset](docs/worldview.md)** — Why the suite is built this way: inverted Trust Pyramid, deny-by-default guardrails, hostile-repo posture, uniform `operate`, harness independence, delayed 3-gate systemic findings, and hostile acceptance.
 - **[The Engineering Funnel & Workflows](docs/funnel.md)** — End-to-end Mermaid diagrams, decision ownership, `.operate/` handoffs, exploration skill selection, and step-by-step recipes.
-- **[Complete 36-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Manual (19) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
+- **[Complete 37-Skill Catalog](docs/catalog.md)** — Every Auto (17) and Manual (20) skill grouped by lifecycle stage with triggers, handoffs, and example prompts.
 
 ## Skills
 
@@ -91,6 +91,7 @@ Each skill is a directory under [`src/skills/`](src/skills) with a `SKILL.md` fi
 | **[Deliver](src/skills/deliver/SKILL.md)** | Manual | High-level autonomous feature orchestrator for 1–10 ticket features: gauges complexity, treats repos as hostile, dispatches `operate` workers via `.operate/`, verifies via `red-team`/`what-breaks`/`verify-app`, ships GitHub Stacked PRs, and logs 3-gate systemic findings. |
 | **[Dude](src/skills/dude/SKILL.md)** | Manual | Restates the last message in plain human language, with no jargon. |
 | **[Infrastructure and Networking](src/skills/infrastructure-and-networking/SKILL.md)** | Manual | Guidelines for deploying, managing and securing servers, networks and services. |
+| **[Interview Drill](src/skills/interview-drill/SKILL.md)** | Manual | Adds, lists, picks, and updates coding problem cards in the Mochi "Interview LeetCode / Problems" deck through a bundled script. |
 | **[Lock In](src/skills/lock-in/SKILL.md)** | Manual | Teaches the established expert vocabulary and neighboring-field terms for what you are building, surfaces omitted concerns, and rewrites your description with sharper words. |
 | **[Market Recap](src/skills/market-recap/SKILL.md)** | Manual | Delivers a full chat recap and a six-page LaTeX PDF covering index moves and their causes, movers, breaking news, inflation prints, the Fed rate and calendar, and a full recession-indicator checklist ending in a yes or no verdict, with a worked [example](src/skills/market-recap/examples/2026-11-25.md). |
 | **[Messaging Architecture](src/skills/messaging-architecture/SKILL.md)** | Manual | Shapes an audience-first message before writing slides, diagrams, a talk track or a document. |
@@ -159,7 +160,7 @@ dotagents/
 │   ├── README.md        # documentation hub and reading order
 │   ├── worldview.md     # philosophy, mental model, and design context
 │   ├── funnel.md        # end-to-end workflows, ordering, and diagrams
-│   ├── catalog.md       # all 36 skills grouped by lifecycle stage
+│   ├── catalog.md       # all 37 skills grouped by lifecycle stage
 │   └── brand/           # project icon
 └── src/
     ├── AGENTS.md        # universal agent guidelines
