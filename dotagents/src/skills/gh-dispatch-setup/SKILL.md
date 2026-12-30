@@ -35,10 +35,12 @@ for bin in t3 codex copilot claude agy; do
 done
 ```
 
-If `gh-dispatch` is missing from `PATH`, install from the repo checkout:
+If `gh-dispatch` is missing from `PATH`, install it directly:
 
 ```bash
-go install ./cmd/gh-dispatch
+go install github.com/brian-nunez/gh-dispatch@latest
+# Or from a local repo checkout:
+go install .
 ```
 
 ---
