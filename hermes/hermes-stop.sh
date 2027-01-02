@@ -27,8 +27,17 @@ signal_gateway() {
 
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
 pid_file="$state_dir/gateway.pid"
+port="${HERMES_PORT:-9120}"
+tailscale_serve="${HERMES_TAILSCALE_SERVE:-1}"
+
+disable_tailscale_serve() {
+  if [ "$tailscale_serve" = 1 ] && command -v tailscale >/dev/null 2>&1; then
+    tailscale serve --https="$port" off >/dev/null 2>&1 || true
+  fi
+}
 
 if [ ! -f "$pid_file" ]; then
+  disable_tailscale_serve
   printf 'hermes gateway is not running.\n'
   exit 0
 fi
@@ -36,6 +45,7 @@ fi
 pid=$(cat "$pid_file" 2>/dev/null || true)
 if ! is_hermes_gateway "$pid"; then
   rm -f "$pid_file"
+  disable_tailscale_serve
   printf 'hermes gateway is not running (removed stale pid file).\n'
   exit 0
 fi
@@ -45,6 +55,7 @@ signal_gateway TERM "$pid"
 for _ in $(seq 1 50); do
   if ! kill -0 "$pid" 2>/dev/null; then
     rm -f "$pid_file"
+    disable_tailscale_serve
     printf 'Stopped hermes gateway (pid %s).\n' "$pid"
     exit 0
   fi
@@ -53,4 +64,5 @@ done
 
 signal_gateway KILL "$pid"
 rm -f "$pid_file"
+disable_tailscale_serve
 printf 'Killed hermes gateway (pid %s).\n' "$pid"
