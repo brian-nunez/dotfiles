@@ -13,7 +13,8 @@ log_file="$state_dir/llama-server.log"
 
 host="${LLAMA_HOST:-0.0.0.0}"
 port="${LLAMA_PORT:-8080}"
-ctx="${LLAMA_CTX:-16384}"
+# 65536 fits Gemma 4 E4B on 8 GB VRAM (~5.3 GB used); lower LLAMA_CTX for larger 8B-9B models.
+ctx="${LLAMA_CTX:-65536}"
 gpu_layers="${LLAMA_GPU_LAYERS:-99}"
 cache_type_k="${LLAMA_CACHE_TYPE_K:-q8_0}"
 cache_type_v="${LLAMA_CACHE_TYPE_V:-q8_0}"

@@ -13,4 +13,12 @@ if [ -x "$_dotfiles_llama_dir/llama-start.sh" ] && [ -x "$_dotfiles_llama_dir/ll
 fi
 unset _dotfiles_llama_dir
 
+_dotfiles_hermes_dir="$(cd "$SHELL_SCRIPTS_DIR/.." && pwd)/hermes"
+if [ -x "$_dotfiles_hermes_dir/hermes-start.sh" ] && [ -x "$_dotfiles_hermes_dir/hermes-stop.sh" ] && command -v hermes >/dev/null 2>&1; then
+  alias hermes-start="'$_dotfiles_hermes_dir/hermes-start.sh'"
+  alias hermes-stop="'$_dotfiles_hermes_dir/hermes-stop.sh'"
+  _shell_scripts_loaded "hermes"
+fi
+unset _dotfiles_hermes_dir
+
 _shell_scripts_loaded "ai"
