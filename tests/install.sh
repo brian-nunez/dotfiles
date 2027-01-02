@@ -266,6 +266,7 @@ pass
 
 start hermes-start-stop
 export XDG_STATE_HOME="$HOME/.local/state"
+export HERMES_TAILSCALE_SERVE=0
 cat >"$WORK/bin/hermes" <<'EOF_HERMES'
 #!/usr/bin/env bash
 printf 'args:%s\n' "$*"

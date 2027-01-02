@@ -23,6 +23,7 @@ log_file="$state_dir/gateway.log"
 
 host="${HERMES_HOST:-0.0.0.0}"
 port="${HERMES_PORT:-9120}"
+tailscale_serve="${HERMES_TAILSCALE_SERVE:-1}"
 
 mkdir -p "$state_dir"
 
@@ -53,6 +54,10 @@ if ! kill -0 "$pid" 2>/dev/null; then
   rm -f "$pid_file"
   printf 'hermes gateway exited immediately. Check logs: %s\n' "$log_file" >&2
   exit 1
+fi
+
+if [ "$tailscale_serve" = 1 ] && command -v tailscale >/dev/null 2>&1; then
+  tailscale serve --bg --https="$port" "http://127.0.0.1:$port" >/dev/null 2>&1 || true
 fi
 
 printf 'Started hermes gateway (pid %s) at http://%s:%s\n' "$pid" "$host" "$port"
