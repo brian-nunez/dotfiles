@@ -63,8 +63,6 @@
 | [`ghostty/macos/config`](ghostty/macos/config) | Ghostty on macOS: Brian's Mac settings plus the portable Omarchy settings. |
 | [`ghostty/themes/`](ghostty/themes) | Monokai SublimeText theme, used on every machine. |
 | [`rgb/`](rgb) | Omarchy-only OpenRGB scripts (`rgb-off.sh`, `rgb-on.sh`) and user systemd unit (`rgb-off.service`). Never installed on macOS. |
-| [`llama/`](llama) | `llama.cpp` server scripts (`llama-start.sh`, `llama-stop.sh`), exposed as `llama-start` and `llama-stop` aliases when `llama-server` is installed. |
-| [`hermes/`](hermes) | Hermes Agent gateway scripts (`hermes-start.sh`, `hermes-stop.sh`) and declarative `config.yaml` (linked to `~/.hermes/config.yaml`; local data and `.env` stay untracked). |
 | [`profiles/`](profiles) | Per-machine settings: shell startup file, workspace directory, optional packages. |
 | [`install.sh`](install.sh) | Links everything into `$HOME` for one profile. |
 
@@ -110,8 +108,6 @@ Replace `omarchy` with `mac-personal` or `mac-work` on a Mac. The installer refu
 | Ruby (rbenv) | no | no | no |
 | Docker CLI | yes | yes | yes |
 | OpenRGB (`rgb/`) | yes | no | no |
-| llama.cpp (`llama/`) | yes | no | no |
-| Hermes (`hermes/`) | yes | no | no |
 
 Shared defaults live in [`profiles/common.sh`](profiles/common.sh). To change a setting on one machine only, create `local/<profile>.sh`; the `local/` directory is ignored by git:
 
@@ -120,7 +116,7 @@ DOTFILES_RUBY=1
 DOTFILES_WORKSPACE='$HOME/code'
 ```
 
-Package flags: `DOTFILES_AGENTS`, `DOTFILES_DOCKER`, `DOTFILES_JAVA`, `DOTFILES_RUBY`, `DOTFILES_ARDUINO`, `DOTFILES_TAILSCALE`, `DOTFILES_RGB`, `DOTFILES_LLAMA`, `DOTFILES_HERMES`.
+Package flags: `DOTFILES_AGENTS`, `DOTFILES_DOCKER`, `DOTFILES_JAVA`, `DOTFILES_RUBY`, `DOTFILES_ARDUINO`, `DOTFILES_TAILSCALE`, `DOTFILES_RGB`.
 
 ## Secrets
 

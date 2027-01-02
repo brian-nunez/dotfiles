@@ -274,15 +274,6 @@ install_agents() {
   bash "$DOTFILES_ROOT/dotagents/install.sh" >/dev/null
 }
 
-install_hermes() {
-  if [ "${DOTFILES_HERMES:-0}" != 1 ]; then
-    say "  skip:  hermes (DOTFILES_HERMES=0)"
-    return 0
-  fi
-
-  link "$DOTFILES_ROOT/hermes/config.yaml" "$HOME/.hermes/config.yaml"
-}
-
 install_rgb() {
   local service_target="$HOME/.config/systemd/user/rgb-off.service"
   local service_was_linked=0
@@ -318,7 +309,6 @@ install_packages() {
     [ "$DOTFILES_DOCKER" = 1 ] && pacman_packages+=(docker docker-compose)
     [ "$DOTFILES_TAILSCALE" = 1 ] && pacman_packages+=(tailscale)
     [ "${DOTFILES_RGB:-0}" = 1 ] && pacman_packages+=(openrgb)
-    [ "${DOTFILES_LLAMA:-0}" = 1 ] && pacman_packages+=(llama-cpp ggml-cuda)
 
     # Install only what is missing. pacman -T honours "provides", so packages
     # Omarchy already supplies (e.g. ttf-jetbrains-mono-nerd-basic for the
@@ -347,7 +337,6 @@ EOF_MISSING
   [ "$DOTFILES_ARDUINO" = 1 ] && formulae+=(arduino-cli)
   [ "$DOTFILES_DOCKER" = 1 ] && formulae+=(docker docker-compose)
   [ "$DOTFILES_TAILSCALE" = 1 ] && casks+=(tailscale-app)
-  [ "${DOTFILES_LLAMA:-0}" = 1 ] && formulae+=(llama.cpp)
 
   appdir=""
   if [ -n "${DOTFILES_BREW_APPDIR:-}" ]; then
@@ -387,8 +376,6 @@ main() {
   install_ghostty
   say "Agents"
   install_agents
-  say "Hermes"
-  install_hermes
   if [ "$DOTFILES_PLATFORM" = omarchy ]; then
     say "RGB"
     install_rgb
