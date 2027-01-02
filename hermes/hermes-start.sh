@@ -21,7 +21,7 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
 pid_file="$state_dir/gateway.pid"
 log_file="$state_dir/gateway.log"
 
-host="${HERMES_HOST:-0.0.0.0}"
+host="${HERMES_HOST:-127.0.0.1}"
 port="${HERMES_PORT:-9120}"
 tailscale_serve="${HERMES_TAILSCALE_SERVE:-1}"
 
