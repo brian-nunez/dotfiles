@@ -309,6 +309,7 @@ install_packages() {
     [ "$DOTFILES_DOCKER" = 1 ] && pacman_packages+=(docker docker-compose)
     [ "$DOTFILES_TAILSCALE" = 1 ] && pacman_packages+=(tailscale)
     [ "${DOTFILES_RGB:-0}" = 1 ] && pacman_packages+=(openrgb)
+    [ "${DOTFILES_LLAMA:-0}" = 1 ] && pacman_packages+=(llama-cpp ggml-cuda)
 
     # Install only what is missing. pacman -T honours "provides", so packages
     # Omarchy already supplies (e.g. ttf-jetbrains-mono-nerd-basic for the
@@ -337,6 +338,7 @@ EOF_MISSING
   [ "$DOTFILES_ARDUINO" = 1 ] && formulae+=(arduino-cli)
   [ "$DOTFILES_DOCKER" = 1 ] && formulae+=(docker docker-compose)
   [ "$DOTFILES_TAILSCALE" = 1 ] && casks+=(tailscale-app)
+  [ "${DOTFILES_LLAMA:-0}" = 1 ] && formulae+=(llama.cpp)
 
   appdir=""
   if [ -n "${DOTFILES_BREW_APPDIR:-}" ]; then
