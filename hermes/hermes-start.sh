@@ -41,6 +41,14 @@ if [ "$#" -gt 0 ]; then
   args+=("$@")
 fi
 
+ts_dns=""
+if [ "$tailscale_serve" = 1 ] && command -v tailscale >/dev/null 2>&1; then
+  ts_dns=$(tailscale status --self --json 2>/dev/null | sed -n 's/.*"DNSName"[[:space:]]*:[[:space:]]*"\([^"]*\)\.".*/\1/p' | head -n 1 || true)
+  if [ -n "$ts_dns" ] && [ -z "${HERMES_DASHBOARD_PUBLIC_URL:-}" ]; then
+    export HERMES_DASHBOARD_PUBLIC_URL="https://$ts_dns:$port"
+  fi
+fi
+
 if command -v setsid >/dev/null 2>&1; then
   setsid hermes "${args[@]}" >>"$log_file" 2>&1 </dev/null &
 else
@@ -61,4 +69,7 @@ if [ "$tailscale_serve" = 1 ] && command -v tailscale >/dev/null 2>&1; then
 fi
 
 printf 'Started hermes gateway (pid %s) at http://%s:%s\n' "$pid" "$host" "$port"
+if [ -n "$ts_dns" ]; then
+  printf 'Tailscale HTTPS: https://%s:%s\n' "$ts_dns" "$port"
+fi
 printf 'Logs: %s\n' "$log_file"
