@@ -175,7 +175,7 @@ run omarchy --packages
 expect_log "would: sudo pacman -S --needed neovim"
 reject_log "ttf-jetbrains-mono-nerd"
 reject_log " git "
-export FAKE_PACMAN_INSTALLED="git neovim tmux fzf go nodejs npm ghostty ttf-jetbrains-mono-nerd docker docker-compose tailscale openrgb"
+export FAKE_PACMAN_INSTALLED="git neovim tmux fzf go nodejs npm ghostty ttf-jetbrains-mono-nerd docker docker-compose tailscale openrgb llama-cpp ggml-cuda"
 run omarchy --packages
 expect_log "ok:    packages"
 reject_log "pacman -S"
@@ -189,6 +189,8 @@ reject_log "rbenv"
 reject_log "arduino-cli"
 expect_log "tailscale"
 expect_log "openrgb"
+expect_log "llama-cpp"
+expect_log "ggml-cuda"
 export DOTFILES_UNAME=Darwin
 run mac-personal --packages
 expect_log "arduino-cli"
@@ -196,6 +198,7 @@ expect_log "tailscale-app"
 reject_log "openjdk@21"
 reject_log "rbenv"
 reject_log "openrgb"
+reject_log "llama.cpp"
 reject_log "--appdir"
 run mac-work --packages
 expect_log "openjdk@21"
@@ -204,6 +207,7 @@ reject_log "arduino-cli"
 reject_log "tailscale-app"
 reject_log "rbenv"
 reject_log "openrgb"
+reject_log "llama.cpp"
 pass
 
 start local-override
@@ -211,12 +215,13 @@ mkdir -p "$ROOT/local"
 override="$ROOT/local/omarchy.sh"
 [ ! -e "$override" ] || fail "refusing to replace existing $override"
 if [ ! -e "$override" ]; then
-  printf 'DOTFILES_DOCKER=0\nDOTFILES_AGENTS=0\nDOTFILES_RGB=0\n' >"$override"
+  printf 'DOTFILES_DOCKER=0\nDOTFILES_AGENTS=0\nDOTFILES_RGB=0\nDOTFILES_LLAMA=0\n' >"$override"
   run omarchy --packages
   rm -f "$override"
   rmdir "$ROOT/local" 2>/dev/null || true
   reject_log "docker"
   reject_log "openrgb"
+  reject_log "ggml-cuda"
   expect_log "skip:  agents"
   expect_log "skip:  rgb"
 fi
@@ -228,6 +233,32 @@ if run omarchy; then
   fail "omarchy profile ran on Darwin"
 fi
 expect_log "but this host is Darwin"
+pass
+
+start llama-start-stop
+export XDG_STATE_HOME="$HOME/.local/state"
+cat >"$WORK/bin/llama-server" <<'EOF_LLAMA'
+#!/usr/bin/env bash
+printf 'args:%s\n' "$*"
+trap 'exit 0' TERM INT
+while true; do sleep 1; done
+EOF_LLAMA
+chmod +x "$WORK/bin/llama-server"
+out=$("$ROOT/llama/llama-start.sh" 2>&1) || fail "llama-start failed: $out"
+printf '%s\n' "$out" | grep -qF 'Started llama-server' || fail "missing start output: $out"
+pid_file="$HOME/.local/state/llama/llama-server.pid"
+log_file="$HOME/.local/state/llama/llama-server.log"
+[ -f "$pid_file" ] || fail "pid file missing"
+grep -qF -- '--jinja' "$log_file" || fail "missing --jinja flag in log"
+grep -qF -- '-fa on' "$log_file" || fail "missing -fa on flag in log"
+out2=$("$ROOT/llama/llama-start.sh" 2>&1) || fail "second llama-start failed: $out2"
+printf '%s\n' "$out2" | grep -qF 'already running' || fail "second start not idempotent: $out2"
+stop_out=$("$ROOT/llama/llama-stop.sh" 2>&1) || fail "llama-stop failed: $stop_out"
+printf '%s\n' "$stop_out" | grep -qF 'Stopped llama-server' || fail "missing stop output: $stop_out"
+[ ! -f "$pid_file" ] || fail "pid file not removed on stop"
+stop_out2=$("$ROOT/llama/llama-stop.sh" 2>&1) || fail "second llama-stop failed: $stop_out2"
+printf '%s\n' "$stop_out2" | grep -qF 'not running' || fail "second stop not idempotent: $stop_out2"
+rm -f "$WORK/bin/llama-server"
 pass
 
 if [ "$failures" -gt 0 ]; then
