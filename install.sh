@@ -274,6 +274,15 @@ install_agents() {
   bash "$DOTFILES_ROOT/dotagents/install.sh" >/dev/null
 }
 
+install_hermes() {
+  if [ "${DOTFILES_HERMES:-0}" != 1 ]; then
+    say "  skip:  hermes (DOTFILES_HERMES=0)"
+    return 0
+  fi
+
+  link "$DOTFILES_ROOT/hermes/config.yaml" "$HOME/.hermes/config.yaml"
+}
+
 install_rgb() {
   local service_target="$HOME/.config/systemd/user/rgb-off.service"
   local service_was_linked=0
@@ -378,6 +387,8 @@ main() {
   install_ghostty
   say "Agents"
   install_agents
+  say "Hermes"
+  install_hermes
   if [ "$DOTFILES_PLATFORM" = omarchy ]; then
     say "RGB"
     install_rgb

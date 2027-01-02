@@ -91,6 +91,7 @@ expect_link "$HOME/.copilot/skills/operate" "$ROOT/dotagents/src/skills/operate"
 [ ! -e "$HOME/rgb-off.sh" ] && [ ! -L "$HOME/rgb-off.sh" ] || fail "omarchy linked rgb-off.sh into HOME"
 [ ! -e "$HOME/rgb-on.sh" ] && [ ! -L "$HOME/rgb-on.sh" ] || fail "omarchy linked rgb-on.sh into HOME"
 expect_link "$HOME/.config/systemd/user/rgb-off.service" "$ROOT/rgb/rgb-off.service"
+expect_link "$HOME/.hermes/config.yaml" "$ROOT/hermes/config.yaml"
 grep -qF 'export WORKSPACE_DIR="$HOME/workspace"' "$HOME/.bashrc" || fail "WORKSPACE_DIR missing"
 grep -qF "source \"$ROOT/shell-scripts/init.sh\"" "$HOME/.bashrc" || fail "loader missing"
 [ ! -e "$HOME/.zshrc" ] || fail "omarchy wrote .zshrc"
@@ -167,6 +168,7 @@ grep -qF 'export WORKSPACE_DIR="$HOME/Documents/workspace"' "$HOME/.zshrc" || fa
 [ ! -e "$HOME/rgb-off.sh" ] && [ ! -L "$HOME/rgb-off.sh" ] || fail "mac linked rgb-off.sh"
 [ ! -e "$HOME/rgb-on.sh" ] && [ ! -L "$HOME/rgb-on.sh" ] || fail "mac linked rgb-on.sh"
 [ ! -e "$HOME/.config/systemd/user/rgb-off.service" ] && [ ! -L "$HOME/.config/systemd/user/rgb-off.service" ] || fail "mac linked rgb-off.service"
+[ ! -e "$HOME/.hermes/config.yaml" ] && [ ! -L "$HOME/.hermes/config.yaml" ] || fail "mac linked hermes config.yaml"
 pass
 
 start omarchy-skips-installed-packages
@@ -215,7 +217,7 @@ mkdir -p "$ROOT/local"
 override="$ROOT/local/omarchy.sh"
 [ ! -e "$override" ] || fail "refusing to replace existing $override"
 if [ ! -e "$override" ]; then
-  printf 'DOTFILES_DOCKER=0\nDOTFILES_AGENTS=0\nDOTFILES_RGB=0\nDOTFILES_LLAMA=0\n' >"$override"
+  printf 'DOTFILES_DOCKER=0\nDOTFILES_AGENTS=0\nDOTFILES_RGB=0\nDOTFILES_LLAMA=0\nDOTFILES_HERMES=0\n' >"$override"
   run omarchy --packages
   rm -f "$override"
   rmdir "$ROOT/local" 2>/dev/null || true
@@ -223,6 +225,7 @@ if [ ! -e "$override" ]; then
   reject_log "openrgb"
   reject_log "ggml-cuda"
   expect_log "skip:  agents"
+  expect_log "skip:  hermes"
   expect_log "skip:  rgb"
 fi
 pass
@@ -259,6 +262,31 @@ printf '%s\n' "$stop_out" | grep -qF 'Stopped llama-server' || fail "missing sto
 stop_out2=$("$ROOT/llama/llama-stop.sh" 2>&1) || fail "second llama-stop failed: $stop_out2"
 printf '%s\n' "$stop_out2" | grep -qF 'not running' || fail "second stop not idempotent: $stop_out2"
 rm -f "$WORK/bin/llama-server"
+pass
+
+start hermes-start-stop
+export XDG_STATE_HOME="$HOME/.local/state"
+cat >"$WORK/bin/hermes" <<'EOF_HERMES'
+#!/usr/bin/env bash
+printf 'args:%s\n' "$*"
+trap 'exit 0' TERM INT
+while true; do sleep 1; done
+EOF_HERMES
+chmod +x "$WORK/bin/hermes"
+out=$("$ROOT/hermes/hermes-start.sh" 2>&1) || fail "hermes-start failed: $out"
+printf '%s\n' "$out" | grep -qF 'Started hermes gateway' || fail "missing start output: $out"
+pid_file="$HOME/.local/state/hermes/gateway.pid"
+log_file="$HOME/.local/state/hermes/gateway.log"
+[ -f "$pid_file" ] || fail "pid file missing"
+grep -qF -- 'args:gateway run' "$log_file" || fail "missing gateway run args in log"
+out2=$("$ROOT/hermes/hermes-start.sh" 2>&1) || fail "second hermes-start failed: $out2"
+printf '%s\n' "$out2" | grep -qF 'already running' || fail "second start not idempotent: $out2"
+stop_out=$("$ROOT/hermes/hermes-stop.sh" 2>&1) || fail "hermes-stop failed: $stop_out"
+printf '%s\n' "$stop_out" | grep -qF 'Stopped hermes gateway' || fail "missing stop output: $stop_out"
+[ ! -f "$pid_file" ] || fail "pid file not removed on stop"
+stop_out2=$("$ROOT/hermes/hermes-stop.sh" 2>&1) || fail "second hermes-stop failed: $stop_out2"
+printf '%s\n' "$stop_out2" | grep -qF 'not running' || fail "second stop not idempotent: $stop_out2"
+rm -f "$WORK/bin/hermes"
 pass
 
 if [ "$failures" -gt 0 ]; then

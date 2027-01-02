@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Start the Hermes Agent gateway in the background.
+set -euo pipefail
+
+if ! command -v hermes >/dev/null 2>&1; then
+  printf 'hermes not found. Install Hermes Agent first: curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash\n' >&2
+  exit 1
+fi
+
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
+pid_file="$state_dir/gateway.pid"
+log_file="$state_dir/gateway.log"
+
+mkdir -p "$state_dir"
+
+if [ -f "$pid_file" ]; then
+  existing_pid=$(cat "$pid_file" 2>/dev/null || true)
+  if [ -n "$existing_pid" ] && kill -0 "$existing_pid" 2>/dev/null; then
+    printf 'hermes gateway is already running (pid %s).\n' "$existing_pid"
+    exit 0
+  fi
+  rm -f "$pid_file"
+fi
+
+args=(gateway run)
+if [ "$#" -gt 0 ]; then
+  args+=("$@")
+fi
+
+nohup hermes "${args[@]}" >>"$log_file" 2>&1 </dev/null &
+pid=$!
+printf '%s\n' "$pid" >"$pid_file"
+
+sleep 0.5
+if ! kill -0 "$pid" 2>/dev/null; then
+  rm -f "$pid_file"
+  printf 'hermes gateway exited immediately. Check logs: %s\n' "$log_file" >&2
+  exit 1
+fi
+
+printf 'Started hermes gateway (pid %s).\n' "$pid"
+printf 'Logs: %s\n' "$log_file"

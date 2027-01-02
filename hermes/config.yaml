@@ -1,0 +1,31 @@
+# Hermes Agent declarative configuration (linked to ~/.hermes/config.yaml).
+# Secrets stay in ~/.hermes/.env; sessions, memory, and auth stay local.
+
+_config_version: 69
+
+database:
+  journal_mode: "wal"
+
+runtime:
+  nofile_soft_limit: 4096
+  malloc_arena_max: 4
+  disk_reserve_mb: 16
+
+attachments:
+  storage: "hermes-home"
+
+plugins:
+  clone_timeout_seconds: 300
+  enabled:
+    - antigravity-acp-provider
+    - google
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+  disabled: []
+
+model:
+  provider: "llamacpp"
+  base_url: "http://127.0.0.1:8080/v1"
+  default: "ggml-org/gemma-4-E4B-it-GGUF:Q4_0"
+  context_length: 65536
