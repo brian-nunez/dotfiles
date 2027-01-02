@@ -21,18 +21,21 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
 pid_file="$state_dir/gateway.pid"
 log_file="$state_dir/gateway.log"
 
+host="${HERMES_HOST:-0.0.0.0}"
+port="${HERMES_PORT:-9120}"
+
 mkdir -p "$state_dir"
 
 if [ -f "$pid_file" ]; then
   existing_pid=$(cat "$pid_file" 2>/dev/null || true)
   if is_hermes_gateway "$existing_pid"; then
-    printf 'hermes gateway is already running (pid %s).\n' "$existing_pid"
+    printf 'hermes gateway is already running (pid %s, http://%s:%s).\n' "$existing_pid" "$host" "$port"
     exit 0
   fi
   rm -f "$pid_file"
 fi
 
-args=(gateway run)
+args=(gateway run --listen "$host:$port")
 if [ "$#" -gt 0 ]; then
   args+=("$@")
 fi
@@ -52,5 +55,5 @@ if ! kill -0 "$pid" 2>/dev/null; then
   exit 1
 fi
 
-printf 'Started hermes gateway (pid %s).\n' "$pid"
+printf 'Started hermes gateway (pid %s) at http://%s:%s\n' "$pid" "$host" "$port"
 printf 'Logs: %s\n' "$log_file"
