@@ -11,7 +11,7 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/llama"
 pid_file="$state_dir/llama-server.pid"
 log_file="$state_dir/llama-server.log"
 
-host="${LLAMA_HOST:-127.0.0.1}"
+host="${LLAMA_HOST:-0.0.0.0}"
 port="${LLAMA_PORT:-8080}"
 ctx="${LLAMA_CTX:-16384}"
 gpu_layers="${LLAMA_GPU_LAYERS:-99}"
