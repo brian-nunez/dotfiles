@@ -22,8 +22,16 @@ plugins:
     - weixin
   disabled: []
 
+providers:
+  local-llama:
+    base_url: "http://127.0.0.1:8080/v1"
+    context_length: 65536
+    models:
+      - gemma-4-e4b
+      - gemma-4-e4b-abliterated
+
 model:
-  provider: "llamacpp"
+  provider: "local-llama"
   base_url: "http://127.0.0.1:8080/v1"
   default: "gemma-4-e4b"
   context_length: 65536
