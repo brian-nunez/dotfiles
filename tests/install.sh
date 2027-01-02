@@ -286,6 +286,12 @@ printf '%s\n' "$stop_out" | grep -qF 'Stopped hermes gateway' || fail "missing s
 [ ! -f "$pid_file" ] || fail "pid file not removed on stop"
 stop_out2=$("$ROOT/hermes/hermes-stop.sh" 2>&1) || fail "second hermes-stop failed: $stop_out2"
 printf '%s\n' "$stop_out2" | grep -qF 'not running' || fail "second stop not idempotent: $stop_out2"
+# Guard against recycled/invalid PID files (must not signal an unrelated process).
+mkdir -p "$(dirname "$pid_file")"
+printf '%s\n' "$$" >"$pid_file"
+stale_out=$("$ROOT/hermes/hermes-stop.sh" 2>&1) || fail "stale pid stop failed: $stale_out"
+printf '%s\n' "$stale_out" | grep -qF 'removed stale pid file' || fail "unrelated pid not rejected: $stale_out"
+[ ! -f "$pid_file" ] || fail "stale pid file not removed"
 rm -f "$WORK/bin/hermes"
 pass
 

@@ -7,6 +7,16 @@ if ! command -v hermes >/dev/null 2>&1; then
   exit 1
 fi
 
+is_hermes_gateway() {
+  local pid=$1
+  local cmd
+
+  [[ "$pid" =~ ^[0-9]+$ ]] && [ "$pid" -gt 0 ] || return 1
+  kill -0 "$pid" 2>/dev/null || return 1
+  cmd=$(ps -p "$pid" -o args= 2>/dev/null || true)
+  [[ "$cmd" == *hermes*gateway* ]]
+}
+
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
 pid_file="$state_dir/gateway.pid"
 log_file="$state_dir/gateway.log"
@@ -15,7 +25,7 @@ mkdir -p "$state_dir"
 
 if [ -f "$pid_file" ]; then
   existing_pid=$(cat "$pid_file" 2>/dev/null || true)
-  if [ -n "$existing_pid" ] && kill -0 "$existing_pid" 2>/dev/null; then
+  if is_hermes_gateway "$existing_pid"; then
     printf 'hermes gateway is already running (pid %s).\n' "$existing_pid"
     exit 0
   fi
@@ -27,7 +37,11 @@ if [ "$#" -gt 0 ]; then
   args+=("$@")
 fi
 
-nohup hermes "${args[@]}" >>"$log_file" 2>&1 </dev/null &
+if command -v setsid >/dev/null 2>&1; then
+  setsid hermes "${args[@]}" >>"$log_file" 2>&1 </dev/null &
+else
+  nohup hermes "${args[@]}" >>"$log_file" 2>&1 </dev/null &
+fi
 pid=$!
 printf '%s\n' "$pid" >"$pid_file"
 

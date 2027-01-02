@@ -2,6 +2,29 @@
 # Stop the background Hermes Agent gateway started by hermes-start.sh.
 set -euo pipefail
 
+is_hermes_gateway() {
+  local pid=$1
+  local cmd
+
+  [[ "$pid" =~ ^[0-9]+$ ]] && [ "$pid" -gt 0 ] || return 1
+  kill -0 "$pid" 2>/dev/null || return 1
+  cmd=$(ps -p "$pid" -o args= 2>/dev/null || true)
+  [[ "$cmd" == *hermes*gateway* ]]
+}
+
+signal_gateway() {
+  local sig=$1
+  local pid=$2
+  local pgid
+
+  pgid=$(ps -p "$pid" -o pgid= 2>/dev/null | tr -d '[:space:]' || true)
+  if [ "$pgid" = "$pid" ]; then
+    kill -"$sig" -- -"$pid" 2>/dev/null || kill -"$sig" "$pid" 2>/dev/null || true
+  else
+    kill -"$sig" "$pid" 2>/dev/null || true
+  fi
+}
+
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hermes"
 pid_file="$state_dir/gateway.pid"
 
@@ -11,13 +34,13 @@ if [ ! -f "$pid_file" ]; then
 fi
 
 pid=$(cat "$pid_file" 2>/dev/null || true)
-if [ -z "$pid" ] || ! kill -0 "$pid" 2>/dev/null; then
+if ! is_hermes_gateway "$pid"; then
   rm -f "$pid_file"
   printf 'hermes gateway is not running (removed stale pid file).\n'
   exit 0
 fi
 
-kill "$pid" 2>/dev/null || true
+signal_gateway TERM "$pid"
 
 for _ in $(seq 1 50); do
   if ! kill -0 "$pid" 2>/dev/null; then
@@ -28,6 +51,6 @@ for _ in $(seq 1 50); do
   sleep 0.2
 done
 
-kill -9 "$pid" 2>/dev/null || true
+signal_gateway KILL "$pid"
 rm -f "$pid_file"
 printf 'Killed hermes gateway (pid %s).\n' "$pid"

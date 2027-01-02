@@ -1,8 +1,6 @@
 # Hermes Agent declarative configuration (linked to ~/.hermes/config.yaml).
 # Secrets stay in ~/.hermes/.env; sessions, memory, and auth stay local.
 
-_config_version: 69
-
 database:
   journal_mode: "wal"
 
