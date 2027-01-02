@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Start llama-server in the background with defaults tuned for an 8GB VRAM GPU.
+# Runs in multi-model router mode using llama/models.ini unless LLAMA_MODEL or
+# LLAMA_HF is set for a single-model override.
 set -euo pipefail
 
 if ! command -v llama-server >/dev/null 2>&1; then
@@ -7,6 +9,7 @@ if ! command -v llama-server >/dev/null 2>&1; then
   exit 1
 fi
 
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/llama"
 pid_file="$state_dir/llama-server.pid"
 log_file="$state_dir/llama-server.log"
@@ -18,7 +21,9 @@ ctx="${LLAMA_CTX:-65536}"
 gpu_layers="${LLAMA_GPU_LAYERS:-99}"
 cache_type_k="${LLAMA_CACHE_TYPE_K:-q8_0}"
 cache_type_v="${LLAMA_CACHE_TYPE_V:-q8_0}"
-hf_repo="${LLAMA_HF:-huihui-ai/Huihui-gemma-4-E4B-it-qat-q4_0-unquantized-abliterated-GGUF:Q4_K}"
+preset_file="${LLAMA_PRESET:-$script_dir/models.ini}"
+models_max="${LLAMA_MODELS_MAX:-1}"
+hf_repo="${LLAMA_HF:-}"
 model_path="${LLAMA_MODEL:-}"
 
 mkdir -p "$state_dir"
@@ -35,19 +40,29 @@ fi
 args=(
   --host "$host"
   --port "$port"
-  -c "$ctx"
-  -ngl "$gpu_layers"
-  -fa on
-  -ctk "$cache_type_k"
-  -ctv "$cache_type_v"
-  --jinja
-  --metrics
 )
 
-if [ -n "$model_path" ]; then
-  args+=(-m "$model_path")
+if [ -n "$model_path" ] || [ -n "$hf_repo" ]; then
+  args+=(
+    -c "$ctx"
+    -ngl "$gpu_layers"
+    -fa on
+    -ctk "$cache_type_k"
+    -ctv "$cache_type_v"
+    --jinja
+    --metrics
+  )
+  if [ -n "$model_path" ]; then
+    args+=(-m "$model_path")
+  else
+    args+=(-hf "$hf_repo")
+  fi
 else
-  args+=(-hf "$hf_repo")
+  args+=(
+    --models-preset "$preset_file"
+    --models-max "$models_max"
+    --metrics
+  )
 fi
 
 if [ "$#" -gt 0 ]; then
