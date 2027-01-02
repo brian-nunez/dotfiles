@@ -18,7 +18,7 @@ ctx="${LLAMA_CTX:-65536}"
 gpu_layers="${LLAMA_GPU_LAYERS:-99}"
 cache_type_k="${LLAMA_CACHE_TYPE_K:-q8_0}"
 cache_type_v="${LLAMA_CACHE_TYPE_V:-q8_0}"
-hf_repo="${LLAMA_HF:-ggml-org/gemma-4-E4B-it-GGUF:Q4_0}"
+hf_repo="${LLAMA_HF:-huihui-ai/Huihui-gemma-4-E4B-it-qat-q4_0-unquantized-abliterated-GGUF:Q4_K}"
 model_path="${LLAMA_MODEL:-}"
 
 mkdir -p "$state_dir"
