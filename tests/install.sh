@@ -279,7 +279,7 @@ printf '%s\n' "$out" | grep -qF 'Started hermes gateway' || fail "missing start 
 pid_file="$HOME/.local/state/hermes/gateway.pid"
 log_file="$HOME/.local/state/hermes/gateway.log"
 [ -f "$pid_file" ] || fail "pid file missing"
-grep -qF -- 'args:gateway run --listen 0.0.0.0:9120' "$log_file" || fail "missing gateway run args in log"
+grep -qF -- 'args:gateway run --listen 127.0.0.1:9120' "$log_file" || fail "missing gateway run args in log"
 out2=$("$ROOT/hermes/hermes-start.sh" 2>&1) || fail "second hermes-start failed: $out2"
 printf '%s\n' "$out2" | grep -qF 'already running' || fail "second start not idempotent: $out2"
 stop_out=$("$ROOT/hermes/hermes-stop.sh" 2>&1) || fail "hermes-stop failed: $stop_out"
